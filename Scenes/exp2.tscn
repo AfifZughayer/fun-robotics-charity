@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://br5ojkc8fb0tv"]
+
+[ext_resource type="PackedScene" uid="uid://btcu71gitg6tx" path="res://Scenes/player.tscn" id="1_o6fk4"]
+[ext_resource type="Texture2D" uid="uid://deefhexqcsudf" path="res://Models/living_room/qwantani_noon_puresky_4k.exr" id="2_556fi"]
+[ext_resource type="PackedScene" uid="uid://rvx4pqug3owt" path="res://Models/abandoned_school/scene.gltf" id="3_4xcje"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_4xcje"]
+panorama = ExtResource("2_556fi")
+
+[sub_resource type="Sky" id="Sky_0156v"]
+sky_material = SubResource("PanoramaSkyMaterial_4xcje")
+
+[sub_resource type="Environment" id="Environment_m81is"]
+background_mode = 2
+background_energy_multiplier = 3.0
+sky = SubResource("Sky_0156v")
+ambient_light_source = 3
+
+[node name="Exp2" type="Node3D" unique_id=1638719319]
+
+[node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("1_o6fk4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.0673848, 0, -4.6656872e-08)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1200379375]
+environment = SubResource("Environment_m81is")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1901579428]
+transform = Transform3D(-0.9981288, -0.028979925, 0.053842455, -0.027823739, 0.9993685, 0.022100752, -0.054448903, 0.0205613, -0.9983047, 3.666543, 3.521913, -6.3560143)
+shadow_enabled = true
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.0
+directional_shadow_max_distance = 10.0
+
+[node name="Sketchfab_Scene" parent="." unique_id=2009322355 instance=ExtResource("3_4xcje")]
+
+[node name="teacher_table" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="9" unique_id=773289350]
+visible = false
+
+[node name="window_glass" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window" parent_id_path=PackedInt32Array(2009322355, 848275603) index="1" unique_id=257445263]
+visible = false
+
+[node name="window_glass2" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window2" parent_id_path=PackedInt32Array(2009322355, 1860080514) index="1" unique_id=1569897626]
+visible = false
+
+[node name="window_glass3" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window3" parent_id_path=PackedInt32Array(2009322355, 834013592) index="1" unique_id=2050125798]
+visible = false
+
+[node name="table_and_chair4" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="35" unique_id=1888592973]
+visible = false
+
+[node name="chair2" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="36" unique_id=1471848098]
+visible = false
+
+[node name="table2" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="37" unique_id=1415010879]
+visible = false
+
+[node name="chair1" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="38" unique_id=1445006342]
+visible = false
+
+[node name="table1" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="39" unique_id=225243901]
+visible = false
+
+[node name="chair22" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="40" unique_id=1699712820]
+visible = false
+
+[node name="table22" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="41" unique_id=1350855568]
+visible = false
+
+[node name="table_and_chair2" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="42" unique_id=2005071719]
+visible = false
+
+[node name="table_and_chair3" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="43" unique_id=1933609493]
+visible = false
+
+[node name="table_and_chair" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="44" unique_id=1028366057]
+visible = false
+
+[node name="chair32" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="45" unique_id=1708198281]
+visible = false
+
+[node name="table32" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="46" unique_id=2126539860]
+visible = false
+
+[node name="table_and_chair8" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="47" unique_id=1792772803]
+visible = false
+
+[node name="chair42" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="48" unique_id=149244639]
+visible = false
+
+[node name="table42" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="49" unique_id=1760067965]
+visible = false
+
+[node name="chair52" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="50" unique_id=708284683]
+visible = false
+
+[node name="table52" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="51" unique_id=1151484714]
+visible = false
+
+[node name="chair62" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="52" unique_id=199206301]
+visible = false
+
+[node name="table62" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="53" unique_id=1581253051]
+visible = false
+
+[node name="chair7" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="54" unique_id=1869191148]
+visible = false
+
+[node name="table7" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="55" unique_id=491107023]
+visible = false
+
+[node name="table_and_chair13" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="56" unique_id=998076603]
+visible = false
+
+[node name="chair82" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="57" unique_id=285482064]
+visible = false
+
+[node name="table82" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="58" unique_id=1312435014]
+visible = false
+
+[node name="table_and_chair15" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="59" unique_id=1564849335]
+visible = false
+
+[node name="table_and_chair16" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="60" unique_id=1264309395]
+visible = false
+
+[node name="table_and_chair17" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="61" unique_id=1797536079]
+visible = false
+
+[node name="chair92" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="62" unique_id=13345136]
+visible = false
+
+[node name="table92" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="63" unique_id=1932890827]
+visible = false
+
+[node name="table_and_chair22" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="64" unique_id=1393699461]
+visible = false
+
+[node name="table_and_chair24" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="65" unique_id=131563523]
+visible = false
+
+[node name="chair102" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="66" unique_id=1688226842]
+visible = false
+
+[node name="table102" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="67" unique_id=347316840]
+visible = false
+
+[node name="table_and_chair29" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="68" unique_id=403222743]
+visible = false
+
+[node name="chair112" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="69" unique_id=528801055]
+visible = false
+
+[node name="table112" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="70" unique_id=2112064206]
+visible = false
+
+[node name="chair122" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="71" unique_id=1865663558]
+visible = false
+
+[node name="table122" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="72" unique_id=495355804]
+visible = false
+
+[node name="chair132" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="73" unique_id=983995151]
+visible = false
+
+[node name="table132" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="74" unique_id=1845701113]
+visible = false
+
+[node name="table142" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="104" unique_id=266104505]
+visible = false
+
+[node name="chair142" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="105" unique_id=1724405690]
+visible = false
+
+[node name="chair15" parent="Sketchfab_Scene/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(2009322355, 360099549) index="106" unique_id=1044170593]
+visible = false
+
+[editable path="Sketchfab_Scene"]
