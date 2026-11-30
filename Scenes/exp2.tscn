@@ -27,7 +27,7 @@ sky = SubResource("Sky_0156v")
 ambient_light_source = 3
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0156v"]
-emission_shape_scale = Vector3(5, 0, 10)
+emission_shape_scale = Vector3(5, 0, 15)
 emission_shape = 3
 emission_box_extents = Vector3(1, 1, 1)
 angle_min = 1.0728835e-05
@@ -55,6 +55,20 @@ size = 0.2
 section_segments = 5
 curve = SubResource("Curve_ualfn")
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_260li"]
+emission_shape_scale = Vector3(20, 0, 5)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+use_rotation_3d = true
+rotation_3d_min = Vector3(0, 10, 0)
+rotation_3d_max = Vector3(0, 10, 0)
+direction = Vector3(0, -1, 0)
+spread = 5.0
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+
 [sub_resource type="Curve3D" id="Curve3D_ibtm8"]
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, -3.386, 0, 7.712, 0, 0, 0, 0, 0, 0, -2.6969259, 0, 6.3018045, 0, 0, 0, 0, 0, 0, -2.604822, 0, 4.8547244, 0, 0, 0, 0, 0, 0, -1.562, 0, 3.653),
@@ -65,9 +79,10 @@ point_count = 4
 [node name="Exp2" type="Node3D" unique_id=1638719319]
 script = ExtResource("1_spk3n")
 
-[node name="Driver2" type="Node3D" parent="." unique_id=977213286 node_paths=PackedStringArray("rain", "drops", "env", "light", "audio", "fade", "door", "follow", "anim", "old_board", "new_board", "old_table", "new_table", "old_walls", "new_walls", "tables")]
+[node name="Driver2" type="Node3D" parent="." unique_id=977213286 node_paths=PackedStringArray("rain", "rain2", "drops", "env", "light", "audio", "fade", "door", "follow", "anim", "old_board", "new_board", "old_table", "new_table", "old_walls", "new_walls", "tables")]
 script = ExtResource("2_ualfn")
 rain = NodePath("../Rains")
+rain2 = NodePath("../Rains2")
 drops = NodePath("../Drops")
 env = NodePath("../WorldEnvironment")
 light = NodePath("../DirectionalLight3D")
@@ -85,7 +100,7 @@ new_walls = NodePath("../room")
 tables = NodePath("../Tables")
 
 [node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("1_o6fk4")]
-transform = Transform3D(-0.6260101, 0, 0.77981496, 0, 1, 0, -0.77981496, 0, -0.6260101, 1.7487456, 0, -4.6656872e-08)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.7487456, -0.25748253, -0.10558228)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1200379375]
 environment = SubResource("Environment_m81is")
@@ -100,193 +115,202 @@ directional_shadow_max_distance = 10.0
 
 [node name="old_school" parent="." unique_id=718639627 instance=ExtResource("5_ualfn")]
 
-[node name="chair1" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="2" unique_id=820019450]
+[node name="chair1" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="2" unique_id=1959237915]
 visible = false
 
-[node name="chair2" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="3" unique_id=1033054927]
+[node name="chair2" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="3" unique_id=1509337906]
 visible = false
 
-[node name="chair3" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="4" unique_id=2124794660]
+[node name="chair3" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="4" unique_id=1361192205]
 visible = false
 
-[node name="chair4" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="5" unique_id=1705203240]
+[node name="chair4" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="5" unique_id=794207405]
 visible = false
 
-[node name="chair5" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="6" unique_id=129055221]
+[node name="chair5" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="6" unique_id=1487803339]
 visible = false
 
-[node name="chair6" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="7" unique_id=59002824]
+[node name="chair6" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="7" unique_id=1771973316]
 visible = false
 
-[node name="chair7" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="8" unique_id=1671597948]
+[node name="chair7" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="8" unique_id=355587458]
 visible = false
 
-[node name="chair8" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="9" unique_id=827252691]
+[node name="chair8" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="9" unique_id=915826847]
 visible = false
 
-[node name="chair9" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="10" unique_id=1091445644]
+[node name="chair9" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="10" unique_id=1651886886]
 visible = false
 
-[node name="chair10" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="11" unique_id=1767395358]
+[node name="chair10" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="11" unique_id=1241944649]
 visible = false
 
-[node name="chair11" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="12" unique_id=1697015043]
+[node name="chair11" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="12" unique_id=411582074]
 visible = false
 
-[node name="chair12" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="13" unique_id=920358666]
+[node name="chair12" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="13" unique_id=407486944]
 visible = false
 
-[node name="chair13" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="14" unique_id=1744141982]
+[node name="chair13" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="14" unique_id=469264881]
 visible = false
 
-[node name="chair14" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="15" unique_id=636074516]
+[node name="chair14" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="15" unique_id=1447363872]
 visible = false
 
-[node name="chair15" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="16" unique_id=926310258]
+[node name="chair15" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="16" unique_id=635595113]
 visible = false
 
-[node name="chair_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="17" unique_id=1564912720]
+[node name="chair_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="17" unique_id=1024741406]
 visible = false
 
-[node name="window_glass_bottom1_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_bottom1" parent_id_path=PackedInt32Array(718639627, 1813183722) index="0" unique_id=545508650]
+[node name="window_glass_bottom1_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_bottom1" parent_id_path=PackedInt32Array(718639627, 1543798970) index="0" unique_id=951867431]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.010302654, 0.01114222, -0.004548017)
 visible = false
 
-[node name="window_glass_bottom2_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_bottom2" parent_id_path=PackedInt32Array(718639627, 2110315777) index="0" unique_id=1812443349]
+[node name="window_glass_bottom2_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_bottom2" parent_id_path=PackedInt32Array(718639627, 1377436314) index="0" unique_id=1283751433]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.010302654, 0.01114222, -0.004548017)
 visible = false
 
-[node name="window_glass_top1_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_top1" parent_id_path=PackedInt32Array(718639627, 488110018) index="0" unique_id=1897842588]
+[node name="window_glass_top1_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_top1" parent_id_path=PackedInt32Array(718639627, 1185515639) index="0" unique_id=933678149]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.010302654, 0.01114222, -0.004548017)
 visible = false
 
-[node name="window_glass_top2_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_top2" parent_id_path=PackedInt32Array(718639627, 161005504) index="0" unique_id=198923169]
+[node name="window_glass_top2_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_top2" parent_id_path=PackedInt32Array(718639627, 249023459) index="0" unique_id=2061335379]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.010302654, 0.01114222, -0.004548017)
 visible = false
 
-[node name="window_glass_bottom1_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_bottom1_001" parent_id_path=PackedInt32Array(718639627, 720236106) index="0" unique_id=1876318295]
+[node name="window_glass_bottom1_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_bottom1_001" parent_id_path=PackedInt32Array(718639627, 1233832649) index="0" unique_id=261135273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012845993, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_bottom2_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_bottom2_001" parent_id_path=PackedInt32Array(718639627, 1451490953) index="0" unique_id=1053036400]
+[node name="window_glass_bottom2_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_bottom2_001" parent_id_path=PackedInt32Array(718639627, 723768886) index="0" unique_id=580339510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012845993, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_top1_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_top1_001" parent_id_path=PackedInt32Array(718639627, 1163282490) index="0" unique_id=1076408261]
+[node name="window_glass_top1_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_top1_001" parent_id_path=PackedInt32Array(718639627, 1962377008) index="0" unique_id=133755782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012845993, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_top2_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_top2_001" parent_id_path=PackedInt32Array(718639627, 1899883774) index="0" unique_id=2089873059]
+[node name="window_glass_top2_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_top2_001" parent_id_path=PackedInt32Array(718639627, 1634088206) index="0" unique_id=1221986524]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012845993, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_bottom1_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_bottom1_002" parent_id_path=PackedInt32Array(718639627, 790562244) index="0" unique_id=1350568459]
+[node name="window_glass_bottom1_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_bottom1_002" parent_id_path=PackedInt32Array(718639627, 863629853) index="0" unique_id=1915592480]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0.013446808, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_bottom2_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_bottom2_002" parent_id_path=PackedInt32Array(718639627, 1476693078) index="0" unique_id=1547287862]
+[node name="window_glass_bottom2_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_bottom2_002" parent_id_path=PackedInt32Array(718639627, 975022047) index="0" unique_id=1208499903]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0.013446808, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_top1_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_top1_002" parent_id_path=PackedInt32Array(718639627, 2100591456) index="0" unique_id=1519554275]
+[node name="window_glass_top1_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_top1_002" parent_id_path=PackedInt32Array(718639627, 778760828) index="0" unique_id=1773735501]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0.013446808, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_top2_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_top2_002" parent_id_path=PackedInt32Array(718639627, 1411482426) index="0" unique_id=1950790181]
+[node name="window_glass_top2_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_top2_002" parent_id_path=PackedInt32Array(718639627, 100076297) index="0" unique_id=709487173]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0.013446808, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="table1" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="67" unique_id=1226349159]
+[node name="table1" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="67" unique_id=986243252]
 visible = false
 
-[node name="table2" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="68" unique_id=1221482471]
+[node name="table2" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="68" unique_id=1997641896]
 visible = false
 
-[node name="table3" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="69" unique_id=80466368]
+[node name="table3" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="69" unique_id=1623005792]
 visible = false
 
-[node name="table4" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="70" unique_id=2038669513]
+[node name="table4" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="70" unique_id=1885128055]
 visible = false
 
-[node name="table5" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="71" unique_id=641139393]
+[node name="table5" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="71" unique_id=847125720]
 visible = false
 
-[node name="table6" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="72" unique_id=865584742]
+[node name="table6" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="72" unique_id=321372067]
 visible = false
 
-[node name="table7" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="73" unique_id=829902937]
+[node name="table7" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="73" unique_id=4920364]
 visible = false
 
-[node name="table8" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="74" unique_id=519248621]
+[node name="table8" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="74" unique_id=1148291918]
 visible = false
 
-[node name="table9" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="75" unique_id=1789742562]
+[node name="table9" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="75" unique_id=2041379854]
 visible = false
 
-[node name="table10" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="76" unique_id=10044844]
+[node name="table10" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="76" unique_id=101497683]
 visible = false
 
-[node name="table11" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="77" unique_id=1246861279]
+[node name="table11" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="77" unique_id=686877730]
 visible = false
 
-[node name="table12" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="78" unique_id=1709481934]
+[node name="table12" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="78" unique_id=575081858]
 visible = false
 
-[node name="table13" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="79" unique_id=449734299]
+[node name="table13" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="79" unique_id=2145894678]
 visible = false
 
-[node name="table14" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="80" unique_id=412050497]
+[node name="table14" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="80" unique_id=1433576019]
 visible = false
 
-[node name="table_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="81" unique_id=1893369579]
+[node name="table_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="81" unique_id=1795085088]
 visible = false
 
-[node name="table_and_chair" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="82" unique_id=1677279473]
+[node name="table_and_chair" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="82" unique_id=1601989607]
 visible = false
 
-[node name="table_and_chair2" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="83" unique_id=1137705246]
+[node name="table_and_chair2" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="83" unique_id=729423552]
 visible = false
 
-[node name="table_and_chair3" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="84" unique_id=1921795452]
+[node name="table_and_chair3" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="84" unique_id=1477450181]
 visible = false
 
-[node name="table_and_chair4" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="85" unique_id=1979470659]
+[node name="table_and_chair4" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="85" unique_id=1827672609]
 visible = false
 
-[node name="table_and_chair8" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="86" unique_id=641655917]
+[node name="table_and_chair8" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="86" unique_id=691932819]
 visible = false
 
-[node name="table_and_chair13" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="87" unique_id=1822451356]
+[node name="table_and_chair13" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="87" unique_id=3548664]
 visible = false
 
-[node name="table_and_chair15" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="88" unique_id=1558539857]
+[node name="table_and_chair15" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="88" unique_id=160522914]
 visible = false
 
-[node name="table_and_chair16" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="89" unique_id=1055103434]
+[node name="table_and_chair16" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="89" unique_id=324085227]
 visible = false
 
-[node name="table_and_chair17" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="90" unique_id=1456411545]
+[node name="table_and_chair17" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="90" unique_id=415900891]
 visible = false
 
-[node name="table_and_chair22" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="91" unique_id=66934861]
+[node name="table_and_chair22" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="91" unique_id=1575506481]
 visible = false
 
-[node name="table_and_chair24" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="92" unique_id=1314455964]
+[node name="table_and_chair24" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="92" unique_id=342127278]
 visible = false
 
-[node name="table_and_chair29" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="93" unique_id=1043422108]
+[node name="table_and_chair29" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="93" unique_id=1105080327]
 visible = false
 
-[node name="teacher_table" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1921737666) index="94" unique_id=79447832]
+[node name="teacher_table" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="94" unique_id=425226294]
 transform = Transform3D(-1, 0, 1.2246469e-16, 0, 1, 0, -1.2246469e-16, 0, -1, -15.243273, 0.38972056, -16.483736)
 
 [node name="Rains" type="GPUParticles3D" parent="." unique_id=1869536449]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.390751, 21.296562, -12.388921)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.4890232, 21.296562, -12.388921)
 amount = 2500
 lifetime = 5.0
 visibility_aabb = AABB(-15.082985, -174.29666, -10.166343, 30.12458, 175.29663, 20.401722)
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_0156v")
+draw_pass_1 = SubResource("RibbonTrailMesh_spk3n")
+
+[node name="Rains2" type="GPUParticles3D" parent="." unique_id=1990369124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4237542, 21.296562, 17.175976)
+amount = 2500
+lifetime = 5.0
+visibility_aabb = AABB(-15.082985, -174.29666, -10.166343, 30.12458, 175.29663, 20.401722)
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_260li")
 draw_pass_1 = SubResource("RibbonTrailMesh_spk3n")
 
 [node name="Drops" type="GPUParticles3D" parent="." unique_id=922333133]
@@ -320,7 +344,7 @@ use_model_front = true
 [node name="ybot" parent="Path3D/PathFollow3D" unique_id=1227952326 instance=ExtResource("8_vw3gs")]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Path3D/PathFollow3D/ybot/Armature" parent_id_path=PackedInt32Array(1227952326, 747955665) index="0" unique_id=998691427]
+[node name="Skeleton3D" parent="Path3D/PathFollow3D/ybot/Armature" parent_id_path=PackedInt32Array(1227952326, 74936487) index="0" unique_id=385045154]
 bones/0/position = Vector3(0.26167607, -0.12629427, -98.995995)
 bones/0/rotation = Quaternion(-0.7278332, -0.053429227, 0.012382726, 0.6835575)
 bones/1/rotation = Quaternion(0.13600096, 0.078378804, 0.98449284, -0.078322425)
@@ -405,7 +429,7 @@ bones/62/rotation = Quaternion(-0.14409198, -0.07617232, 0.27720702, 0.9468852)
 bones/63/position = Vector3(2.9802413e-07, 4.3821263, 4.9219307e-06)
 bones/63/rotation = Quaternion(-0.1552009, 0.074678905, -0.026045365, 0.9847118)
 
-[node name="AnimationPlayer" parent="Path3D/PathFollow3D/ybot" index="1" unique_id=248770719]
+[node name="AnimationPlayer" parent="Path3D/PathFollow3D/ybot" index="1" unique_id=1207711463]
 autoplay = &"walking"
 
 [node name="Tables" type="Node3D" parent="." unique_id=1976683014]

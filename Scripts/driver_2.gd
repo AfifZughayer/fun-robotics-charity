@@ -4,6 +4,7 @@ const START_TIME = 20
 const MONOLGUE_TIME = 10
 
 @export var rain: GPUParticles3D
+@export var rain2: GPUParticles3D
 @export var drops: GPUParticles3D
 
 @export var env: WorldEnvironment
@@ -57,6 +58,7 @@ func _ready() -> void:
 	
 	tween = create_tween()
 	rain.emitting = false
+	rain2.emitting = false
 	drops.emitting = false
 	tween.set_parallel()
 	tween.tween_property(light, "light_energy", 1, 3)
