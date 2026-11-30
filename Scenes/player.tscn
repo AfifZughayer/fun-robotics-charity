@@ -34,7 +34,7 @@ size = Vector2(2, 2)
 [node name="player_temp" parent="." unique_id=31330168 instance=ExtResource("1_fkybt")]
 transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, -0.282, 0.09441149)
 
-[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="player_temp/Armature/Skeleton3D" parent_id_path=PackedInt32Array(31330168, 149900240) index="4" unique_id=760486435]
+[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="player_temp/Armature/Skeleton3D" parent_id_path=PackedInt32Array(31330168, 35366754) index="4" unique_id=760486435]
 setting_count = 2
 settings/0/target_node = NodePath("../../../../LeftHand/Marker3D")
 settings/0/pole_node = NodePath("../../../../LPole")
@@ -59,7 +59,7 @@ settings/1/end_bone = 46
 settings/1/use_virtual_end = false
 settings/1/extend_end_bone = false
 
-[node name="LookAtModifier3D" type="LookAtModifier3D" parent="player_temp/Armature/Skeleton3D" parent_id_path=PackedInt32Array(31330168, 149900240) index="5" unique_id=244303285]
+[node name="LookAtModifier3D" type="LookAtModifier3D" parent="player_temp/Armature/Skeleton3D" parent_id_path=PackedInt32Array(31330168, 35366754) index="5" unique_id=244303285]
 transform = Transform3D(1, 7.1054274e-15, 0, -7.1054274e-15, 1, 0, 0, 0, 1, 0, 0, 0)
 target_node = NodePath("../../../../XRCamera3D")
 
