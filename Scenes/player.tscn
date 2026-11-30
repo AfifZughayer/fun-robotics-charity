@@ -5,10 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://njx823gyk04n" path="res://addons/godot-xr-tools/hands/scenes/highpoly/left_hand.tscn" id="2_6t5aa"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="3_fkybt"]
 [ext_resource type="PackedScene" uid="uid://raeeicvvindd" path="res://addons/godot-xr-tools/hands/scenes/highpoly/right_hand.tscn" id="3_vgqql"]
+[ext_resource type="Shader" uid="uid://crgou0mlv2l0s" path="res://addons/godot-xr-tools/effects/fade.gdshader" id="3_x3wgy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v0iea"]
 render_priority = 0
 shader = ExtResource("1_v0iea")
+shader_parameter/blur_amount = 0.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_0156v"]
 material = SubResource("ShaderMaterial_v0iea")
@@ -16,12 +18,23 @@ size = Vector2(2, 2)
 subdivide_width = 5
 subdivide_depth = 5
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x3wgy"]
+render_priority = 50
+shader = ExtResource("3_x3wgy")
+shader_parameter/albedo = Color(0, 0, 0, 1)
+shader_parameter/alpha = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_fkybt"]
+material = SubResource("ShaderMaterial_x3wgy")
+custom_aabb = AABB(-5000, -5000, -5000, 10000, 10000, 10000)
+size = Vector2(2, 2)
+
 [node name="XROrigin3D" type="XROrigin3D" unique_id=907830045]
 
 [node name="player_temp" parent="." unique_id=31330168 instance=ExtResource("1_fkybt")]
-transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 0, 0)
+transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, -0.282, 0.09441149)
 
-[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="player_temp/Armature/Skeleton3D" parent_id_path=PackedInt32Array(31330168, 183734814) index="4" unique_id=760486435]
+[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="player_temp/Armature/Skeleton3D" parent_id_path=PackedInt32Array(31330168, 149900240) index="4" unique_id=760486435]
 setting_count = 2
 settings/0/target_node = NodePath("../../../../LeftHand/Marker3D")
 settings/0/pole_node = NodePath("../../../../LPole")
@@ -46,16 +59,19 @@ settings/1/end_bone = 46
 settings/1/use_virtual_end = false
 settings/1/extend_end_bone = false
 
-[node name="LookAtModifier3D" type="LookAtModifier3D" parent="player_temp/Armature/Skeleton3D" parent_id_path=PackedInt32Array(31330168, 183734814) index="5" unique_id=244303285]
+[node name="LookAtModifier3D" type="LookAtModifier3D" parent="player_temp/Armature/Skeleton3D" parent_id_path=PackedInt32Array(31330168, 149900240) index="5" unique_id=244303285]
 transform = Transform3D(1, 7.1054274e-15, 0, -7.1054274e-15, 1, 0, 0, 0, 1, 0, 0, 0)
 target_node = NodePath("../../../../XRCamera3D")
 
 [node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=416253833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="XRCamera3D" unique_id=821321941]
+[node name="Blur" type="MeshInstance3D" parent="XRCamera3D" unique_id=821321941]
 visible = false
 mesh = SubResource("QuadMesh_0156v")
+
+[node name="Fade" type="MeshInstance3D" parent="XRCamera3D" unique_id=518377845]
+mesh = SubResource("QuadMesh_fkybt")
 
 [node name="LeftHand" type="XRController3D" parent="." unique_id=108358260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.43465835)
@@ -64,9 +80,10 @@ tracker = &"left_hand"
 [node name="LeftHand" parent="LeftHand" unique_id=1885081322 instance=ExtResource("2_6t5aa")]
 
 [node name="FunctionPickup" parent="LeftHand" unique_id=1036746161 instance=ExtResource("3_fkybt")]
+ranged_enable = false
 
 [node name="Marker3D" type="Marker3D" parent="LeftHand" unique_id=1420343749]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.075619906)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.09781152)
 
 [node name="RightHand" type="XRController3D" parent="." unique_id=1769851802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
@@ -75,14 +92,15 @@ tracker = &"right_hand"
 [node name="RightHand" parent="RightHand" unique_id=622823477 instance=ExtResource("3_vgqql")]
 
 [node name="FunctionPickup" parent="RightHand" unique_id=1401449450 instance=ExtResource("3_fkybt")]
+ranged_enable = false
 
 [node name="Marker3D" type="Marker3D" parent="RightHand" unique_id=1216852679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.075619906)
 
 [node name="LPole" type="Marker3D" parent="." unique_id=121965114]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.2, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.6, 0.2)
 
 [node name="RPole" type="Marker3D" parent="." unique_id=949451563]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.2, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.6, 0.2)
 
 [editable path="player_temp"]
