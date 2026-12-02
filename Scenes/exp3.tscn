@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cb7r00lnh4er1"]
+
+[ext_resource type="Texture2D" uid="uid://deefhexqcsudf" path="res://Models/living_room/qwantani_noon_puresky_4k.exr" id="1_v6a8r"]
+[ext_resource type="PackedScene" uid="uid://di1d31a3bbp14" path="res://Models/desert/desert.blend" id="2_5mqsm"]
+[ext_resource type="PackedScene" uid="uid://btcu71gitg6tx" path="res://Scenes/player.tscn" id="3_vocv2"]
+[ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="4_0x7vk"]
+[ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="5_35wev"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="6_ruyl2"]
+[ext_resource type="PackedScene" uid="uid://dwsnj8q48071q" path="res://Models/mosque/mosque.blend" id="7_0x7vk"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_v8qjt"]
+panorama = ExtResource("1_v6a8r")
+
+[sub_resource type="Sky" id="Sky_p5wjf"]
+sky_material = SubResource("PanoramaSkyMaterial_v8qjt")
+
+[sub_resource type="Environment" id="Environment_0156v"]
+background_mode = 2
+sky = SubResource("Sky_p5wjf")
+
+[node name="Exp3" type="Node3D" unique_id=141275433]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=557288371]
+transform = Transform3D(-0.86602545, -0.39168316, -0.31078035, 0, -0.6215606, 0.7833661, -0.5000001, 0.67841494, 0.5382872, -10.204465, 11.783095, 17.674646)
+light_color = Color(1, 0.52156866, 0, 1)
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=615327788]
+environment = SubResource("Environment_0156v")
+
+[node name="desert" parent="." unique_id=1477918761 instance=ExtResource("2_5mqsm")]
+
+[node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("3_vocv2")]
+
+[node name="new_player" parent="XROrigin3D" index="0" unique_id=414104516]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.4045747e-08, 0, 0.16066462)
+
+[node name="MovementDirect" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(907830045, 622823477) index="2" unique_id=1998915899 instance=ExtResource("4_0x7vk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 1)
+
+[node name="MovementTurn" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(907830045, 622823477) index="3" unique_id=713097921 instance=ExtResource("5_35wev")]
+turn_mode = 2
+
+[node name="PlayerBody" parent="XROrigin3D" unique_id=172787250 instance=ExtResource("6_ruyl2")]
+
+[node name="mosque" parent="XROrigin3D" unique_id=1942025794 instance=ExtResource("7_0x7vk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.281322, 0, -19.720533)
+
+[editable path="XROrigin3D"]

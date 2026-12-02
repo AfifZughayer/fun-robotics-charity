@@ -1,0 +1,26 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://pc2wdcke6kmd"]
+
+[ext_resource type="Texture2D" uid="uid://8pbgr254ekbl" path="res://Models/desert/desert_Ground093C_4K-JPG_Color.jpg" id="1_8nnq1"]
+[ext_resource type="Texture2D" uid="uid://dn31gypdavaxo" path="res://Models/desert/Ground093C_4K-JPG_AmbientOcclusion.jpg" id="2_mqgnk"]
+[ext_resource type="Texture2D" uid="uid://6twxn70f53vh" path="res://Models/desert/desert_Ground093C_4K-JPG_Roughness.jpg" id="2_q34et"]
+[ext_resource type="Texture2D" uid="uid://bxuirhc7qfcqq" path="res://Models/desert/Ground093C_4K-JPG_Displacement.jpg" id="3_5wbcm"]
+[ext_resource type="Texture2D" uid="uid://bcwxarbm5e217" path="res://Models/desert/desert_Ground093C_4K-JPG_NormalDX.jpg" id="3_mqgnk"]
+
+[resource]
+resource_name = "Material"
+cull_mode = 2
+specular_mode = 2
+albedo_color = Color(1, 0.70980394, 0, 1)
+albedo_texture = ExtResource("1_8nnq1")
+metallic_texture = ExtResource("2_q34et")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_q34et")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_mqgnk")
+ao_enabled = true
+ao_texture = ExtResource("2_mqgnk")
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("3_5wbcm")
+metadata/_gltf_primary_texture_coord = 0

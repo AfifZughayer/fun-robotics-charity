@@ -17,6 +17,8 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8o7e3"]
 albedo_texture = ExtResource("2_4v5hb")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_260li"]
+
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_v8qjt"]
 panorama = ExtResource("2_4v5hb")
 
@@ -67,11 +69,17 @@ representative = NodePath("../Path3D")
 hand = NodePath("../Path3D/PathFollow3D/ybot/Hand")
 
 [node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("4_yyuxi")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.454726, -0.3618822, -1.1602342)
+transform = Transform3D(0.9867295, 0, -0.16237363, 0, 1, 0, 0.16237363, 0, 0.9867295, -0.97330713, -0.42757833, 1.1650382)
 current = true
 
-[node name="Blur" parent="XROrigin3D/XRCamera3D" parent_id_path=PackedInt32Array(907830045, 416253833) index="0" unique_id=821321941]
+[node name="XRCamera3D" parent="XROrigin3D" index="1" unique_id=416253833]
+transform = Transform3D(1, 0, 0, 0, 0.9998493, 0.017358614, 0, -0.017358614, 0.9998493, 0, 1.7, 0)
+
+[node name="Blur" parent="XROrigin3D/XRCamera3D" index="0" unique_id=821321941]
 visible = true
+
+[node name="Fade" parent="XROrigin3D/XRCamera3D" index="1" unique_id=518377845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0026609898, 0, -0.0010752678)
 
 [node name="Sketchfab_Scene" parent="." unique_id=75110584 instance=ExtResource("1_0q2kq")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
@@ -82,13 +90,8 @@ material_override = SubResource("StandardMaterial3D_8o7e3")
 [node name="MesaCentro02_Mdeira_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/MesaCentro02/Object_63" parent_id_path=PackedInt32Array(75110584, 656217461) index="0" unique_id=1510875233]
 transform = Transform3D(1, 0, 0, 0, 1, 3.2099609e-22, 0, 3.2099609e-22, 1, -2.3841858e-07, 2.3841858e-07, 2.722271)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur01/Object_66/abajur01_pantala_0" parent_id_path=PackedInt32Array(75110584, 152730149) index="0" unique_id=1792537992]
-transform = Transform3D(1.7836758, 0, 0, 0, 1.7836758, -5.684342e-14, 0, 5.684342e-14, 1.7836758, 0.74220276, 3.5302734, -1.4305115e-06)
-light_color = Color(1, 0.7882353, 0.44705883, 1)
-light_specular = 5.0
-shadow_enabled = true
-shadow_bias = 5.0
-omni_range = 1.0
+[node name="abajur01_pantala_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur01/abajur01_pantala/Object_70" parent_id_path=PackedInt32Array(75110584, 1896635537) index="0" unique_id=1043876564]
+surface_material_override/0 = SubResource("StandardMaterial3D_260li")
 
 [node name="cortina001_Cortinas_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/cortina001" parent_id_path=PackedInt32Array(75110584, 1910354322) index="0" unique_id=1856329969]
 visible = false
@@ -99,23 +102,17 @@ visible = false
 [node name="abajur002_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur002/Object_138" parent_id_path=PackedInt32Array(75110584, 698514811) index="0" unique_id=955403565]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.0036811829, 0.0094156265, -0.02145195)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur002/Object_138/abajur002_pantala_0" index="0" unique_id=103737836]
-transform = Transform3D(1.7836758, 0, 0, 0, 1.7836758, -5.684342e-14, 0, 5.684342e-14, 1.7836758, 0.74220276, 3.5302734, -1.4305115e-06)
-light_color = Color(1, 0.7882353, 0.44705883, 1)
-light_specular = 5.0
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=43707298]
+transform = Transform3D(0.030659914, 0.48241422, -0.87540627, -0.06991344, 0.8747081, 0.4795808, 0.99708194, 0.0464988, 0.06054566, -2.1485333, 1.5352286, 1.22516)
 shadow_enabled = true
-shadow_bias = 5.0
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=516756539]
+transform = Transform3D(0.9567113, -0.006822735, 0.2909593, -0.12813249, 0.88775074, 0.44213253, -0.26131582, -0.46027458, 0.8484467, 0.16863838, 1.4017458, 3.2949855)
+shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1512423325]
 environment = SubResource("Environment_u063t")
 compositor = SubResource("Compositor_eerqp")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=404933916]
-transform = Transform3D(-0.56602436, 0.4004739, -0.7205812, -0.24812914, 0.75078684, 0.61216927, 0.78616047, 0.5253, -0.32559443, -90.088875, 1.4042656, 44.601425)
-shadow_enabled = true
-directional_shadow_blend_splits = true
-directional_shadow_fade_start = 0.0
-directional_shadow_max_distance = 10.0
 
 [node name="BookSnapZone" parent="." unique_id=873919805 instance=ExtResource("5_ysj2q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4516069, 0.519777, -0.23308468)
@@ -144,7 +141,7 @@ curve = SubResource("Curve3D_hgxex")
 script = ExtResource("7_kd21e")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=147746105]
-transform = Transform3D(-0.03967985, 0, 0.99918497, 0, 0.99999857, 0, -0.99918383, 0, -0.039679896, 0.07768786, 0.000175741, -0.21957138)
+transform = Transform3D(-0.039679803, 0, 0.9991837, 0, 0.99999857, 0, -0.9991826, 0, -0.039679848, 0.07768786, 0.000175741, -0.21957138)
 progress = 2.0113907
 rotation_mode = 1
 use_model_front = true
@@ -152,7 +149,7 @@ use_model_front = true
 [node name="ybot" parent="Path3D/PathFollow3D" unique_id=1290814718 instance=ExtResource("8_8hx6f")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Path3D/PathFollow3D/ybot" index="1" unique_id=79689888]
+[node name="AnimationPlayer" parent="Path3D/PathFollow3D/ybot" index="1" unique_id=248770719]
 autoplay = &"walking"
 
 [node name="Hand" parent="Path3D/PathFollow3D/ybot" unique_id=1734657259 instance=ExtResource("11_nlref")]
@@ -168,8 +165,11 @@ shape = SubResource("SphereShape3D_eri4c")
 [node name="无标题" parent="." unique_id=2078153268 instance=ExtResource("12_hgxex")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5887573, 21.798515, -16.671371)
 
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=470072094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41233337, 2.1427748, 0.39127493)
+omni_attenuation = 2.0
+
 [editable path="XROrigin3D"]
-[editable path="XROrigin3D/player_temp"]
 [editable path="Sketchfab_Scene"]
 [editable path="Phone"]
 [editable path="Phone/phone"]

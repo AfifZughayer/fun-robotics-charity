@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://btcu71gitg6tx"]
 
-[ext_resource type="PackedScene" uid="uid://bmwg5wmj53q77" path="res://Models/Characters/player_temp.blend" id="1_fkybt"]
 [ext_resource type="Shader" uid="uid://c1q5jrk0uwju" path="res://Shaders/blur.gdshader" id="1_v0iea"]
 [ext_resource type="PackedScene" uid="uid://njx823gyk04n" path="res://addons/godot-xr-tools/hands/scenes/highpoly/left_hand.tscn" id="2_6t5aa"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="3_fkybt"]
 [ext_resource type="PackedScene" uid="uid://raeeicvvindd" path="res://addons/godot-xr-tools/hands/scenes/highpoly/right_hand.tscn" id="3_vgqql"]
 [ext_resource type="Shader" uid="uid://crgou0mlv2l0s" path="res://addons/godot-xr-tools/effects/fade.gdshader" id="3_x3wgy"]
+[ext_resource type="PackedScene" uid="uid://hwxkthnq3mtn" path="res://Models/Characters/new_player.blend" id="6_x3wgy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v0iea"]
 render_priority = 0
@@ -31,37 +31,8 @@ size = Vector2(2, 2)
 
 [node name="XROrigin3D" type="XROrigin3D" unique_id=907830045]
 
-[node name="player_temp" parent="." unique_id=31330168 instance=ExtResource("1_fkybt")]
-transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, -0.282, 0.09441149)
-
-[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="player_temp/Armature/Skeleton3D" parent_id_path=PackedInt32Array(31330168, 35366754) index="4" unique_id=760486435]
-setting_count = 2
-settings/0/target_node = NodePath("../../../../LeftHand/Marker3D")
-settings/0/pole_node = NodePath("../../../../LPole")
-settings/0/root_bone_name = "mixamorig_LeftArm"
-settings/0/root_bone = 15
-settings/0/middle_bone_name = "mixamorig_LeftForeArm"
-settings/0/middle_bone = 16
-settings/0/pole_direction = 0
-settings/0/end_bone_name = "mixamorig_LeftHand"
-settings/0/end_bone = 17
-settings/0/use_virtual_end = false
-settings/0/extend_end_bone = false
-settings/1/target_node = NodePath("../../../../RightHand/Marker3D")
-settings/1/pole_node = NodePath("../../../../RPole")
-settings/1/root_bone_name = "mixamorig_RightArm"
-settings/1/root_bone = 44
-settings/1/middle_bone_name = "mixamorig_RightForeArm"
-settings/1/middle_bone = 45
-settings/1/pole_direction = 0
-settings/1/end_bone_name = "mixamorig_RightHand"
-settings/1/end_bone = 46
-settings/1/use_virtual_end = false
-settings/1/extend_end_bone = false
-
-[node name="LookAtModifier3D" type="LookAtModifier3D" parent="player_temp/Armature/Skeleton3D" parent_id_path=PackedInt32Array(31330168, 35366754) index="5" unique_id=244303285]
-transform = Transform3D(1, 7.1054274e-15, 0, -7.1054274e-15, 1, 0, 0, 0, 1, 0, 0, 0)
-target_node = NodePath("../../../../XRCamera3D")
+[node name="new_player" parent="." unique_id=414104516 instance=ExtResource("6_x3wgy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=416253833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
@@ -102,5 +73,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.6, 0.2)
 
 [node name="RPole" type="Marker3D" parent="." unique_id=949451563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.6, 0.2)
-
-[editable path="player_temp"]

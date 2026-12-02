@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://n0b3yoa6sr8f"]
+
+[ext_resource type="Texture2D" uid="uid://dp7ns712af3at" path="res://Models/Characters/textures/Ch01_1001_Diffuse.png" id="1_23vnq"]
+[ext_resource type="Texture2D" uid="uid://by6702i2yfb7n" path="res://Models/Characters/textures/Ch01_1001_Glossiness.png" id="2_2m6wx"]
+[ext_resource type="Texture2D" uid="uid://csyoclki31m6c" path="res://Models/Characters/textures/Ch01_1001_Normal.png" id="3_1wlgp"]
+
+[resource]
+resource_name = "Ch01_body"
+transparency = 4
+cull_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_23vnq")
+metallic_specular = 0.0
+metallic_texture = ExtResource("2_2m6wx")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_2m6wx")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_1wlgp")
+metadata/_gltf_primary_texture_coord = 0

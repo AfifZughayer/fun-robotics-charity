@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://6ry0kv2f6lxa"]
+
+[ext_resource type="Texture2D" uid="uid://dp7ns712af3at" path="res://Models/Characters/textures/Ch01_1001_Diffuse.png" id="1_huepl"]
+[ext_resource type="Texture2D" uid="uid://csyoclki31m6c" path="res://Models/Characters/textures/Ch01_1001_Normal.png" id="2_1d86r"]
+
+[resource]
+resource_name = "Ch01_hair"
+transparency = 4
+cull_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_huepl")
+metallic_specular = 0.0
+roughness = 0.5527864
+normal_enabled = true
+normal_texture = ExtResource("2_1d86r")
+metadata/_gltf_primary_texture_coord = 0

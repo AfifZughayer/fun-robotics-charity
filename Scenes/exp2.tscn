@@ -15,7 +15,7 @@
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_4xcje"]
 panorama = ExtResource("2_m81is")
-energy_multiplier = 0.25
+energy_multiplier = 0.5
 
 [sub_resource type="Sky" id="Sky_0156v"]
 sky_material = SubResource("PanoramaSkyMaterial_4xcje")
@@ -106,7 +106,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.74
 environment = SubResource("Environment_m81is")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1901579428]
-transform = Transform3D(-0.9981288, -0.035791866, 0.04957608, -0.02782374, 0.9878354, 0.15299337, -0.054448906, 0.1513277, -0.9869828, 3.666543, 3.521913, -6.3560143)
+transform = Transform3D(-0.95822996, -0.07824298, 0.27508786, 0.009071257, 0.953051, 0.30267388, -0.28585488, 0.2925266, -0.91253227, 3.666543, 3.521913, -6.3560143)
 light_energy = 0.2
 shadow_enabled = true
 directional_shadow_blend_splits = true
@@ -489,7 +489,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -1, -0.6634599, 0, 0.35320663)
 visible = false
 
 [editable path="XROrigin3D"]
-[editable path="XROrigin3D/player_temp"]
 [editable path="old_school"]
 [editable path="Path3D/PathFollow3D/ybot"]
 [editable path="Sketchfab_Scene"]

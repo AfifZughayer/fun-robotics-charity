@@ -70,4 +70,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.022995, 0, -9.611912)
 mesh = SubResource("BoxMesh_0156v")
 
 [editable path="XROrigin3D"]
-[editable path="XROrigin3D/player_temp"]
