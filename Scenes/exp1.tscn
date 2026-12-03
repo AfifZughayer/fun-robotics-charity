@@ -84,22 +84,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0026609898, 0, -0.001075267
 [node name="Sketchfab_Scene" parent="." unique_id=75110584 instance=ExtResource("1_0q2kq")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 
-[node name="Escada_Porta-Madeira_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Escada" parent_id_path=PackedInt32Array(75110584, 1520764184) index="1" unique_id=820511573]
+[node name="Escada_Porta-Madeira_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Escada" parent_id_path=PackedInt32Array(75110584, 1178774288) index="1" unique_id=704653022]
 material_override = SubResource("StandardMaterial3D_8o7e3")
 
-[node name="MesaCentro02_Mdeira_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/MesaCentro02/Object_63" parent_id_path=PackedInt32Array(75110584, 656217461) index="0" unique_id=1510875233]
+[node name="MesaCentro02_Mdeira_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/MesaCentro02/Object_63" parent_id_path=PackedInt32Array(75110584, 1074490717) index="0" unique_id=2045018120]
 transform = Transform3D(1, 0, 0, 0, 1, 3.2099609e-22, 0, 3.2099609e-22, 1, -2.3841858e-07, 2.3841858e-07, 2.722271)
 
-[node name="abajur01_pantala_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur01/abajur01_pantala/Object_70" parent_id_path=PackedInt32Array(75110584, 1896635537) index="0" unique_id=1043876564]
+[node name="abajur01_pantala_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur01/abajur01_pantala/Object_70" parent_id_path=PackedInt32Array(75110584, 1659672670) index="0" unique_id=1086010084]
 surface_material_override/0 = SubResource("StandardMaterial3D_260li")
 
-[node name="cortina001_Cortinas_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/cortina001" parent_id_path=PackedInt32Array(75110584, 1910354322) index="0" unique_id=1856329969]
+[node name="cortina001_Cortinas_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/cortina001" parent_id_path=PackedInt32Array(75110584, 1944486438) index="0" unique_id=641629895]
 visible = false
 
-[node name="abajur002" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 524334517) index="33" unique_id=2128407166]
+[node name="abajur002" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 192470731) index="33" unique_id=1235365384]
 visible = false
 
-[node name="abajur002_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur002/Object_138" parent_id_path=PackedInt32Array(75110584, 698514811) index="0" unique_id=955403565]
+[node name="abajur002_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur002/Object_138" parent_id_path=PackedInt32Array(75110584, 1075093343) index="0" unique_id=1064897589]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.0036811829, 0.0094156265, -0.02145195)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=43707298]
@@ -132,7 +132,7 @@ second_hand_grab = 2
 transform = Transform3D(-0.08933115, 0, -0.99600196, 0, 1, 0, 0.99600196, 0, -0.08933115, 1.4526831, 0.54097044, -1.6206107)
 ranged_grab_method = 2
 
-[node name="Cube_001" parent="Phone/phone" parent_id_path=PackedInt32Array(1357086435, 1002160086) index="1" unique_id=181992335]
+[node name="Cube_001" parent="Phone/phone" parent_id_path=PackedInt32Array(1357086435, 1002160086) index="1" unique_id=269782312]
 mesh = null
 
 [node name="Path3D" type="Path3D" parent="." unique_id=489127160]
@@ -141,7 +141,7 @@ curve = SubResource("Curve3D_hgxex")
 script = ExtResource("7_kd21e")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=147746105]
-transform = Transform3D(-0.039679803, 0, 0.9991837, 0, 0.99999857, 0, -0.9991826, 0, -0.039679848, 0.07768786, 0.000175741, -0.21957138)
+transform = Transform3D(-0.0396798, 0, 0.99918365, 0, 0.99999857, 0, -0.9991825, 0, -0.039679844, 0.07768786, 0.000175741, -0.21957138)
 progress = 2.0113907
 rotation_mode = 1
 use_model_front = true
@@ -149,7 +149,7 @@ use_model_front = true
 [node name="ybot" parent="Path3D/PathFollow3D" unique_id=1290814718 instance=ExtResource("8_8hx6f")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Path3D/PathFollow3D/ybot" index="1" unique_id=248770719]
+[node name="AnimationPlayer" parent="Path3D/PathFollow3D/ybot" index="1" unique_id=2013093775]
 autoplay = &"walking"
 
 [node name="Hand" parent="Path3D/PathFollow3D/ybot" unique_id=1734657259 instance=ExtResource("11_nlref")]

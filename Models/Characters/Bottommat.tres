@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://clj43rrnnogko"]
+
+[ext_resource type="Texture2D" uid="uid://c71n7l00rl8sf" path="res://Models/Characters/textures/Remy_Bottom_Diffuse.png" id="1_ihbay"]
+[ext_resource type="Texture2D" uid="uid://cweq1hc00l4kt" path="res://Models/Characters/textures/Remy_Bottom_Gloss.png" id="2_glamf"]
+[ext_resource type="Texture2D" uid="uid://fbq1gjypgf7p" path="res://Models/Characters/textures/Remy_Bottom_Normal.png" id="3_qy7w8"]
+
+[resource]
+resource_name = "Bottommat"
+cull_mode = 2
+albedo_texture = ExtResource("1_ihbay")
+metallic_texture = ExtResource("2_glamf")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_glamf")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.0
+normal_texture = ExtResource("3_qy7w8")
+metadata/_gltf_primary_texture_coord = 0

@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://fwhn3fegeev"]
+
+[ext_resource type="Texture2D" uid="uid://dabiev7eeo3j2" path="res://Models/Characters/textures/Remy_Body_Diffuse.png" id="1_d25ph"]
+[ext_resource type="Texture2D" uid="uid://3dq4u5salkqd" path="res://Models/Characters/textures/Remy_Body_Gloss.png" id="2_2xtbh"]
+[ext_resource type="Texture2D" uid="uid://dh25fo154jtpf" path="res://Models/Characters/textures/Remy_Body_Normal.png" id="3_vwsxn"]
+
+[resource]
+resource_name = "Bodymat"
+cull_mode = 2
+albedo_texture = ExtResource("1_d25ph")
+metallic_texture = ExtResource("2_2xtbh")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_2xtbh")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.0
+normal_texture = ExtResource("3_vwsxn")
+metadata/_gltf_primary_texture_coord = 0

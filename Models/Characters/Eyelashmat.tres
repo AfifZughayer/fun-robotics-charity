@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://imvefmr6bl17"]
+
+[ext_resource type="Texture2D" uid="uid://d1baadok3ctgc" path="res://Models/Characters/textures/Remy_Body_Opacity.png" id="1_o6o6e"]
+[ext_resource type="Texture2D" uid="uid://3dq4u5salkqd" path="res://Models/Characters/textures/Remy_Body_Gloss.png" id="2_5etbf"]
+[ext_resource type="Texture2D" uid="uid://dh25fo154jtpf" path="res://Models/Characters/textures/Remy_Body_Normal.png" id="3_b0nsa"]
+
+[resource]
+resource_name = "Eyelashmat"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_o6o6e")
+metallic_texture = ExtResource("2_5etbf")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_5etbf")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.0
+normal_texture = ExtResource("3_b0nsa")
+metadata/_gltf_primary_texture_coord = 0

@@ -33,6 +33,8 @@ signal next
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	prepare_materials([old_board, old_table, old_walls, new_board, new_table, new_walls])
+	
 	new_board.visible = false
 	new_walls.visible = false
 	new_table.visible = false
@@ -75,6 +77,13 @@ func _ready() -> void:
 	replace(old_table, new_table)
 	await next
 	replace(old_walls, new_walls)
+
+func prepare_materials(objs) -> void:
+	for obj in objs:
+		var meshes = obj.find_children("*", "MeshInstance3D")
+		for m: MeshInstance3D in meshes:
+			var mat: StandardMaterial3D = m.get_active_material(0)
+			mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
 
 func replace(first, second) -> void:
 	var first_meshes = first.find_children("*", "MeshInstance3D")
