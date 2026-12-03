@@ -34,6 +34,31 @@ size = Vector2(2, 2)
 [node name="new_player" parent="." unique_id=414104516 instance=ExtResource("6_x3wgy")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
+[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="new_player/Armature/Skeleton3D" parent_id_path=PackedInt32Array(414104516, 169437184) index="5" unique_id=1659052061]
+setting_count = 2
+settings/0/target_node = NodePath("../../../../LeftHand")
+settings/0/pole_node = NodePath("../../../../LPole")
+settings/0/root_bone_name = "mixamorig12_LeftArm"
+settings/0/root_bone = 15
+settings/0/middle_bone_name = "mixamorig12_LeftForeArm"
+settings/0/middle_bone = 16
+settings/0/pole_direction = 0
+settings/0/end_bone_name = "mixamorig12_LeftHand"
+settings/0/end_bone = 17
+settings/0/use_virtual_end = false
+settings/0/extend_end_bone = false
+settings/1/target_node = NodePath("../../../../RightHand")
+settings/1/pole_node = NodePath("../../../../RPole")
+settings/1/root_bone_name = "mixamorig12_RightArm"
+settings/1/root_bone = 42
+settings/1/middle_bone_name = "mixamorig12_RightForeArm"
+settings/1/middle_bone = 43
+settings/1/pole_direction = 0
+settings/1/end_bone_name = "mixamorig12_RightHand"
+settings/1/end_bone = 44
+settings/1/use_virtual_end = false
+settings/1/extend_end_bone = false
+
 [node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=416253833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
@@ -49,6 +74,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.43465835)
 tracker = &"left_hand"
 
 [node name="LeftHand" parent="LeftHand" unique_id=1885081322 instance=ExtResource("2_6t5aa")]
+visible = false
 
 [node name="FunctionPickup" parent="LeftHand" unique_id=1036746161 instance=ExtResource("3_fkybt")]
 ranged_enable = false
@@ -61,6 +87,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
 tracker = &"right_hand"
 
 [node name="RightHand" parent="RightHand" unique_id=622823477 instance=ExtResource("3_vgqql")]
+visible = false
 
 [node name="FunctionPickup" parent="RightHand" unique_id=1401449450 instance=ExtResource("3_fkybt")]
 ranged_enable = false
@@ -73,3 +100,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.6, 0.2)
 
 [node name="RPole" type="Marker3D" parent="." unique_id=949451563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.6, 0.2)
+
+[editable path="new_player"]
