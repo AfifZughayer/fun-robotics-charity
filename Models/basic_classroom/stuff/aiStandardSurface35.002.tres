@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://2kedld8ahppc"]
+
+[resource]
+resource_name = "aiStandardSurface35.002"
+cull_mode = 2
+albedo_color = Color(0.7063983, 0.7072508, 0.7256637, 1)
+metallic = 1.0
+roughness = 0.5

@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dawspueucvopc"]
+
+[resource]
+resource_name = "kap_kolu.001"
+cull_mode = 2
+albedo_color = Color(0.6766388, 0.6855098, 0.7079646, 1)
+metallic = 0.72381175
+roughness = 0.18742914

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://csnq655l5ky5v"]
+
+[resource]
+resource_name = "AvatarHead.006"
+transparency = 4
+cull_mode = 2

@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://5xdmkk3uxqdv"]
+
+[resource]
+resource_name = "AvatarRightCornea.012"
+cull_mode = 2

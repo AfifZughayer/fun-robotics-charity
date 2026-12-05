@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bpctfnyti3aqn"]
+
+[ext_resource type="Texture2D" uid="uid://dwr58uyu7632j" path="res://Materials/PaintedPlaster015_4K-JPG/PaintedPlaster015_4K-JPG_AmbientOcclusion.jpg" id="AmbientOcclusion"]
+[ext_resource type="Texture2D" uid="uid://bo6jo7mh7ck0k" path="res://Materials/PaintedPlaster015_4K-JPG/PaintedPlaster015_4K-JPG_Color.jpg" id="Color"]
+[ext_resource type="Texture2D" uid="uid://djhyxdfxl2y1e" path="res://Materials/PaintedPlaster015_4K-JPG/PaintedPlaster015_4K-JPG_Displacement.jpg" id="Displacement"]
+[ext_resource type="Texture2D" uid="uid://hc2guqwhgck0" path="res://Materials/PaintedPlaster015_4K-JPG/PaintedPlaster015_4K-JPG_NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" uid="uid://br2jcjov3sn2d" path="res://Materials/PaintedPlaster015_4K-JPG/PaintedPlaster015_4K-JPG_Roughness.jpg" id="Roughness"]
+
+[resource]
+albedo_texture = ExtResource("Color")
+roughness_texture = ExtResource("Roughness")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+ao_enabled = true
+ao_texture = ExtResource("AmbientOcclusion")
+ao_texture_channel = 4
+heightmap_enabled = true
+heightmap_texture = ExtResource("Displacement")
+uv1_scale = Vector3(0.05, 0.05, 0.05)
+uv1_triplanar = true

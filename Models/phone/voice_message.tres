@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://da4wp30rtxogi" path="res://Sprites/voice_message.png" id="1_1bikh"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_28nig"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bikh"]
 resource_name = "Material.002"
 cull_mode = 2
 albedo_color = Color(0, 0, 0, 1)
@@ -13,7 +13,7 @@ emission_energy_multiplier = 2.0
 emission_operator = 1
 emission_texture = ExtResource("1_1bikh")
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_bhflr"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_28nig"]
 _surfaces = [{
 "aabb": AABB(-1, -1, -1, 2, 2, 2),
 "format": 34896613377,
@@ -35,7 +35,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_28nig"),
+"material": SubResource("StandardMaterial3D_1bikh"),
 "name": "Material.002",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -43,4 +43,4 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_bhflr")
+shadow_mesh = SubResource("ArrayMesh_28nig")

@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://tb5gyhdp11px"]
+
+[ext_resource type="Texture2D" uid="uid://dsllp3iw2rhg1" path="res://Models/basic_classroom/stuff/tables_sandalye_tahta_baseColor.jpg" id="1_85abb"]
+
+[resource]
+resource_name = "sandalye_tahta.002"
+cull_mode = 2
+albedo_texture = ExtResource("1_85abb")
+metadata/_gltf_primary_texture_coord = 0

@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://chlruqpyw3gmu"]
+
+[ext_resource type="Texture2D" uid="uid://bkdvvp8aik8by" path="res://Models/Characters/textures/Ch16_1001_Diffuse.png" id="1_jllfd"]
+[ext_resource type="Texture2D" uid="uid://o7in3ehi5ab0" path="res://Models/Characters/textures/Ch16_1001_Normal.png" id="2_tjblv"]
+
+[resource]
+resource_name = "Ch16_eyelashes"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_jllfd")
+roughness = 0.5527864
+normal_enabled = true
+normal_texture = ExtResource("2_tjblv")
+metadata/_gltf_primary_texture_coord = 0

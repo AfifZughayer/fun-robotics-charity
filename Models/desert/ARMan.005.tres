@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ct7ffrnq7ye53"]
+
+[resource]
+resource_name = "ARMan.005"
+transparency = 4
+cull_mode = 2

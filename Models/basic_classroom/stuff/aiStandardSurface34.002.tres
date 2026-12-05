@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://oyvaukxx5rh3"]
+
+[ext_resource type="Texture2D" uid="uid://d4k4odyjob40b" path="res://Models/basic_classroom/stuff/tables_aiStandardSurface34_baseColor.png" id="1_ssa4i"]
+
+[resource]
+resource_name = "aiStandardSurface34.002"
+cull_mode = 2
+albedo_texture = ExtResource("1_ssa4i")
+metadata/_gltf_primary_texture_coord = 0

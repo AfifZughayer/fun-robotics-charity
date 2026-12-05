@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ysu4w064tfcl"]
+
+[resource]
+resource_name = "AvatarBody.004"
+cull_mode = 2

@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dj78inwhdwbdi"]
+
+[ext_resource type="Texture2D" uid="uid://bohryu10ve86o" path="res://Materials/slumped_mortar_brick_4k.blend/textures/slumped_mortar_brick_diff_4k.jpg" id="1_g0jsa"]
+[ext_resource type="Texture2D" uid="uid://degwox13budru" path="res://Materials/slumped_mortar_brick_4k.blend/textures/slumped_mortar_brick_disp_4k.png" id="2_r8fen"]
+[ext_resource type="Texture2D" uid="uid://rmi0nq16rb1e" path="res://Materials/slumped_mortar_brick_4k.blend/textures/slumped_mortar_brick_nor_gl_4k.png" id="3_ymgi7"]
+[ext_resource type="Texture2D" uid="uid://fe7o2kwpu36o" path="res://Materials/slumped_mortar_brick_4k.blend/textures/slumped_mortar_brick_rough_4k.png" id="4_hx85e"]
+
+[resource]
+resource_name = "Material"
+cull_mode = 2
+albedo_texture = ExtResource("1_g0jsa")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("4_hx85e")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_ymgi7")
+heightmap_enabled = true
+heightmap_texture = ExtResource("2_r8fen")
+uv1_scale = Vector3(1.2, 0.33333334, 1)
+uv1_offset = Vector3(0, 0.6666666, 0)
+metadata/_gltf_primary_texture_coord = 0

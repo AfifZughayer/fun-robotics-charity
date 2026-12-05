@@ -61,6 +61,8 @@ func _render_callback(current_callback_type: int, render_data: RenderData) -> vo
 	if not render_scene_buffers:
 		return
 	
+	var view_count := render_scene_buffers.get_view_count()
+	
 	var size := render_scene_buffers.get_internal_size()
 	if size.x == 0 or size.y == 0:
 		return
@@ -73,7 +75,18 @@ func _render_callback(current_callback_type: int, render_data: RenderData) -> vo
 
 	if not render_scene_buffers.has_texture(CONTEXT, PONG_TEXTURE):
 		var usage_bits: int = RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT | RenderingDevice.TEXTURE_USAGE_STORAGE_BIT
-		render_scene_buffers.create_texture(CONTEXT, PONG_TEXTURE, RenderingDevice.DATA_FORMAT_R16G16B16A16_UNORM, usage_bits, RenderingDevice.TEXTURE_SAMPLES_1, size, 1, 1, true, false)
+		render_scene_buffers.create_texture(
+		CONTEXT,
+		PONG_TEXTURE,
+		RenderingDevice.DATA_FORMAT_R16G16B16A16_UNORM,
+		usage_bits,
+		RenderingDevice.TEXTURE_SAMPLES_1,
+		size,
+		view_count,
+		1,
+		true,
+		false
+		)
 	
 	var x_groups: int = size.x / 16 + 1
 	var y_groups: int = size.y / 16 + 1

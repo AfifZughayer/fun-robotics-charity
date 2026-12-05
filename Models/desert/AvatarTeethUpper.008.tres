@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://uba3b550h4r7"]
+
+[resource]
+resource_name = "AvatarTeethUpper.008"
+cull_mode = 2

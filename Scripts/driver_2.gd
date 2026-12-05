@@ -1,20 +1,20 @@
 extends Node3D
 
 const START_TIME = 20
-const MONOLGUE_TIME = 10
 
 @export var rain: GPUParticles3D
 @export var rain2: GPUParticles3D
 @export var drops: GPUParticles3D
+@export var rain_audio: AudioStreamPlayer
 
 @export var env: WorldEnvironment
 @export var light: DirectionalLight3D
-@export var audio: AudioStreamPlayer
 
 @export var fade: MeshInstance3D
 @export var door: Node3D
 @export var follow: PathFollow3D
 @export var anim: AnimationPlayer
+@export var teacher_anim: AnimationPlayer
 
 @export var old_board: Node3D
 @export var new_board: Node3D
@@ -25,9 +25,16 @@ const MONOLGUE_TIME = 10
 @export var old_walls: Node3D
 @export var new_walls: Node3D
 
-@export var trash_can: Node3D
-
 @export var tables: Node3D
+
+@export var audio: AudioStreamPlayer
+const group = preload("uid://cd1nsfnweynvd")
+const rep_audio = preload("uid://c4mf401kqegce")
+const knock = preload("uid://bsn0xs3cmlfe2")
+const end = preload("uid://dug6sapwwx73g")
+const music = preload("uid://k0hpcn6qfwnb")
+
+@export var children: Node3D
 
 signal next
 
@@ -48,16 +55,28 @@ func _ready() -> void:
 	
 	await get_tree().create_timer(START_TIME).timeout
 	
+	audio.stream = knock
+	audio.play()
+	
+	await audio.finished
+	teacher_anim.play("Idle_Listening")
 	tween = create_tween()
 	tween.tween_property(door, "rotation_degrees:y", 75, 1).set_ease(Tween.EASE_OUT)
 	tween.tween_property(follow, "progress_ratio", 1, 3)
 	await tween.finished
 	anim.play("wave")
-	await anim.animation_finished
-	anim.play("idle")
+	audio.stream = rep_audio
+	audio.play()
+	await get_tree().create_timer(2).timeout
+	anim.play("looking")
+	audio.stream = group
+	audio.play()
+	await audio.finished
+	audio.stream = rep_audio
+	audio.play(2)
+	await audio.finished
 	
-	await get_tree().create_timer(MONOLGUE_TIME).timeout
-	
+	fade_out_people()
 	tween = create_tween()
 	rain.emitting = false
 	rain2.emitting = false
@@ -66,17 +85,27 @@ func _ready() -> void:
 	tween.tween_property(light, "light_energy", 1, 3)
 	var sky: PanoramaSkyMaterial = env.environment.sky.sky_material
 	tween.tween_property(sky, "energy_multiplier", 1, 3)
-	tween.tween_property(audio, "volume_db", -30, 3)
+	tween.tween_property(rain_audio, "volume_db", -30, 3)
 	await tween.finished
-	audio.stop()
+	rain_audio.stream = music
+	tween = create_tween()
+	tween.tween_property(rain_audio, "volume_db", 0, 3)
+	rain_audio.play()
 	
 	add_tables()
-	await next
-	replace(old_board, new_board)
 	await next
 	replace(old_table, new_table)
 	await next
 	replace(old_walls, new_walls)
+	await next
+	replace(old_board, new_board)
+	await next
+	bring_people_back()
+	await get_tree().create_timer(2).timeout
+	tween = create_tween()
+	tween.tween_property(rain_audio, "volume_db", -50, 1.5)
+	audio.stream = end
+	audio.play()
 
 func prepare_materials(objs) -> void:
 	for obj in objs:
@@ -84,6 +113,16 @@ func prepare_materials(objs) -> void:
 		for m: MeshInstance3D in meshes:
 			var mat: StandardMaterial3D = m.get_active_material(0)
 			mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
+
+func bring_people_back() -> void:
+	var tween: Tween = create_tween()
+	tween.set_parallel()
+	var rep = follow.find_children("*", "MeshInstance3D")
+	for m: MeshInstance3D in rep:
+		tween.tween_property(m, "transparency", 0, 1)
+	var teach = teacher_anim.get_parent().find_children("*", "MeshInstance3D")
+	for t: MeshInstance3D in teach:
+		tween.tween_property(t, "transparency", 0, 1)
 
 func replace(first, second) -> void:
 	var first_meshes = first.find_children("*", "MeshInstance3D")
@@ -104,7 +143,21 @@ func replace(first, second) -> void:
 	tween.tween_property(second, "position:y", end_pos, 1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 	
 	await tween.finished
+	await get_tree().create_timer(2).timeout
 	next.emit()
+
+func fade_out_people() -> void:
+	var tween: Tween = create_tween()
+	tween.set_parallel()
+	var childs = children.find_children("*", "MeshInstance3D")
+	for c: MeshInstance3D in childs:
+		tween.tween_property(c, "transparency", 1, 1)
+	var rep = follow.find_children("*", "MeshInstance3D")
+	for m: MeshInstance3D in rep:
+		tween.tween_property(m, "transparency", 1, 1)
+	var teach = teacher_anim.get_parent().find_children("*", "MeshInstance3D")
+	for t: MeshInstance3D in teach:
+		tween.tween_property(t, "transparency", 1, 1)
 
 func add_tables() -> void:
 	tables.visible = true
@@ -121,7 +174,7 @@ func add_tables() -> void:
 			m.transparency = 1
 			tween.tween_property(m, "transparency", 0, 0.5).set_ease(Tween.EASE_OUT).set_delay(delay)
 		tween.tween_property(t, "position:y", end_pos, 0.5).set_ease(Tween.EASE_OUT).set_delay(delay)
-		delay += 0.25
+		delay += 0.5
 	
 	await tween.finished
 	next.emit()

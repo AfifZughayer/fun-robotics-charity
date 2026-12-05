@@ -2,11 +2,58 @@
 
 [ext_resource type="Texture2D" uid="uid://nk83rr04uieg" path="res://Sprites/gps.png" id="1_1ytir"]
 
-[node name="Label3D" type="Label3D" unique_id=1343919545]
-billboard = 1
-text = "Text"
+[sub_resource type="Animation" id="Animation_1ytir"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.25727743, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f2qpl"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector3(0, 0.25727743, 0), Vector3(0, 0.21552837, 0), Vector3(0, 0.25727743, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f7cmw"]
+_data = {
+&"RESET": SubResource("Animation_1ytir"),
+&"idle": SubResource("Animation_f2qpl")
+}
+
+[node name="Waypoint" type="Node3D" unique_id=1763652540]
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1343919545]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.5008832, 0)
+billboard = 2
+text = "خذ الكتاب"
+font_size = 128
+outline_size = 32
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=118106206]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, -0.36788332, 0)
-billboard = 1
+transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 0, 0.25727743, 0)
+billboard = 2
 texture = ExtResource("1_1ytir")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=781731479]
+libraries/ = SubResource("AnimationLibrary_f7cmw")
+autoplay = &"idle"

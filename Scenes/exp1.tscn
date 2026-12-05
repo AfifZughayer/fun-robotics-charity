@@ -4,27 +4,117 @@
 [ext_resource type="Script" uid="uid://bcgdief57ujtd" path="res://Scripts/xr_init.gd" id="1_8o7e3"]
 [ext_resource type="Texture2D" uid="uid://deefhexqcsudf" path="res://Models/living_room/qwantani_noon_puresky_4k.exr" id="2_4v5hb"]
 [ext_resource type="Script" uid="uid://cknigaypeb4ov" path="res://Scripts/driver.gd" id="2_tgf62"]
+[ext_resource type="PackedScene" uid="uid://dshre4iv6kk3x" path="res://Scenes/label.tscn" id="3_vc36r"]
 [ext_resource type="PackedScene" uid="uid://btcu71gitg6tx" path="res://Scenes/player.tscn" id="4_yyuxi"]
 [ext_resource type="PackedScene" uid="uid://dscy0snogjipw" path="res://Scenes/book.tscn" id="5_6w2jh"]
+[ext_resource type="Material" uid="uid://2p44gre072oe" path="res://Materials/Plaster007_4K-JPG/Plaster007_4K-JPG.tres" id="5_7txtg"]
 [ext_resource type="PackedScene" uid="uid://ce7vysyvondf8" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="5_ysj2q"]
 [ext_resource type="Script" uid="uid://c88y7t57sg30a" path="res://addons/gaussian-blur/gaussian_blur_compositor_effect.gd" id="6_gy7a8"]
+[ext_resource type="Material" uid="uid://dc1u1dd6dhlru" path="res://Materials/Tiles143_4K-JPG/Tiles143_4K-JPG.tres" id="6_vvx6v"]
 [ext_resource type="Script" uid="uid://bue5fyjbcc3l8" path="res://Scripts/exp1_path.gd" id="7_kd21e"]
-[ext_resource type="PackedScene" uid="uid://doivhfvpjul0w" path="res://Models/Characters/ybot.blend" id="8_8hx6f"]
+[ext_resource type="PackedScene" uid="uid://ctqqt657a2t1u" path="res://Models/old_couch/model/oldCouch.fbx" id="8_0si0p"]
 [ext_resource type="PackedScene" uid="uid://bexs1ldenbe1c" path="res://Scenes/phone.tscn" id="8_tgf62"]
+[ext_resource type="Texture2D" uid="uid://bcf7r8am4tqqe" path="res://Models/old_couch/textures/oldCouch_BaseColor.png" id="9_s52ei"]
+[ext_resource type="Texture2D" uid="uid://kd8gt7mgb8ny" path="res://Models/old_couch/textures/oldCouch_Height.png" id="10_cmqqv"]
 [ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="11_nlref"]
-[ext_resource type="PackedScene" uid="uid://b8tqkoiqlovta" path="res://Models/hospital-ward/source/无标题.glb" id="12_hgxex"]
+[ext_resource type="Texture2D" uid="uid://vcfqcipfe4yy" path="res://Models/old_couch/textures/oldCouch_Metallic.png" id="11_qnkcd"]
+[ext_resource type="Texture2D" uid="uid://bjrefnvk257im" path="res://Models/old_couch/textures/oldCouch_Normal.png" id="12_vc36r"]
+[ext_resource type="Texture2D" uid="uid://b1j6krwmq4rgp" path="res://Models/old_couch/textures/oldCouch_Roughness.png" id="13_w45rv"]
+[ext_resource type="Texture2D" uid="uid://bqbwjvp6c4yoy" path="res://Models/book/goegap_4k.exr" id="14_qnkcd"]
+[ext_resource type="PackedScene" uid="uid://dln81rm8uflf" path="res://Models/Characters/rep.blend" id="21_m33ra"]
+[ext_resource type="PackedScene" uid="uid://dtod8afnkap33" path="res://Models/living_room/again.blend" id="22_s52ei"]
+[ext_resource type="PackedScene" uid="uid://5hb7cdr3hp3l" path="res://Models/free_-_old_table/scene.gltf" id="23_cmqqv"]
+[ext_resource type="PackedScene" uid="uid://c1nu3rmglh7n1" path="res://Models/hospital-ward/hospital.blend" id="25_vc36r"]
+[ext_resource type="PackedScene" uid="uid://k0es2hjuejha" path="res://Models/Characters/doctor.blend" id="26_mx36d"]
+[ext_resource type="PackedScene" uid="uid://vsvimc38y3p1" path="res://Models/Characters/mother.blend" id="26_w45rv"]
+[ext_resource type="PackedScene" uid="uid://bnnlrehua0j8q" path="res://Models/Characters/child/girl.blend" id="27_uu3n1"]
+[ext_resource type="PackedScene" uid="uid://ceboqu83rcx8d" path="res://Models/Characters/boy2.blend" id="28_2trjc"]
+[ext_resource type="Script" uid="uid://ybywwwujcu18" path="res://Scripts/boys_run.gd" id="28_m33ra"]
+[ext_resource type="PackedScene" uid="uid://iutkba8wc7b" path="res://Models/Characters/child/child.blend" id="29_tayg0"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mx36d"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_io1nx"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_4ipwn"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Little_Distal_L", "Armature/Skeleton3D:Little_Intermediate_L", "Armature/Skeleton3D:Little_Metacarpal_L", "Armature/Skeleton3D:Little_Proximal_L", "Armature/Skeleton3D:Middle_Distal_L", "Armature/Skeleton3D:Middle_Intermediate_L", "Armature/Skeleton3D:Middle_Metacarpal_L", "Armature/Skeleton3D:Middle_Proximal_L", "Armature/Skeleton3D:Ring_Distal_L", "Armature/Skeleton3D:Ring_Intermediate_L", "Armature/Skeleton3D:Ring_Metacarpal_L", "Armature/Skeleton3D:Ring_Proximal_L", "Armature/Skeleton3D:Thumb_Distal_L", "Armature/Skeleton3D:Thumb_Metacarpal_L", "Armature/Skeleton3D:Thumb_Proximal_L", "Armature/Skeleton:Little_Distal_L", "Armature/Skeleton:Little_Intermediate_L", "Armature/Skeleton:Little_Proximal_L", "Armature/Skeleton:Middle_Distal_L", "Armature/Skeleton:Middle_Intermediate_L", "Armature/Skeleton:Middle_Proximal_L", "Armature/Skeleton:Ring_Distal_L", "Armature/Skeleton:Ring_Intermediate_L", "Armature/Skeleton:Ring_Proximal_L", "Armature/Skeleton:Thumb_Distal_L", "Armature/Skeleton:Thumb_Proximal_L"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xxs0t"]
+animation = &"Grip 5"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_3i7ke"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Index_Distal_L", "Armature/Skeleton3D:Index_Intermediate_L", "Armature/Skeleton3D:Index_Metacarpal_L", "Armature/Skeleton3D:Index_Proximal_L", "Armature/Skeleton:Index_Distal_L", "Armature/Skeleton:Index_Intermediate_L", "Armature/Skeleton:Index_Proximal_L"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_q2o77"]
+graph_offset = Vector2(-536, 11)
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_mx36d")
+nodes/ClosedHand1/position = Vector2(-600, 300)
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_io1nx")
+nodes/ClosedHand2/position = Vector2(-360, 300)
+nodes/Grip/node = SubResource("AnimationNodeBlend2_4ipwn")
+nodes/Grip/position = Vector2(0, 20)
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_xxs0t")
+nodes/OpenHand/position = Vector2(-600, 100)
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_3i7ke")
+nodes/Trigger/position = Vector2(-360, 20)
+node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bg5sa"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wqhgn"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ts6ib"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Little_Distal_R", "Armature/Skeleton3D:Little_Intermediate_R", "Armature/Skeleton3D:Little_Metacarpal_R", "Armature/Skeleton3D:Little_Proximal_R", "Armature/Skeleton3D:Middle_Distal_R", "Armature/Skeleton3D:Middle_Intermediate_R", "Armature/Skeleton3D:Middle_Metacarpal_R", "Armature/Skeleton3D:Middle_Proximal_R", "Armature/Skeleton3D:Ring_Distal_R", "Armature/Skeleton3D:Ring_Intermediate_R", "Armature/Skeleton3D:Ring_Metacarpal_R", "Armature/Skeleton3D:Ring_Proximal_R", "Armature/Skeleton3D:Thumb_Distal_R", "Armature/Skeleton3D:Thumb_Metacarpal_R", "Armature/Skeleton3D:Thumb_Proximal_R", "Armature/Skeleton:Little_Distal_R", "Armature/Skeleton:Little_Intermediate_R", "Armature/Skeleton:Little_Proximal_R", "Armature/Skeleton:Middle_Distal_R", "Armature/Skeleton:Middle_Intermediate_R", "Armature/Skeleton:Middle_Proximal_R", "Armature/Skeleton:Ring_Distal_R", "Armature/Skeleton:Ring_Intermediate_R", "Armature/Skeleton:Ring_Proximal_R", "Armature/Skeleton:Thumb_Distal_R", "Armature/Skeleton:Thumb_Proximal_R"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_636kw"]
+animation = &"Grip 5"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_07uo3"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Index_Distal_R", "Armature/Skeleton3D:Index_Intermediate_R", "Armature/Skeleton3D:Index_Metacarpal_R", "Armature/Skeleton3D:Index_Proximal_R", "Armature/Skeleton:Index_Distal_R", "Armature/Skeleton:Index_Intermediate_R", "Armature/Skeleton:Index_Proximal_R"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_yg2gd"]
+graph_offset = Vector2(-552.664, 107.301)
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_bg5sa")
+nodes/ClosedHand1/position = Vector2(-600, 300)
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_wqhgn")
+nodes/ClosedHand2/position = Vector2(-360, 300)
+nodes/Grip/node = SubResource("AnimationNodeBlend2_ts6ib")
+nodes/Grip/position = Vector2(0, 40)
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_636kw")
+nodes/OpenHand/position = Vector2(-600, 100)
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_07uo3")
+nodes/Trigger/position = Vector2(-360, 40)
+node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8o7e3"]
 albedo_texture = ExtResource("2_4v5hb")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_260li"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ph4wh"]
+albedo_texture = ExtResource("9_s52ei")
+metallic = 1.0
+metallic_texture = ExtResource("11_qnkcd")
+roughness_texture = ExtResource("13_w45rv")
+normal_enabled = true
+normal_texture = ExtResource("12_vc36r")
+heightmap_enabled = true
+heightmap_texture = ExtResource("10_cmqqv")
+
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_v8qjt"]
-panorama = ExtResource("2_4v5hb")
+panorama = ExtResource("14_qnkcd")
+energy_multiplier = 2.0
 
 [sub_resource type="Sky" id="Sky_ysj2q"]
 sky_material = SubResource("PanoramaSkyMaterial_v8qjt")
-process_mode = 3
 
 [sub_resource type="Environment" id="Environment_u063t"]
 background_mode = 2
@@ -47,92 +137,164 @@ compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_ecf8
 
 [sub_resource type="Curve3D" id="Curve3D_hgxex"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1.1037294, -0.0004929437, 0.63358843, 0, 0, 0, 0, 0, 0, 0.712, 0, 0.657, 0, 0, 0, 0, 0, 0, 0.52126443, -0.00048308907, 0.61343867, 0, 0, 0, 0, 0, 0, 0.31846347, -0.00047259865, 0.5975801, 0, 0, 0, 0, 0, 0, 0.21716681, -0.00041087472, 0.51868165, 0, 0, 0, 0, 0, 0, 0.26071143, -0.00027163824, 0.34430125, 0, 0, 0, 0, 0, 0, 0.23213004, -0.00013563369, 0.17303656, 0, 0, 0, 0, 0, 0, 0.16735357, -6.077025e-05, 0.07811143, 0, 0, 0, 0, 0, 0, 0.027864793, -1.3510387e-05, 0.016868308, 0, 0, 0, 0, 0, 0, -0.12103091, 0.00011258658, -0.071903646, 0, 0, 0, 0, 0, 0, -0.06839798, 0.0001704428, -0.21376994, 0, 0, 0, 0, 0, 0, 0.07768787, 0.00017574102, -0.21957137),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1.1037294, -0.0004929437, 0.63358843, 0, 0, 0, 0, 0, 0, 0.712, 0, 0.657, 0, 0, 0, 0, 0, 0, 0.59506154, -0.0004830891, 0.61343867, 0, 0, 0, 0, 0, 0, 0.4658277, -0.00047259868, 0.5975801, 0, 0, 0, 0, 0, 0, 0.3855915, -0.00041087475, 0.5186816, 0, 0, 0, 0, 0, 0, 0.40639195, -0.00027163824, 0.20526215, 0, 0, 0, 0, 0, 0, 0.2366513, -0.00013563369, 0.07633344, 0, 0, 0, 0, 0, 0, 0.23857036, -6.077025e-05, -0.0066241533),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
 }
-point_count = 12
+point_count = 8
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_eri4c"]
 radius = 0.21047898
 
+[sub_resource type="Curve3D" id="Curve3D_uu3n1"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -0.657, 0, -2.139, 0, 0, 0, 0, 0, 0, -1.281, 0, -2.355, 0, 0, 0, 0, 0, 0, -1.459, 0, -3.061, 0, 0, 0, 0, 0, 0, -1.065, 0, -3.5, 0, 0, 0, 0, 0, 0, -0.174, 0, -3.64, 0, 0, 0, 0, 0, 0, 0.163, 0, -3.577, 0, 0, 0, 0, 0, 0, 0.818, 0, -3.844, 0, 0, 0, 0, 0, 0, 1.289, 0, -3.996, 0, 0, 0, 0, 0, 0, 1.754, 0, -3.767, 0, 0, 0, 0, 0, 0, 1.932, 0, -3.246, 0, 0, 0, 0, 0, 0, 1.83, 0, -2.807, 0, 0, 0, 0, 0, 0, 1.073, 0, -3.004, 0, 0, 0, 0, 0, 0, 0.85, 0, -2.788, 0, 0, 0, 0, 0, 0, 0.901, 0, -2.457, 0, 0, 0, 0, 0, 0, 0.907, 0, -2.209, 0, 0, 0, 0, 0, 0, 0.29, 0, -2.444, 0, 0, 0, 0, 0, 0, -0.117, 0, -2.858, 0, 0, 0, 0, 0, 0, -0.422, 0, -2.826, 0, 0, 0, 0, 0, 0, -0.556, 0, -2.603),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 19
+
 [node name="Exp1" type="Node3D" unique_id=689184253]
 script = ExtResource("1_8o7e3")
 
-[node name="Driver" type="Node3D" parent="." unique_id=882476785 node_paths=PackedStringArray("player", "blur", "fade", "book", "phone", "representative", "hand")]
+[node name="Driver" type="Node3D" parent="." unique_id=882476785 node_paths=PackedStringArray("player", "env", "fade", "book", "phone", "representative", "hand", "audio", "screen", "book_snap", "phone_snap")]
 script = ExtResource("2_tgf62")
 player = NodePath("../XROrigin3D")
-blur = NodePath("../XROrigin3D/XRCamera3D/Blur")
+env = NodePath("../WorldEnvironment")
 fade = NodePath("../XROrigin3D/XRCamera3D/Fade")
 book = NodePath("../Book")
 phone = NodePath("../Phone")
 representative = NodePath("../Path3D")
-hand = NodePath("../Path3D/PathFollow3D/ybot/Hand")
+hand = NodePath("../Path3D/PathFollow3D/rep/Hand")
+audio = NodePath("../AudioStreamPlayer")
+screen = NodePath("../Phone/phone/Cube")
+label = ExtResource("3_vc36r")
+book_snap = NodePath("../BookSnapZone")
+phone_snap = NodePath("../PhoneSnapZone")
 
 [node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("4_yyuxi")]
-transform = Transform3D(0.9867295, 0, -0.16237363, 0, 1, 0, 0.16237363, 0, 0.9867295, -0.97330713, -0.42757833, 1.1650382)
+transform = Transform3D(0.032878995, 0, 0.99945945, 0, 1, 0, -0.99945945, 0, 0.032878995, 1.3200148, -0.02939248, -0.9274386)
 current = true
 
 [node name="XRCamera3D" parent="XROrigin3D" index="1" unique_id=416253833]
-transform = Transform3D(1, 0, 0, 0, 0.9998493, 0.017358614, 0, -0.017358614, 0.9998493, 0, 1.7, 0)
-
-[node name="Blur" parent="XROrigin3D/XRCamera3D" index="0" unique_id=821321941]
-visible = true
+transform = Transform3D(0.99974936, -0.02091004, -0.007977998, 0.02104538, 0.7570828, 0.6529801, -0.007613832, -0.65298444, 0.7573332, 0, 1.7, 0)
 
 [node name="Fade" parent="XROrigin3D/XRCamera3D" index="1" unique_id=518377845]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0026609898, 0, -0.0010752678)
+transform = Transform3D(1, 2.1536835e-09, -3.7252903e-09, -3.1432137e-09, 0.9999997, -1.3572753e-07, 0, 7.2961484e-08, 0.9999998, 0.0034607053, 0.0016374886, -0.0015814304)
+
+[node name="AnimationTree" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(907830045, 1885081322) index="1" unique_id=1299175014]
+tree_root = SubResource("AnimationNodeBlendTree_q2o77")
+
+[node name="AnimationTree" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(907830045, 622823477) index="1"]
+tree_root = SubResource("AnimationNodeBlendTree_yg2gd")
 
 [node name="Sketchfab_Scene" parent="." unique_id=75110584 instance=ExtResource("1_0q2kq")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+visible = false
 
-[node name="Escada_Porta-Madeira_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Escada" parent_id_path=PackedInt32Array(75110584, 1178774288) index="1" unique_id=704653022]
+[node name="Shell_Paredes_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Shell" parent_id_path=PackedInt32Array(75110584, 1785513747) index="0" unique_id=744570982]
+surface_material_override/0 = ExtResource("5_7txtg")
+
+[node name="Shell_Piso_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Shell" parent_id_path=PackedInt32Array(75110584, 1785513747) index="3" unique_id=1468535560]
+surface_material_override/0 = ExtResource("6_vvx6v")
+
+[node name="Escada_Paredes_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Escada" parent_id_path=PackedInt32Array(75110584, 275564711) index="0" unique_id=633433362]
+surface_material_override/0 = ExtResource("5_7txtg")
+
+[node name="Escada_Porta-Madeira_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Escada" parent_id_path=PackedInt32Array(75110584, 275564711) index="1" unique_id=1887010761]
 material_override = SubResource("StandardMaterial3D_8o7e3")
 
-[node name="MesaCentro02_Mdeira_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/MesaCentro02/Object_63" parent_id_path=PackedInt32Array(75110584, 1074490717) index="0" unique_id=2045018120]
+[node name="Object_28" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Movel-Planejado1" parent_id_path=PackedInt32Array(75110584, 985749146) index="0" unique_id=1288258384]
+visible = false
+
+[node name="Object_32" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Movel-Planejado002" parent_id_path=PackedInt32Array(75110584, 642707105) index="0" unique_id=1930094679]
+visible = false
+
+[node name="Sofa3L" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="9" unique_id=554981648]
+visible = false
+
+[node name="Sofa_2L" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="10" unique_id=1018710797]
+visible = false
+
+[node name="tapete_persa_tapete_persa_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/tapete_persa/Object_53" parent_id_path=PackedInt32Array(75110584, 1978745111) index="0" unique_id=182059739]
+visible = false
+
+[node name="Sofa_1L" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="12" unique_id=1819690967]
+visible = false
+
+[node name="MesaCentro01" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="13" unique_id=1109700208]
+visible = false
+
+[node name="MesaCentro02_Mdeira_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/MesaCentro02/Object_63" parent_id_path=PackedInt32Array(75110584, 1718178851) index="0" unique_id=904801245]
 transform = Transform3D(1, 0, 0, 0, 1, 3.2099609e-22, 0, 3.2099609e-22, 1, -2.3841858e-07, 2.3841858e-07, 2.722271)
 
-[node name="abajur01_pantala_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur01/abajur01_pantala/Object_70" parent_id_path=PackedInt32Array(75110584, 1659672670) index="0" unique_id=1086010084]
+[node name="abajur01" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="15" unique_id=495503995]
+visible = false
+
+[node name="abajur01_pantala" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur01" index="1" unique_id=399773632]
+visible = false
+
+[node name="abajur01_pantala_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur01/abajur01_pantala/Object_70" parent_id_path=PackedInt32Array(75110584, 1456731843) index="0" unique_id=447716715]
 surface_material_override/0 = SubResource("StandardMaterial3D_260li")
 
-[node name="cortina001_Cortinas_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/cortina001" parent_id_path=PackedInt32Array(75110584, 1944486438) index="0" unique_id=641629895]
+[node name="TV" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="16" unique_id=740637556]
 visible = false
 
-[node name="abajur002" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 192470731) index="33" unique_id=1235365384]
+[node name="cortina001_Cortinas_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/cortina001" parent_id_path=PackedInt32Array(75110584, 92806316) index="0" unique_id=19036756]
 visible = false
 
-[node name="abajur002_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur002/Object_138" parent_id_path=PackedInt32Array(75110584, 1075093343) index="0" unique_id=1064897589]
+[node name="abajur002" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="33" unique_id=489219819]
+visible = false
+
+[node name="abajur002_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur002/Object_138" parent_id_path=PackedInt32Array(75110584, 248353210) index="0" unique_id=881613801]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.0036811829, 0.0094156265, -0.02145195)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=43707298]
-transform = Transform3D(0.030659914, 0.48241422, -0.87540627, -0.06991344, 0.8747081, 0.4795808, 0.99708194, 0.0464988, 0.06054566, -2.1485333, 1.5352286, 1.22516)
-shadow_enabled = true
+[node name="Shell_Pedra001" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="37" unique_id=437939393]
+visible = false
 
-[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=516756539]
-transform = Transform3D(0.9567113, -0.006822735, 0.2909593, -0.12813249, 0.88775074, 0.44213253, -0.26131582, -0.46027458, 0.8484467, 0.16863838, 1.4017458, 3.2949855)
+[node name="oldCouch" parent="." unique_id=450657369 instance=ExtResource("8_0si0p")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5939746, 0, -1.5675532)
+
+[node name="couch02_lo" parent="oldCouch" index="0" unique_id=696948440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6553088, 0, -0.45805943)
+surface_material_override/0 = SubResource("StandardMaterial3D_ph4wh")
+
+[node name="oldCouch2" parent="." unique_id=1328127581 instance=ExtResource("8_0si0p")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.37113512, 0, 0.672428)
+
+[node name="couch02_lo" parent="oldCouch2" index="0" unique_id=696948440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40036297, 0, -0.65530854)
+surface_material_override/0 = SubResource("StandardMaterial3D_ph4wh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=43707298]
+transform = Transform3D(0.03558185, 0.40881753, -0.9119222, 0.02017081, 0.91202044, 0.40964854, 0.9991632, -0.032970294, 0.02420518, -3.192577, 1.5352286, 1.22516)
 shadow_enabled = true
+shadow_bias = 0.05
+shadow_opacity = 0.75
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1512423325]
 environment = SubResource("Environment_u063t")
 compositor = SubResource("Compositor_eerqp")
 
 [node name="BookSnapZone" parent="." unique_id=873919805 instance=ExtResource("5_ysj2q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4516069, 0.519777, -0.23308468)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.59767795, 0.7001787, -0.5844035)
 initial_object = NodePath("../Book")
 
 [node name="PhoneSnapZone" parent="." unique_id=1464768278 instance=ExtResource("5_ysj2q")]
-transform = Transform3D(-0.08933115, 0, -0.99600196, 0, 1, 0, 0.99600196, 0, -0.08933115, 1.4526831, 0.54097044, -1.6206107)
+transform = Transform3D(-0.49717766, 0, -0.86764884, 0, 1, 0, 0.86764884, 0, -0.49717766, 0.6288504, 0.6881744, -1.3950917)
 initial_object = NodePath("../Phone")
 
 [node name="Book" parent="." unique_id=579205936 instance=ExtResource("5_6w2jh")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.4516069, 0.519777, -0.23308468)
-press_to_hold = false
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.59767795, 0.7001787, -0.5844035)
+freeze = true
 ranged_grab_method = 2
 second_hand_grab = 2
 
 [node name="Phone" parent="." unique_id=1357086435 instance=ExtResource("8_tgf62")]
-transform = Transform3D(-0.08933115, 0, -0.99600196, 0, 1, 0, 0.99600196, 0, -0.08933115, 1.4526831, 0.54097044, -1.6206107)
+transform = Transform3D(-0.49717766, 0, -0.86764884, 0, 1, 0, 0.86764884, 0, -0.49717766, 0.6288504, 0.6881744, -1.3950917)
+freeze = true
 ranged_grab_method = 2
 
-[node name="Cube_001" parent="Phone/phone" parent_id_path=PackedInt32Array(1357086435, 1002160086) index="1" unique_id=269782312]
+[node name="Cube_001" parent="Phone/phone" parent_id_path=PackedInt32Array(1357086435, 1002160086) index="1" unique_id=2056303575]
 mesh = null
 
 [node name="Path3D" type="Path3D" parent="." unique_id=489127160]
@@ -141,37 +303,197 @@ curve = SubResource("Curve3D_hgxex")
 script = ExtResource("7_kd21e")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=147746105]
-transform = Transform3D(-0.0396798, 0, 0.99918365, 0, 0.99999857, 0, -0.9991825, 0, -0.039679844, 0.07768786, 0.000175741, -0.21957138)
-progress = 2.0113907
+transform = Transform3D(-0.9996891, 0, 0.023125859, 0, 0.99999857, 0, -0.023125844, 0, -0.9996897, 0.23857035, -6.0770253e-05, -0.0066241473)
+progress = 1.3750334
 rotation_mode = 1
 use_model_front = true
+loop = false
 
-[node name="ybot" parent="Path3D/PathFollow3D" unique_id=1290814718 instance=ExtResource("8_8hx6f")]
+[node name="rep" parent="Path3D/PathFollow3D" unique_id=763838136 instance=ExtResource("21_m33ra")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Path3D/PathFollow3D/ybot" index="1" unique_id=2013093775]
+[node name="AnimationPlayer" parent="Path3D/PathFollow3D/rep" index="1" unique_id=1307021430]
 autoplay = &"walking"
 
-[node name="Hand" parent="Path3D/PathFollow3D/ybot" unique_id=1734657259 instance=ExtResource("11_nlref")]
+[node name="Hand" parent="Path3D/PathFollow3D/rep" unique_id=718615284 instance=ExtResource("11_nlref")]
 transform = Transform3D(1, 0, 0, 0, 1.0000012, 0, 0, 0, 1, 0.014717817, 0.99553466, 0.6667447)
 gravity_scale = 0.0
 sleeping = true
 freeze = true
 freeze_mode = 0
 
-[node name="CollisionShape3D" parent="Path3D/PathFollow3D/ybot/Hand" index="0"]
+[node name="CollisionShape3D" parent="Path3D/PathFollow3D/rep/Hand" index="0"]
 shape = SubResource("SphereShape3D_eri4c")
 
-[node name="无标题" parent="." unique_id=2078153268 instance=ExtResource("12_hgxex")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5887573, 21.798515, -16.671371)
+[node name="again" parent="." unique_id=1165017205 instance=ExtResource("22_s52ei")]
+transform = Transform3D(-1.0927847e-08, 0, -0.25, 0, 0.25, 0, 0.25, 0, -1.0927847e-08, 0.2911055, 0, -0.7682065)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=470072094]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41233337, 2.1427748, 0.39127493)
-omni_attenuation = 2.0
+[node name="Cube" parent="again" index="0" unique_id=929409473]
+surface_material_override/0 = ExtResource("6_vvx6v")
+surface_material_override/1 = ExtResource("5_7txtg")
+
+[node name="pPlane3" parent="again" index="3" unique_id=320945455]
+transform = Transform3D(0, -0.75349706, 0, 0.75349706, 0, 0, 0, 0, -0.75349706, 0, 7.5, 9.726705)
+
+[node name="Sketchfab_Scene2" parent="." unique_id=1033787736 instance=ExtResource("23_cmqqv")]
+transform = Transform3D(-2.6226834e-08, 0, 0.6, 0, 0.6, 0, -0.6, 0, -2.6226834e-08, 0.49312794, 0.3362019, -0.9954741)
+
+[node name="hospital" parent="." unique_id=541344016 instance=ExtResource("25_vc36r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5881574, 21.800339, -16.672026)
+
+[node name="doctor" parent="hospital" unique_id=1996011563 instance=ExtResource("26_mx36d")]
+transform = Transform3D(-0.8863913, 0, 0.46293685, 0, 1, 0, -0.46293685, 0, -0.8863913, 0.024424195, 0, 1)
+
+[node name="Skeleton3D" parent="hospital/doctor/Armature" parent_id_path=PackedInt32Array(1996011563, 900424272) index="0" unique_id=1500368055]
+bones/0/position = Vector3(-0.081780896, 0.8530931, -92.88623)
+bones/0/rotation = Quaternion(-0.727524, -0.016298788, 0.00213207, 0.68588537)
+bones/1/rotation = Quaternion(0.038644534, 0.05373028, 0.9970599, -0.038617823)
+bones/2/rotation = Quaternion(-0.23705125, -0.08221408, 0.017936874, 0.96784604)
+bones/3/rotation = Quaternion(0.6210599, -0.08414766, 0.022735044, 0.77890104)
+bones/4/rotation = Quaternion(0.2917612, -0.056273412, 0.017076494, 0.9546817)
+bones/6/rotation = Quaternion(-0.071728624, 0.050492197, 0.99543387, 0.03764364)
+bones/7/rotation = Quaternion(-0.21302663, 0.025275813, -0.009305618, 0.97667503)
+bones/8/rotation = Quaternion(0.6149464, 0.044759404, -0.008723313, 0.7872493)
+bones/9/rotation = Quaternion(0.28497234, 0.06024177, -0.017708626, 0.9564769)
+bones/11/rotation = Quaternion(-0.027899861, -0.0034167215, 0.00061800116, 0.9996047)
+bones/12/rotation = Quaternion(0.015017154, -0.028822556, 0.0014934145, 0.99947065)
+bones/13/rotation = Quaternion(0.014850883, -0.028774079, 0.0021841542, 0.9994733)
+bones/14/rotation = Quaternion(-0.53674334, -0.44159323, 0.6021892, -0.3927725)
+bones/15/position = Vector3(-9.3441133e-07, 13.454616, -6.6220173e-06)
+bones/15/rotation = Quaternion(0.4751711, 0.23330143, 0.077472895, 0.8448555)
+bones/16/position = Vector3(-2.3246118e-06, 28.430317, 3.237641e-06)
+bones/16/rotation = Quaternion(0.018013705, -0.002384513, 0.24716033, 0.96880424)
+bones/17/position = Vector3(2.970659e-07, 21.752853, -2.1540836e-06)
+bones/17/rotation = Quaternion(0.083875485, -0.03375639, -0.16816375, 0.98160404)
+bones/18/position = Vector3(-3.4815671, 9.5954895, 0.2603245)
+bones/18/rotation = Quaternion(0.22302032, 0.008509959, 0.020201286, 0.9745673)
+bones/19/position = Vector3(0.04216674, 3.40514, -7.0092647e-06)
+bones/19/rotation = Quaternion(0.3250693, -0.0012522633, -0.05909967, 0.94384086)
+bones/20/position = Vector3(-0.0066711903, 3.1485567, -1.6962033e-05)
+bones/20/rotation = Quaternion(0.080123045, 0.00011633361, -0.018403504, 0.9966152)
+bones/21/position = Vector3(-0.03549242, 2.6878376, -8.940697e-06)
+bones/22/position = Vector3(-1.0666426, 10.208394, -0.29983604)
+bones/22/rotation = Quaternion(0.2648616, 0.025799124, -0.039543364, 0.9631299)
+bones/23/position = Vector3(0.019502997, 3.5091252, -3.5722132e-06)
+bones/23/rotation = Quaternion(0.22129062, -1.9466037e-05, -0.040649805, 0.97436035)
+bones/24/rotation = Quaternion(0.047372546, 0.00024344887, -0.005304324, 0.9988632)
+bones/25/position = Vector3(-0.0022295713, 2.9114094, 9.030104e-06)
+bones/26/rotation = Quaternion(0.36912024, 0.042649496, -0.082658306, 0.9247156)
+bones/27/position = Vector3(0.008355647, 2.6525939, -7.813742e-07)
+bones/27/rotation = Quaternion(0.20457765, 0.0072150654, -0.0022940538, 0.97882104)
+bones/28/position = Vector3(-0.008165002, 2.2991369, -2.2141612e-06)
+bones/28/rotation = Quaternion(-0.044261076, -1.4685969e-05, 0.009173093, 0.99897796)
+bones/29/position = Vector3(-0.00018489361, 1.9997263, 1.2457371e-05)
+bones/30/rotation = Quaternion(0.32225993, 0.032812387, -0.07034151, 0.94346386)
+bones/31/rotation = Quaternion(0.09810404, 5.6848163e-05, -0.014663975, 0.99506813)
+bones/32/position = Vector3(0.0049262047, 2.7178042, 6.7395376e-06)
+bones/32/rotation = Quaternion(-0.0016809383, 6.808611e-06, 1.7384703e-07, 0.99999857)
+bones/33/position = Vector3(0.0027601123, 2.284835, -1.4454108e-06)
+bones/34/rotation = Quaternion(0.10971708, 0.06707389, 0.1281798, 0.98337847)
+bones/35/rotation = Quaternion(0.0017920148, 0.0012723418, -0.051265605, 0.9986827)
+bones/36/rotation = Quaternion(-0.022821736, -0.0027024082, 0.06010778, 0.99792737)
+bones/37/position = Vector3(0.51428485, 2.7963338, -3.33786e-06)
+bones/38/rotation = Quaternion(0.05203863, 0.018937327, -0.010423074, 0.9984112)
+bones/39/rotation = Quaternion(0.018540746, 0.0076194964, 0.031857923, 0.99929136)
+bones/41/rotation = Quaternion(0.60515237, -0.39480358, 0.55473346, 0.41254282)
+bones/42/position = Vector3(-4.0877566e-08, 13.454613, -1.7250128e-05)
+bones/42/rotation = Quaternion(0.4450521, -0.18607399, -0.06124765, 0.87381566)
+bones/43/position = Vector3(1.6232382e-06, 28.423756, -4.2292777e-06)
+bones/43/rotation = Quaternion(0.020521957, 0.00216629, -0.27936745, 0.95996255)
+bones/44/rotation = Quaternion(-0.008168543, 0.0132594835, 0.19218463, 0.98123527)
+bones/45/rotation = Quaternion(0.07391827, -0.008427217, 0.022827473, 0.9969674)
+bones/46/position = Vector3(-0.013476312, 3.2963426, 4.393285e-06)
+bones/46/rotation = Quaternion(0.34249568, 0.00010428298, 0.050581537, 0.93815684)
+bones/47/position = Vector3(0.0101213455, 3.0105278, -3.6904057e-06)
+bones/47/rotation = Quaternion(0.06434859, -0.00019066178, 0.007809698, 0.9978969)
+bones/49/rotation = Quaternion(0.10658999, -0.008805042, 0.000238148, 0.9942641)
+bones/50/position = Vector3(-0.015912652, 3.5357687, -2.8836348e-06)
+bones/50/rotation = Quaternion(0.31527102, -1.1468772e-05, 0.047552854, 0.9478095)
+bones/51/position = Vector3(0.0155002475, 3.3707278, -3.2258267e-06)
+bones/51/rotation = Quaternion(0.0689075, 0.0016023512, 0.007348602, 0.9975948)
+bones/53/rotation = Quaternion(0.18919419, -0.001011221, -0.049402185, 0.9806957)
+bones/54/position = Vector3(-0.013523221, 2.7259786, 6.5727545e-06)
+bones/54/rotation = Quaternion(0.25811026, 0.00021097506, 0.04026755, 0.96527594)
+bones/55/position = Vector3(0.0058536828, 2.313622, 6.358719e-06)
+bones/55/rotation = Quaternion(0.05693646, -0.0001688209, 0.008748523, 0.99833953)
+bones/57/rotation = Quaternion(0.15143271, -0.0017211298, -0.025011223, 0.98814964)
+bones/58/rotation = Quaternion(0.2815786, -0.00014654163, 0.04294553, 0.9585767)
+bones/59/rotation = Quaternion(0.066348955, 0.0029802164, 0.008534934, 0.9977556)
+bones/60/position = Vector3(-0.003183633, 2.474977, -5.3644e-07)
+bones/61/rotation = Quaternion(0.13502836, -0.113223314, -0.14228074, 0.9740144)
+bones/62/position = Vector3(0.6567111, 3.6165533, -9.832156e-07)
+bones/62/rotation = Quaternion(0.0052352273, 0.0055416184, 0.08667051, 0.9962079)
+bones/63/rotation = Quaternion(-0.030578254, 0.0049558827, -0.09130554, 0.99534106)
+bones/64/position = Vector3(-0.54320264, 2.5211194, 2.9802322e-06)
+
+[node name="AnimationPlayer" parent="hospital/doctor" index="1" unique_id=1941869739]
+autoplay = &"mixamo_com"
+
+[node name="rep" parent="hospital" unique_id=2027823666 instance=ExtResource("21_m33ra")]
+transform = Transform3D(0.5703158, 0, 0.8214255, 0, 1, 0, -0.8214255, 0, 0.5703158, -0.51190627, 0, -1.2097034)
+
+[node name="AvatarRoot_002" parent="hospital/rep" index="0" unique_id=89876734]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="AnimationPlayer" parent="hospital/rep" index="1" unique_id=1307021430]
+autoplay = &"idle"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=704486870]
+
+[node name="mother" parent="." unique_id=80641957 instance=ExtResource("26_w45rv")]
+transform = Transform3D(-0.9994214, 0, 0.034012105, 0, 1, 0, -0.034012105, 0, -0.9994214, -0.3257844, 0, 1.059551)
+
+[node name="AnimationPlayer" parent="mother" index="32" unique_id=1133997781]
+autoplay = &"read"
+
+[node name="girl" parent="." unique_id=541981918 instance=ExtResource("27_uu3n1")]
+transform = Transform3D(-0.0995834, 0, -0.009118495, 0, 0.1, 0, 0.009118495, 0, -0.0995834, 0.4303646, 0.032268286, 0.9204868)
+
+[node name="AnimationPlayer" parent="girl" index="1" unique_id=52263143]
+autoplay = &"sit"
+
+[node name="Path3D2" type="Path3D" parent="." unique_id=1570808030]
+curve = SubResource("Curve3D_uu3n1")
+script = ExtResource("28_m33ra")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D2" unique_id=71799379]
+transform = Transform3D(-0.9696483, 0, -0.24447209, 0, 0.99999785, 0, 0.24447209, 0, -0.9696483, -1.3615701, 0, -2.6745656)
+progress = 0.99030584
+use_model_front = true
+
+[node name="boy2" parent="Path3D2/PathFollow3D" unique_id=2021235103 instance=ExtResource("28_2trjc")]
+transform = Transform3D(0.1, 0, -3.7252903e-09, 0, 0.1, 0, 3.7252903e-09, 0, 0.1, 0, 0.07838582, 0)
+
+[node name="AnimationPlayer" parent="Path3D2/PathFollow3D/boy2" index="1" unique_id=750000613]
+autoplay = &"run"
+
+[node name="PathFollow3D2" type="PathFollow3D" parent="Path3D2" unique_id=2133835098]
+transform = Transform3D(-0.32710806, 0, -0.94497854, 0, 0.99999785, 0, 0.94497854, 0, -0.32710806, -0.657, 0, -2.139)
+use_model_front = true
+
+[node name="child" parent="Path3D2/PathFollow3D2" unique_id=1046382507 instance=ExtResource("29_tayg0")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.10214297, 0)
+
+[node name="AnimationPlayer" parent="Path3D2/PathFollow3D2/child" index="1" unique_id=1440593640]
+autoplay = &"running"
 
 [editable path="XROrigin3D"]
+[editable path="XROrigin3D/new_player"]
+[editable path="XROrigin3D/LeftHand/LeftHand"]
+[editable path="XROrigin3D/LeftHand/LeftHand/Hand_Nails_L"]
+[editable path="XROrigin3D/RightHand/RightHand"]
+[editable path="XROrigin3D/RightHand/RightHand/Hand_Nails_R"]
 [editable path="Sketchfab_Scene"]
+[editable path="oldCouch"]
+[editable path="oldCouch2"]
 [editable path="Phone"]
 [editable path="Phone/phone"]
-[editable path="Path3D/PathFollow3D/ybot"]
-[editable path="Path3D/PathFollow3D/ybot/Hand"]
+[editable path="Path3D/PathFollow3D/rep"]
+[editable path="Path3D/PathFollow3D/rep/Hand"]
+[editable path="again"]
+[editable path="hospital/doctor"]
+[editable path="hospital/rep"]
+[editable path="mother"]
+[editable path="girl"]
+[editable path="Path3D2/PathFollow3D/boy2"]
+[editable path="Path3D2/PathFollow3D2/child"]
