@@ -9,6 +9,8 @@ extends Node3D
 @export var representative: Node3D
 @export var hand: XRToolsPickable
 
+@export var light: OmniLight3D
+
 @export var audio: AudioStreamPlayer
 const NOTIFICATION = preload("uid://cuw83a3ehursj")
 const SCRIPT = preload("uid://d15fbdtekoxip")
@@ -22,11 +24,12 @@ const VOICE_MAT = preload("uid://bxum4c2f1cg01")
 @export var label: PackedScene
 var current_label: Node3D
 
+var notif: bool = false
+
 @export var book_snap: Node3D
 @export var phone_snap: Node3D
 
 func _ready() -> void:
-	#start_fade(1)
 	book.enabled = false
 	phone.enabled = false
 	book.grabbed.connect(ring_phone)
@@ -65,15 +68,20 @@ func ring_phone(picked, by) -> void:
 	if by is XRToolsSnapZone: return
 	book.grabbed.disconnect(ring_phone)
 	delete_current_label()
+	notif = true
 	await get_tree().create_timer(5).timeout
 	phone.enabled = true
 	audio.stream = NOTIFICATION
-	audio.play()
 	show_label(phone.global_position, "افتح الهاتف")
+	while notif:
+		audio.play()
+		light.visible = !light.visible
+		await get_tree().create_timer(2).timeout
 
 func play_voice_message(picked, by) -> void:
 	if by is XRToolsSnapZone: return
 	delete_current_label()
+	notif = false
 	phone.grabbed.disconnect(play_voice_message)
 	screen.set_surface_override_material(1, VOICE_MAT)
 	audio.stream = SCRIPT

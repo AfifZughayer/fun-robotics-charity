@@ -13,68 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://bddj5m7ull6g0" path="res://addons/godot-xr-tools/interactables/interactable_handle.tscn" id="10_scjbo"]
 [ext_resource type="PackedScene" uid="uid://dln81rm8uflf" path="res://Models/Characters/rep.blend" id="12_bhjj4"]
 [ext_resource type="PackedScene" uid="uid://dt8ei67lmvu4" path="res://Models/wudu.blend" id="13_pmcmg"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pmcmg"]
-animation = &"Grip"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0imeu"]
-animation = &"Grip"
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_xdsaq"]
-filter_enabled = true
-filters = ["Armature/Skeleton3D:Little_Distal_L", "Armature/Skeleton3D:Little_Intermediate_L", "Armature/Skeleton3D:Little_Metacarpal_L", "Armature/Skeleton3D:Little_Proximal_L", "Armature/Skeleton3D:Middle_Distal_L", "Armature/Skeleton3D:Middle_Intermediate_L", "Armature/Skeleton3D:Middle_Metacarpal_L", "Armature/Skeleton3D:Middle_Proximal_L", "Armature/Skeleton3D:Ring_Distal_L", "Armature/Skeleton3D:Ring_Intermediate_L", "Armature/Skeleton3D:Ring_Metacarpal_L", "Armature/Skeleton3D:Ring_Proximal_L", "Armature/Skeleton3D:Thumb_Distal_L", "Armature/Skeleton3D:Thumb_Metacarpal_L", "Armature/Skeleton3D:Thumb_Proximal_L", "Armature/Skeleton:Little_Distal_L", "Armature/Skeleton:Little_Intermediate_L", "Armature/Skeleton:Little_Proximal_L", "Armature/Skeleton:Middle_Distal_L", "Armature/Skeleton:Middle_Intermediate_L", "Armature/Skeleton:Middle_Proximal_L", "Armature/Skeleton:Ring_Distal_L", "Armature/Skeleton:Ring_Intermediate_L", "Armature/Skeleton:Ring_Proximal_L", "Armature/Skeleton:Thumb_Distal_L", "Armature/Skeleton:Thumb_Proximal_L"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a3ric"]
-animation = &"Grip 5"
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_q3ayf"]
-filter_enabled = true
-filters = ["Armature/Skeleton3D:Index_Distal_L", "Armature/Skeleton3D:Index_Intermediate_L", "Armature/Skeleton3D:Index_Metacarpal_L", "Armature/Skeleton3D:Index_Proximal_L", "Armature/Skeleton:Index_Distal_L", "Armature/Skeleton:Index_Intermediate_L", "Armature/Skeleton:Index_Proximal_L"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_i3q0e"]
-graph_offset = Vector2(-536, 11)
-nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_pmcmg")
-nodes/ClosedHand1/position = Vector2(-600, 300)
-nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_0imeu")
-nodes/ClosedHand2/position = Vector2(-360, 300)
-nodes/Grip/node = SubResource("AnimationNodeBlend2_xdsaq")
-nodes/Grip/position = Vector2(0, 20)
-nodes/OpenHand/node = SubResource("AnimationNodeAnimation_a3ric")
-nodes/OpenHand/position = Vector2(-600, 100)
-nodes/Trigger/node = SubResource("AnimationNodeBlend2_q3ayf")
-nodes/Trigger/position = Vector2(-360, 20)
-node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x10go"]
-animation = &"Grip"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_385hs"]
-animation = &"Grip"
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_fox7r"]
-filter_enabled = true
-filters = ["Armature/Skeleton3D:Little_Distal_R", "Armature/Skeleton3D:Little_Intermediate_R", "Armature/Skeleton3D:Little_Metacarpal_R", "Armature/Skeleton3D:Little_Proximal_R", "Armature/Skeleton3D:Middle_Distal_R", "Armature/Skeleton3D:Middle_Intermediate_R", "Armature/Skeleton3D:Middle_Metacarpal_R", "Armature/Skeleton3D:Middle_Proximal_R", "Armature/Skeleton3D:Ring_Distal_R", "Armature/Skeleton3D:Ring_Intermediate_R", "Armature/Skeleton3D:Ring_Metacarpal_R", "Armature/Skeleton3D:Ring_Proximal_R", "Armature/Skeleton3D:Thumb_Distal_R", "Armature/Skeleton3D:Thumb_Metacarpal_R", "Armature/Skeleton3D:Thumb_Proximal_R", "Armature/Skeleton:Little_Distal_R", "Armature/Skeleton:Little_Intermediate_R", "Armature/Skeleton:Little_Proximal_R", "Armature/Skeleton:Middle_Distal_R", "Armature/Skeleton:Middle_Intermediate_R", "Armature/Skeleton:Middle_Proximal_R", "Armature/Skeleton:Ring_Distal_R", "Armature/Skeleton:Ring_Intermediate_R", "Armature/Skeleton:Ring_Proximal_R", "Armature/Skeleton:Thumb_Distal_R", "Armature/Skeleton:Thumb_Proximal_R"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_heplx"]
-animation = &"Grip 5"
-
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_xx7io"]
-filter_enabled = true
-filters = ["Armature/Skeleton3D:Index_Distal_R", "Armature/Skeleton3D:Index_Intermediate_R", "Armature/Skeleton3D:Index_Metacarpal_R", "Armature/Skeleton3D:Index_Proximal_R", "Armature/Skeleton:Index_Distal_R", "Armature/Skeleton:Index_Intermediate_R", "Armature/Skeleton:Index_Proximal_R"]
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_hf0oe"]
-graph_offset = Vector2(-552.664, 107.301)
-nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_x10go")
-nodes/ClosedHand1/position = Vector2(-600, 300)
-nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_385hs")
-nodes/ClosedHand2/position = Vector2(-360, 300)
-nodes/Grip/node = SubResource("AnimationNodeBlend2_fox7r")
-nodes/Grip/position = Vector2(0, 40)
-nodes/OpenHand/node = SubResource("AnimationNodeAnimation_heplx")
-nodes/OpenHand/position = Vector2(-600, 100)
-nodes/Trigger/node = SubResource("AnimationNodeBlend2_xx7io")
-nodes/Trigger/position = Vector2(-360, 40)
-node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
+[ext_resource type="PackedScene" uid="uid://h48p1poenc53" path="res://Scenes/knob.tscn" id="14_0imeu"]
+[ext_resource type="AudioStream" uid="uid://dojyoag7ykjah" path="res://Audio/697217__dhallcomposer__looping-gentle-wind-ambience-on-an-open-desert-plain.wav" id="15_xdsaq"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_v8qjt"]
 panorama = ExtResource("1_v6a8r")
@@ -99,6 +39,49 @@ _data = {
 }
 point_count = 18
 
+[sub_resource type="Curve" id="Curve_q3ayf"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.49999997, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_a3ric"]
+curve = SubResource("Curve_q3ayf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vhqxi"]
+emission_shape_scale = Vector3(0.1, 0.1, 0.1)
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+gravity = Vector3(0, 9.8, 0)
+alpha_curve = SubResource("CurveTexture_a3ric")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xdsaq"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_kkhn0"]
+material = SubResource("StandardMaterial3D_xdsaq")
+radius = 0.1
+height = 0.2
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xdsaq"]
+emission_shape_scale = Vector3(0.1, 0.1, 0.1)
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+gravity = Vector3(0, 9.8, 0)
+alpha_curve = SubResource("CurveTexture_a3ric")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kkhn0"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vhqxi"]
+material = SubResource("ShaderMaterial_kkhn0")
+
 [node name="Exp3" type="Node3D" unique_id=141275433]
 script = ExtResource("1_35wev")
 
@@ -111,18 +94,12 @@ follow = NodePath("../Path3D/PathFollow3D")
 [node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("3_vocv2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7057706, 0)
 
-[node name="AnimationTree" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(907830045, 1885081322) index="1" unique_id=1299175014]
-tree_root = SubResource("AnimationNodeBlendTree_i3q0e")
+[node name="XROrigin3D_LeftHand_LeftHand#MovementDirect" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(907830045, 108358260) index="3" unique_id=1998915899 instance=ExtResource("4_0x7vk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -1.7057706, 1.5)
 
-[node name="MovementDirect" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(907830045, 1885081322) index="2" unique_id=1998915899 instance=ExtResource("4_0x7vk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1)
-
-[node name="MovementTurn" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(907830045, 1885081322) index="3" unique_id=713097921 instance=ExtResource("5_35wev")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+[node name="XROrigin3D_LeftHand_LeftHand#MovementTurn" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(907830045, 108358260) index="4" unique_id=713097921 instance=ExtResource("5_35wev")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -1.7057706, 0.5)
 turn_mode = 2
-
-[node name="AnimationTree" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(907830045, 622823477) index="1"]
-tree_root = SubResource("AnimationNodeBlendTree_hf0oe")
 
 [node name="PlayerBody" parent="XROrigin3D" unique_id=172787250 instance=ExtResource("6_ruyl2")]
 
@@ -180,7 +157,7 @@ shape = SubResource("SphereShape3D_eri4c")
 curve = SubResource("Curve3D_tm534")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=917030027]
-transform = Transform3D(7.549785e-08, -0.086200036, -0.99627656, 0, 0.99627227, -0.08620041, 0.99999934, 6.5079218e-09, 7.521679e-08, 2.4029946, -0.07849121, -14.830634)
+transform = Transform3D(7.549785e-08, -0.08619995, -0.99627656, 0, 0.99627125, -0.08620041, 0.99999934, 6.507915e-09, 7.521679e-08, 2.4029946, -0.07849121, -14.830634)
 loop = false
 
 [node name="rep" parent="Path3D/PathFollow3D" unique_id=823781163 instance=ExtResource("12_bhjj4")]
@@ -189,12 +166,64 @@ transform = Transform3D(1.1999999, 0, -1.4210855e-14, 0, 1.2, 5.8741227e-16, -1.
 [node name="wudu" parent="." unique_id=1763418399 instance=ExtResource("13_pmcmg")]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.2937957, 1.177746, -14.675651)
 
+[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 370022259) index="0" unique_id=1949184625 instance=ExtResource("14_0imeu")]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 370022259) index="1" unique_id=223819561]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.4130688, -2.685814, 0)
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_vhqxi")
+draw_pass_1 = SubResource("SphereMesh_kkhn0")
+
+[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 643551136) index="0" unique_id=686356064 instance=ExtResource("14_0imeu")]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 643551136) index="1" unique_id=1258857141]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.4130688, -2.685814, 0)
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_vhqxi")
+draw_pass_1 = SubResource("SphereMesh_kkhn0")
+
+[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 572768443) index="0" unique_id=1666058959 instance=ExtResource("14_0imeu")]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 572768443) index="1" unique_id=403176130]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.4130688, -2.685814, 0)
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_vhqxi")
+draw_pass_1 = SubResource("SphereMesh_kkhn0")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=500471398]
+stream = ExtResource("15_xdsaq")
+volume_db = -2.0
+autoplay = true
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1807040908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7888776, 1.3050376, -12.438248)
+visible = false
+amount = 20
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_xdsaq")
+draw_pass_1 = SubResource("SphereMesh_kkhn0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=435373644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6948423, 0)
+mesh = SubResource("CylinderMesh_vhqxi")
+
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/new_player"]
-[editable path="XROrigin3D/LeftHand/LeftHand"]
-[editable path="XROrigin3D/LeftHand/LeftHand/Hand_Nails_L"]
-[editable path="XROrigin3D/RightHand/RightHand"]
-[editable path="XROrigin3D/RightHand/RightHand/Hand_Nails_R"]
 [editable path="desert"]
 [editable path="mosque"]
 [editable path="wudu"]
+[editable path="wudu/wuduk_pCube2_wuduk_blinn1_0/PickableObject"]
+[editable path="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0/PickableObject"]
+[editable path="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0/PickableObject"]

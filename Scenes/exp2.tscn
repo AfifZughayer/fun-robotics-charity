@@ -17,6 +17,68 @@
 [ext_resource type="PackedScene" uid="uid://iutkba8wc7b" path="res://Models/Characters/child/child.blend" id="14_typg4"]
 [ext_resource type="PackedScene" uid="uid://cohcxseytjqb1" path="res://Models/mosque/teacher.glb" id="16_68lq7"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_68lq7"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p1eey"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_0qgsl"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Little_Distal_L", "Armature/Skeleton3D:Little_Intermediate_L", "Armature/Skeleton3D:Little_Metacarpal_L", "Armature/Skeleton3D:Little_Proximal_L", "Armature/Skeleton3D:Middle_Distal_L", "Armature/Skeleton3D:Middle_Intermediate_L", "Armature/Skeleton3D:Middle_Metacarpal_L", "Armature/Skeleton3D:Middle_Proximal_L", "Armature/Skeleton3D:Ring_Distal_L", "Armature/Skeleton3D:Ring_Intermediate_L", "Armature/Skeleton3D:Ring_Metacarpal_L", "Armature/Skeleton3D:Ring_Proximal_L", "Armature/Skeleton3D:Thumb_Distal_L", "Armature/Skeleton3D:Thumb_Metacarpal_L", "Armature/Skeleton3D:Thumb_Proximal_L", "Armature/Skeleton:Little_Distal_L", "Armature/Skeleton:Little_Intermediate_L", "Armature/Skeleton:Little_Proximal_L", "Armature/Skeleton:Middle_Distal_L", "Armature/Skeleton:Middle_Intermediate_L", "Armature/Skeleton:Middle_Proximal_L", "Armature/Skeleton:Ring_Distal_L", "Armature/Skeleton:Ring_Intermediate_L", "Armature/Skeleton:Ring_Proximal_L", "Armature/Skeleton:Thumb_Distal_L", "Armature/Skeleton:Thumb_Proximal_L"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y3oo2"]
+animation = &"Grip 5"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_a5wjq"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Index_Distal_L", "Armature/Skeleton3D:Index_Intermediate_L", "Armature/Skeleton3D:Index_Metacarpal_L", "Armature/Skeleton3D:Index_Proximal_L", "Armature/Skeleton:Index_Distal_L", "Armature/Skeleton:Index_Intermediate_L", "Armature/Skeleton:Index_Proximal_L"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_6gf0k"]
+graph_offset = Vector2(-536, 11)
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_68lq7")
+nodes/ClosedHand1/position = Vector2(-600, 300)
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_p1eey")
+nodes/ClosedHand2/position = Vector2(-360, 300)
+nodes/Grip/node = SubResource("AnimationNodeBlend2_0qgsl")
+nodes/Grip/position = Vector2(0, 20)
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_y3oo2")
+nodes/OpenHand/position = Vector2(-600, 100)
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_a5wjq")
+nodes/Trigger/position = Vector2(-360, 20)
+node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e4p5y"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_aaygs"]
+animation = &"Grip"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_xj6gq"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Little_Distal_R", "Armature/Skeleton3D:Little_Intermediate_R", "Armature/Skeleton3D:Little_Metacarpal_R", "Armature/Skeleton3D:Little_Proximal_R", "Armature/Skeleton3D:Middle_Distal_R", "Armature/Skeleton3D:Middle_Intermediate_R", "Armature/Skeleton3D:Middle_Metacarpal_R", "Armature/Skeleton3D:Middle_Proximal_R", "Armature/Skeleton3D:Ring_Distal_R", "Armature/Skeleton3D:Ring_Intermediate_R", "Armature/Skeleton3D:Ring_Metacarpal_R", "Armature/Skeleton3D:Ring_Proximal_R", "Armature/Skeleton3D:Thumb_Distal_R", "Armature/Skeleton3D:Thumb_Metacarpal_R", "Armature/Skeleton3D:Thumb_Proximal_R", "Armature/Skeleton:Little_Distal_R", "Armature/Skeleton:Little_Intermediate_R", "Armature/Skeleton:Little_Proximal_R", "Armature/Skeleton:Middle_Distal_R", "Armature/Skeleton:Middle_Intermediate_R", "Armature/Skeleton:Middle_Proximal_R", "Armature/Skeleton:Ring_Distal_R", "Armature/Skeleton:Ring_Intermediate_R", "Armature/Skeleton:Ring_Proximal_R", "Armature/Skeleton:Thumb_Distal_R", "Armature/Skeleton:Thumb_Proximal_R"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2yxni"]
+animation = &"Grip 5"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_7b6su"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:Index_Distal_R", "Armature/Skeleton3D:Index_Intermediate_R", "Armature/Skeleton3D:Index_Metacarpal_R", "Armature/Skeleton3D:Index_Proximal_R", "Armature/Skeleton:Index_Distal_R", "Armature/Skeleton:Index_Intermediate_R", "Armature/Skeleton:Index_Proximal_R"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_kxfje"]
+graph_offset = Vector2(-552.664, 107.301)
+nodes/ClosedHand1/node = SubResource("AnimationNodeAnimation_e4p5y")
+nodes/ClosedHand1/position = Vector2(-600, 300)
+nodes/ClosedHand2/node = SubResource("AnimationNodeAnimation_aaygs")
+nodes/ClosedHand2/position = Vector2(-360, 300)
+nodes/Grip/node = SubResource("AnimationNodeBlend2_xj6gq")
+nodes/Grip/position = Vector2(0, 40)
+nodes/OpenHand/node = SubResource("AnimationNodeAnimation_2yxni")
+nodes/OpenHand/position = Vector2(-600, 100)
+nodes/Trigger/node = SubResource("AnimationNodeBlend2_7b6su")
+nodes/Trigger/position = Vector2(-360, 40)
+node_connections = [&"output", 0, &"Grip", &"Grip", 0, &"Trigger", &"Grip", 1, &"ClosedHand2", &"Trigger", 0, &"OpenHand", &"Trigger", 1, &"ClosedHand1"]
+
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_4xcje"]
 panorama = ExtResource("4_86mck")
 energy_multiplier = 0.5
@@ -109,12 +171,18 @@ children = NodePath("../Children")
 [node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("1_o6fk4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.7487456, -0.25748253, -0.10558228)
 
+[node name="AnimationTree" parent="XROrigin3D/LeftHand/LeftHand" parent_id_path=PackedInt32Array(907830045, 1885081322) index="1"]
+tree_root = SubResource("AnimationNodeBlendTree_6gf0k")
+
+[node name="AnimationTree" parent="XROrigin3D/RightHand/RightHand" parent_id_path=PackedInt32Array(907830045, 622823477) index="1"]
+tree_root = SubResource("AnimationNodeBlendTree_kxfje")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1200379375]
 environment = SubResource("Environment_m81is")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1901579428]
 transform = Transform3D(-0.95822996, -0.07824298, 0.27508786, 0.009071257, 0.953051, 0.30267388, -0.28585488, 0.2925266, -0.91253227, 3.666543, 3.521913, -6.3560143)
-light_energy = 0.2
+light_energy = 0.4
 shadow_enabled = true
 shadow_opacity = 0.75
 directional_shadow_blend_splits = true
@@ -123,196 +191,196 @@ directional_shadow_max_distance = 10.0
 
 [node name="old_school" parent="." unique_id=718639627 instance=ExtResource("5_ualfn")]
 
-[node name="chair1" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="2" unique_id=1959237915]
+[node name="chair1" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="2" unique_id=1370988804]
 visible = false
 
-[node name="chair2" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="3" unique_id=1509337906]
+[node name="chair2" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="3" unique_id=1751298721]
 visible = false
 
-[node name="chair3" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="4" unique_id=1361192205]
+[node name="chair3" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="4" unique_id=726230530]
 visible = false
 
-[node name="chair4" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="5" unique_id=794207405]
+[node name="chair4" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="5" unique_id=115150748]
 visible = false
 
-[node name="chair5" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="6" unique_id=1487803339]
+[node name="chair5" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="6" unique_id=1622487273]
 visible = false
 
-[node name="chair6" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="7" unique_id=1771973316]
+[node name="chair6" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="7" unique_id=1438662068]
 visible = false
 
-[node name="chair7" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="8" unique_id=355587458]
+[node name="chair7" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="8" unique_id=343308989]
 visible = false
 
-[node name="chair8" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="9" unique_id=915826847]
+[node name="chair8" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="9" unique_id=197624988]
 visible = false
 
-[node name="chair9" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="10" unique_id=1651886886]
+[node name="chair9" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="10" unique_id=1569225048]
 visible = false
 
-[node name="chair10" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="11" unique_id=1241944649]
+[node name="chair10" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="11" unique_id=1313586070]
 visible = false
 
-[node name="chair11" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="12" unique_id=411582074]
+[node name="chair11" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="12" unique_id=1667924655]
 visible = false
 
-[node name="chair12" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="13" unique_id=407486944]
+[node name="chair12" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="13" unique_id=430787439]
 visible = false
 
-[node name="chair13" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="14" unique_id=469264881]
+[node name="chair13" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="14" unique_id=104509046]
 visible = false
 
-[node name="chair14" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="15" unique_id=1447363872]
+[node name="chair14" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="15" unique_id=1393394046]
 visible = false
 
-[node name="chair15" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="16" unique_id=635595113]
+[node name="chair15" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="16" unique_id=1544444400]
 visible = false
 
-[node name="chair_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="17" unique_id=1024741406]
+[node name="chair_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="17" unique_id=1748833772]
 visible = false
 
-[node name="classrom_back_wall_lambert4_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_back_wall" parent_id_path=PackedInt32Array(718639627, 261573451) index="0" unique_id=1931858971]
+[node name="classrom_back_wall_lambert4_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_back_wall" parent_id_path=PackedInt32Array(718639627, 1349596055) index="0" unique_id=37300107]
 surface_material_override/0 = ExtResource("6_86mck")
 
-[node name="classrom_coridoor_wall_lambert4_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_coridoor_wall" parent_id_path=PackedInt32Array(718639627, 1068249487) index="0" unique_id=755907239]
+[node name="classrom_coridoor_wall_lambert4_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_coridoor_wall" parent_id_path=PackedInt32Array(718639627, 1531814596) index="0" unique_id=1086664300]
 surface_material_override/0 = ExtResource("6_86mck")
 
-[node name="classrom_frount_wall_lambert4_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_frount_wall" parent_id_path=PackedInt32Array(718639627, 787049814) index="0" unique_id=1419151461]
+[node name="classrom_frount_wall_lambert4_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_frount_wall" parent_id_path=PackedInt32Array(718639627, 433266409) index="0" unique_id=867840186]
 surface_material_override/0 = ExtResource("6_86mck")
 
-[node name="classrom_outside_wall_lambert4_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_wall" parent_id_path=PackedInt32Array(718639627, 1839769755) index="0" unique_id=1243258018]
+[node name="classrom_outside_wall_lambert4_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_wall" parent_id_path=PackedInt32Array(718639627, 1435820037) index="0" unique_id=550674067]
 surface_material_override/0 = ExtResource("6_86mck")
 
-[node name="window_glass_bottom1_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_bottom1" parent_id_path=PackedInt32Array(718639627, 1543798970) index="0" unique_id=951867431]
+[node name="window_glass_bottom1_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_bottom1" parent_id_path=PackedInt32Array(718639627, 1057415141) index="0" unique_id=1808329683]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.010302654, 0.01114222, -0.004548017)
 visible = false
 
-[node name="window_glass_bottom2_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_bottom2" parent_id_path=PackedInt32Array(718639627, 1377436314) index="0" unique_id=1283751433]
+[node name="window_glass_bottom2_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_bottom2" parent_id_path=PackedInt32Array(718639627, 1666734799) index="0" unique_id=1271301511]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.010302654, 0.01114222, -0.004548017)
 visible = false
 
-[node name="window_glass_top1_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_top1" parent_id_path=PackedInt32Array(718639627, 1185515639) index="0" unique_id=933678149]
+[node name="window_glass_top1_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_top1" parent_id_path=PackedInt32Array(718639627, 140260080) index="0" unique_id=982306771]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.010302654, 0.01114222, -0.004548017)
 visible = false
 
-[node name="window_glass_top2_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_top2" parent_id_path=PackedInt32Array(718639627, 249023459) index="0" unique_id=2061335379]
+[node name="window_glass_top2_lambert5_0" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window/window/window_glass/window_glass_top2" parent_id_path=PackedInt32Array(718639627, 449982637) index="0" unique_id=1738930643]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.010302654, 0.01114222, -0.004548017)
 visible = false
 
-[node name="window_glass_bottom1_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_bottom1_001" parent_id_path=PackedInt32Array(718639627, 1233832649) index="0" unique_id=261135273]
+[node name="window_glass_bottom1_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_bottom1_001" parent_id_path=PackedInt32Array(718639627, 620681623) index="0" unique_id=545919699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012845993, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_bottom2_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_bottom2_001" parent_id_path=PackedInt32Array(718639627, 723768886) index="0" unique_id=580339510]
+[node name="window_glass_bottom2_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_bottom2_001" parent_id_path=PackedInt32Array(718639627, 1838240853) index="0" unique_id=222446598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012845993, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_top1_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_top1_001" parent_id_path=PackedInt32Array(718639627, 1962377008) index="0" unique_id=133755782]
+[node name="window_glass_top1_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_top1_001" parent_id_path=PackedInt32Array(718639627, 318172060) index="0" unique_id=1066411901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012845993, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_top2_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_top2_001" parent_id_path=PackedInt32Array(718639627, 1634088206) index="0" unique_id=1221986524]
+[node name="window_glass_top2_lambert5_0_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window1/window_001/window_glass_001/window_glass_top2_001" parent_id_path=PackedInt32Array(718639627, 1609692535) index="0" unique_id=1535685935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012845993, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_bottom1_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_bottom1_002" parent_id_path=PackedInt32Array(718639627, 863629853) index="0" unique_id=1915592480]
+[node name="window_glass_bottom1_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_bottom1_002" parent_id_path=PackedInt32Array(718639627, 422369867) index="0" unique_id=1836680052]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0.013446808, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_bottom2_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_bottom2_002" parent_id_path=PackedInt32Array(718639627, 975022047) index="0" unique_id=1208499903]
+[node name="window_glass_bottom2_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_bottom2_002" parent_id_path=PackedInt32Array(718639627, 465611401) index="0" unique_id=2098190169]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0.013446808, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_top1_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_top1_002" parent_id_path=PackedInt32Array(718639627, 778760828) index="0" unique_id=1773735501]
+[node name="window_glass_top1_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_top1_002" parent_id_path=PackedInt32Array(718639627, 716675547) index="0" unique_id=360570494]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0.013446808, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="window_glass_top2_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_top2_002" parent_id_path=PackedInt32Array(718639627, 100076297) index="0" unique_id=709487173]
+[node name="window_glass_top2_lambert5_0_002" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25/classrom_outside_window2/window_002/window_glass_002/window_glass_top2_002" parent_id_path=PackedInt32Array(718639627, 1164888589) index="0" unique_id=554924624]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0.013446808, 0.0111422185, -0.0045480165)
 visible = false
 
-[node name="table1" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="67" unique_id=986243252]
+[node name="table1" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="67" unique_id=543111365]
 visible = false
 
-[node name="table2" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="68" unique_id=1997641896]
+[node name="table2" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="68" unique_id=1142869821]
 visible = false
 
-[node name="table3" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="69" unique_id=1623005792]
+[node name="table3" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="69" unique_id=649590777]
 visible = false
 
-[node name="table4" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="70" unique_id=1885128055]
+[node name="table4" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="70" unique_id=102017910]
 visible = false
 
-[node name="table5" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="71" unique_id=847125720]
+[node name="table5" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="71" unique_id=510881222]
 visible = false
 
-[node name="table6" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="72" unique_id=321372067]
+[node name="table6" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="72" unique_id=95526491]
 visible = false
 
-[node name="table7" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="73" unique_id=4920364]
+[node name="table7" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="73" unique_id=815486430]
 visible = false
 
-[node name="table8" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="74" unique_id=1148291918]
+[node name="table8" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="74" unique_id=529789894]
 visible = false
 
-[node name="table9" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="75" unique_id=2041379854]
+[node name="table9" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="75" unique_id=1913563559]
 visible = false
 
-[node name="table10" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="76" unique_id=101497683]
+[node name="table10" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="76" unique_id=1742151548]
 visible = false
 
-[node name="table11" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="77" unique_id=686877730]
+[node name="table11" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="77" unique_id=123557969]
 visible = false
 
-[node name="table12" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="78" unique_id=575081858]
+[node name="table12" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="78" unique_id=673786281]
 visible = false
 
-[node name="table13" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="79" unique_id=2145894678]
+[node name="table13" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="79" unique_id=1219432386]
 visible = false
 
-[node name="table14" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="80" unique_id=1433576019]
+[node name="table14" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="80" unique_id=1256703396]
 visible = false
 
-[node name="table_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="81" unique_id=1795085088]
+[node name="table_001" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="81" unique_id=758165001]
 visible = false
 
-[node name="table_and_chair" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="82" unique_id=1601989607]
+[node name="table_and_chair" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="82" unique_id=1783456041]
 visible = false
 
-[node name="table_and_chair2" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="83" unique_id=729423552]
+[node name="table_and_chair2" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="83" unique_id=1050321037]
 visible = false
 
-[node name="table_and_chair3" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="84" unique_id=1477450181]
+[node name="table_and_chair3" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="84" unique_id=143245020]
 visible = false
 
-[node name="table_and_chair4" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="85" unique_id=1827672609]
+[node name="table_and_chair4" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="85" unique_id=378225612]
 visible = false
 
-[node name="table_and_chair8" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="86" unique_id=691932819]
+[node name="table_and_chair8" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="86" unique_id=1988970186]
 visible = false
 
-[node name="table_and_chair13" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="87" unique_id=3548664]
+[node name="table_and_chair13" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="87" unique_id=1203699259]
 visible = false
 
-[node name="table_and_chair15" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="88" unique_id=160522914]
+[node name="table_and_chair15" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="88" unique_id=314349386]
 visible = false
 
-[node name="table_and_chair16" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="89" unique_id=324085227]
+[node name="table_and_chair16" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="89" unique_id=1116492955]
 visible = false
 
-[node name="table_and_chair17" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="90" unique_id=415900891]
+[node name="table_and_chair17" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="90" unique_id=1649129023]
 visible = false
 
-[node name="table_and_chair22" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="91" unique_id=1575506481]
+[node name="table_and_chair22" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="91" unique_id=25163219]
 visible = false
 
-[node name="table_and_chair24" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="92" unique_id=342127278]
+[node name="table_and_chair24" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="92" unique_id=297171730]
 visible = false
 
-[node name="table_and_chair29" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="93" unique_id=1105080327]
+[node name="table_and_chair29" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="93" unique_id=127382962]
 visible = false
 
-[node name="teacher_table" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 1571210642) index="94" unique_id=425226294]
+[node name="teacher_table" parent="old_school/Sketchfab_model/b2c3f4206ed940ae8908a48f6b9d2398_fbx/RootNode/group25" parent_id_path=PackedInt32Array(718639627, 525004813) index="94" unique_id=193777660]
 transform = Transform3D(-1, 0, 1.2246469e-16, 0, 1, 0, -1.2246469e-16, 0, -1, -15.243273, 0.38972056, -16.483736)
 
 [node name="Rains" type="GPUParticles3D" parent="." unique_id=1869536449]
@@ -355,6 +423,7 @@ transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, -2.0538163, 0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1945633936]
 stream = ExtResource("7_ualfn")
+volume_db = -5.0
 autoplay = true
 parameters/looping = true
 
@@ -375,608 +444,25 @@ loop = false
 
 [node name="rep" parent="Path3D/PathFollow3D" unique_id=537309342 instance=ExtResource("11_68lq7")]
 
-[node name="AvatarRoot_002" parent="Path3D/PathFollow3D/rep" index="0" unique_id=116016043]
+[node name="AvatarRoot_002" parent="Path3D/PathFollow3D/rep" index="0" unique_id=379057757]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Path3D/PathFollow3D/rep" index="1" unique_id=288603729]
+[node name="AnimationPlayer" parent="Path3D/PathFollow3D/rep" index="1" unique_id=1583113077]
 autoplay = &"walking"
 
 [node name="Tables" type="Node3D" parent="." unique_id=1976683014]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20827883, 0.35033655, 2.6611242)
-visible = false
 
 [node name="tables" parent="Tables" unique_id=1877362565 instance=ExtResource("9_7kuuc")]
 
-[node name="child" parent="Tables/tables" unique_id=986074831 instance=ExtResource("14_typg4")]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0.29703677, -0.13845009, 0)
+[node name="tables2" parent="Tables" unique_id=1863779347 instance=ExtResource("9_7kuuc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 
-[node name="Skeleton3D" parent="Tables/tables/child/Armature" parent_id_path=PackedInt32Array(986074831, 1675991531) index="0" unique_id=998187239]
-bones/0/position = Vector3(-0.011094174, 0.29978132, -3.6363227)
-bones/0/rotation = Quaternion(-0.76298594, 0.008476368, 0.021320192, 0.64600784)
-bones/1/rotation = Quaternion(0.081799105, 0.6522374, 0.7496739, -0.07671018)
-bones/2/rotation = Quaternion(-0.7397945, 0.018287284, -0.07783793, 0.6680651)
-bones/3/rotation = Quaternion(0.48362166, 0.056294367, 0.07222399, 0.87047386)
-bones/4/rotation = Quaternion(0.27492958, -0.0068085017, 0.0019470378, 0.9614383)
-bones/6/rotation = Quaternion(-0.049209375, 0.66359484, 0.7445299, 0.053811263)
-bones/7/rotation = Quaternion(-0.7621205, 0.07152941, -0.052090287, 0.64136004)
-bones/8/rotation = Quaternion(0.508198, -0.03936632, -0.08148962, 0.8564722)
-bones/9/rotation = Quaternion(0.2825596, 0.0075129503, -0.0023371382, 0.95921755)
-bones/11/rotation = Quaternion(0.15165053, -0.0068311705, -0.035979196, 0.98775554)
-bones/12/rotation = Quaternion(0.019741103, -0.0007170024, -0.003392111, 0.99979913)
-bones/13/rotation = Quaternion(0.01974305, -0.0007444782, -0.00342745, 0.99979895)
-bones/14/rotation = Quaternion(-0.6631478, -0.35007185, 0.5086386, -0.4230502)
-bones/15/rotation = Quaternion(0.34715068, 0.013235437, 0.18427193, 0.919432)
-bones/16/rotation = Quaternion(-0.020071559, -0.06052605, 0.47831768, 0.87586874)
-bones/17/rotation = Quaternion(-0.13230129, 0.23943596, 0.018015869, 0.9616872)
-bones/18/rotation = Quaternion(0.46263313, 0.00040627684, -0.020383243, 0.88631535)
-bones/19/rotation = Quaternion(0.28389895, -0.00037493143, -0.035198137, 0.95820796)
-bones/20/rotation = Quaternion(0.11389505, 0.00055697316, -0.011210959, 0.9934294)
-bones/22/rotation = Quaternion(0.3796705, -0.009997709, -0.00322728, 0.9250621)
-bones/23/rotation = Quaternion(0.27153754, -5.2820425e-05, -0.031147119, 0.9619237)
-bones/24/rotation = Quaternion(0.18128367, 0.00013047073, -0.020237982, 0.9832226)
-bones/26/rotation = Quaternion(0.23961955, -0.012759528, -0.046516873, 0.969668)
-bones/27/rotation = Quaternion(0.13548507, 2.7503589e-05, -0.011410048, 0.9907138)
-bones/28/rotation = Quaternion(0.21271369, -0.0014114962, -0.02979107, 0.97665936)
-bones/30/rotation = Quaternion(0.32740507, 0.0027681668, -0.042849183, 0.94390804)
-bones/31/rotation = Quaternion(0.1877592, 6.9478294e-05, -0.01629722, 0.98207986)
-bones/32/rotation = Quaternion(0.16346881, -0.0006898959, -0.019089747, 0.9863636)
-bones/34/rotation = Quaternion(0.22466455, 0.11588535, 0.327828, 0.9102885)
-bones/35/rotation = Quaternion(0.11064827, -0.004143592, -0.2872053, 0.95144784)
-bones/36/rotation = Quaternion(-0.015343453, 0.03822388, -0.026060347, 0.9988115)
-bones/38/rotation = Quaternion(0.03674494, 0.004185258, 0.000648453, 0.99931574)
-bones/39/rotation = Quaternion(-0.14776276, 0.030659458, 0.027925484, 0.98815304)
-bones/41/rotation = Quaternion(0.68773425, -0.31914866, 0.51265514, 0.40292734)
-bones/42/rotation = Quaternion(0.2935496, 0.0015743002, -0.31817, 0.90144)
-bones/43/rotation = Quaternion(-0.003757003, 0.03543628, -0.3242378, 0.9453043)
-bones/44/rotation = Quaternion(0.0054008476, -0.23077695, -0.027799666, 0.9725945)
-bones/45/rotation = Quaternion(0.41628364, -0.006991728, 0.006587699, 0.9091841)
-bones/46/rotation = Quaternion(0.30784002, 0.0004345178, 0.03217853, 0.9508937)
-bones/47/rotation = Quaternion(0.15807875, -0.0012907946, 0.009380457, 0.98738116)
-bones/49/rotation = Quaternion(0.3904073, 0.0047672414, -0.0060064723, 0.92061037)
-bones/50/rotation = Quaternion(0.23115171, 7.5605705e-05, 0.023835955, 0.9726258)
-bones/51/rotation = Quaternion(0.047611076, -0.00014924338, 0.0039545363, 0.99885815)
-bones/53/rotation = Quaternion(0.2191389, 0.0018837042, 0.0395173, 0.9748913)
-bones/54/rotation = Quaternion(0.20080502, 1.9680709e-05, 0.017390715, 0.97947687)
-bones/55/rotation = Quaternion(0.10939979, 0.0003849906, 0.015783783, 0.9938724)
-bones/57/rotation = Quaternion(0.30485645, 0.005707385, 0.0004904432, 0.9523811)
-bones/58/rotation = Quaternion(0.17977522, -1.972483e-05, 0.013475483, 0.9836154)
-bones/59/rotation = Quaternion(0.037021626, 0.00022871737, 0.005246829, 0.99930066)
-bones/61/rotation = Quaternion(0.10357833, -0.1359855, -0.35540098, 0.9189503)
-bones/62/rotation = Quaternion(0.21522425, -0.05738851, 0.29192612, 0.93014205)
-bones/63/rotation = Quaternion(0.118685104, 0.12587872, 0.01656693, 0.98478115)
+[node name="tables3" parent="Tables" unique_id=599155735 instance=ExtResource("9_7kuuc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
-[node name="AnimationPlayer" parent="Tables/tables/child" index="1" unique_id=1440593640]
-autoplay = &"table_sit"
-
-[node name="tables2" parent="Tables" unique_id=740781970 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3919983)
-
-[node name="child" parent="Tables/tables2" unique_id=1201026534 instance=ExtResource("14_typg4")]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0.29703677, -0.13845009, 0)
-
-[node name="Skeleton3D" parent="Tables/tables2/child/Armature" parent_id_path=PackedInt32Array(1201026534, 1675991531) index="0" unique_id=998187239]
-bones/0/position = Vector3(-0.011094174, 0.29978132, -3.6363227)
-bones/0/rotation = Quaternion(-0.76298594, 0.008476368, 0.021320192, 0.64600784)
-bones/1/rotation = Quaternion(0.081799105, 0.6522374, 0.7496739, -0.07671018)
-bones/2/rotation = Quaternion(-0.7397945, 0.018287284, -0.07783793, 0.6680651)
-bones/3/rotation = Quaternion(0.48362166, 0.056294367, 0.07222399, 0.87047386)
-bones/4/rotation = Quaternion(0.27492958, -0.0068085017, 0.0019470378, 0.9614383)
-bones/6/rotation = Quaternion(-0.049209375, 0.66359484, 0.7445299, 0.053811263)
-bones/7/rotation = Quaternion(-0.7621205, 0.07152941, -0.052090287, 0.64136004)
-bones/8/rotation = Quaternion(0.508198, -0.03936632, -0.08148962, 0.8564722)
-bones/9/rotation = Quaternion(0.2825596, 0.0075129503, -0.0023371382, 0.95921755)
-bones/11/rotation = Quaternion(0.15165053, -0.0068311705, -0.035979196, 0.98775554)
-bones/12/rotation = Quaternion(0.019741103, -0.0007170024, -0.003392111, 0.99979913)
-bones/13/rotation = Quaternion(0.01974305, -0.0007444782, -0.00342745, 0.99979895)
-bones/14/rotation = Quaternion(-0.6631478, -0.35007185, 0.5086386, -0.4230502)
-bones/15/rotation = Quaternion(0.34715068, 0.013235437, 0.18427193, 0.919432)
-bones/16/rotation = Quaternion(-0.020071559, -0.06052605, 0.47831768, 0.87586874)
-bones/17/rotation = Quaternion(-0.13230129, 0.23943596, 0.018015869, 0.9616872)
-bones/18/rotation = Quaternion(0.46263313, 0.00040627684, -0.020383243, 0.88631535)
-bones/19/rotation = Quaternion(0.28389895, -0.00037493143, -0.035198137, 0.95820796)
-bones/20/rotation = Quaternion(0.11389505, 0.00055697316, -0.011210959, 0.9934294)
-bones/22/rotation = Quaternion(0.3796705, -0.009997709, -0.00322728, 0.9250621)
-bones/23/rotation = Quaternion(0.27153754, -5.2820425e-05, -0.031147119, 0.9619237)
-bones/24/rotation = Quaternion(0.18128367, 0.00013047073, -0.020237982, 0.9832226)
-bones/26/rotation = Quaternion(0.23961955, -0.012759528, -0.046516873, 0.969668)
-bones/27/rotation = Quaternion(0.13548507, 2.7503589e-05, -0.011410048, 0.9907138)
-bones/28/rotation = Quaternion(0.21271369, -0.0014114962, -0.02979107, 0.97665936)
-bones/30/rotation = Quaternion(0.32740507, 0.0027681668, -0.042849183, 0.94390804)
-bones/31/rotation = Quaternion(0.1877592, 6.9478294e-05, -0.01629722, 0.98207986)
-bones/32/rotation = Quaternion(0.16346881, -0.0006898959, -0.019089747, 0.9863636)
-bones/34/rotation = Quaternion(0.22466455, 0.11588535, 0.327828, 0.9102885)
-bones/35/rotation = Quaternion(0.11064827, -0.004143592, -0.2872053, 0.95144784)
-bones/36/rotation = Quaternion(-0.015343453, 0.03822388, -0.026060347, 0.9988115)
-bones/38/rotation = Quaternion(0.03674494, 0.004185258, 0.000648453, 0.99931574)
-bones/39/rotation = Quaternion(-0.14776276, 0.030659458, 0.027925484, 0.98815304)
-bones/41/rotation = Quaternion(0.68773425, -0.31914866, 0.51265514, 0.40292734)
-bones/42/rotation = Quaternion(0.2935496, 0.0015743002, -0.31817, 0.90144)
-bones/43/rotation = Quaternion(-0.003757003, 0.03543628, -0.3242378, 0.9453043)
-bones/44/rotation = Quaternion(0.0054008476, -0.23077695, -0.027799666, 0.9725945)
-bones/45/rotation = Quaternion(0.41628364, -0.006991728, 0.006587699, 0.9091841)
-bones/46/rotation = Quaternion(0.30784002, 0.0004345178, 0.03217853, 0.9508937)
-bones/47/rotation = Quaternion(0.15807875, -0.0012907946, 0.009380457, 0.98738116)
-bones/49/rotation = Quaternion(0.3904073, 0.0047672414, -0.0060064723, 0.92061037)
-bones/50/rotation = Quaternion(0.23115171, 7.5605705e-05, 0.023835955, 0.9726258)
-bones/51/rotation = Quaternion(0.047611076, -0.00014924338, 0.0039545363, 0.99885815)
-bones/53/rotation = Quaternion(0.2191389, 0.0018837042, 0.0395173, 0.9748913)
-bones/54/rotation = Quaternion(0.20080502, 1.9680709e-05, 0.017390715, 0.97947687)
-bones/55/rotation = Quaternion(0.10939979, 0.0003849906, 0.015783783, 0.9938724)
-bones/57/rotation = Quaternion(0.30485645, 0.005707385, 0.0004904432, 0.9523811)
-bones/58/rotation = Quaternion(0.17977522, -1.972483e-05, 0.013475483, 0.9836154)
-bones/59/rotation = Quaternion(0.037021626, 0.00022871737, 0.005246829, 0.99930066)
-bones/61/rotation = Quaternion(0.10357833, -0.1359855, -0.35540098, 0.9189503)
-bones/62/rotation = Quaternion(0.21522425, -0.05738851, 0.29192612, 0.93014205)
-bones/63/rotation = Quaternion(0.118685104, 0.12587872, 0.01656693, 0.98478115)
-
-[node name="AnimationPlayer" parent="Tables/tables2/child" index="1" unique_id=1440593640]
-autoplay = &"table_sit"
-
-[node name="tables3" parent="Tables" unique_id=1057318764 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.761901)
-
-[node name="child" parent="Tables/tables3" unique_id=1353149627 instance=ExtResource("14_typg4")]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0.29703677, -0.13845009, 0)
-
-[node name="Skeleton3D" parent="Tables/tables3/child/Armature" parent_id_path=PackedInt32Array(1353149627, 1675991531) index="0" unique_id=998187239]
-bones/0/position = Vector3(-0.011094174, 0.29978132, -3.6363227)
-bones/0/rotation = Quaternion(-0.76298594, 0.008476368, 0.021320192, 0.64600784)
-bones/1/rotation = Quaternion(0.081799105, 0.6522374, 0.7496739, -0.07671018)
-bones/2/rotation = Quaternion(-0.7397945, 0.018287284, -0.07783793, 0.6680651)
-bones/3/rotation = Quaternion(0.48362166, 0.056294367, 0.07222399, 0.87047386)
-bones/4/rotation = Quaternion(0.27492958, -0.0068085017, 0.0019470378, 0.9614383)
-bones/6/rotation = Quaternion(-0.049209375, 0.66359484, 0.7445299, 0.053811263)
-bones/7/rotation = Quaternion(-0.7621205, 0.07152941, -0.052090287, 0.64136004)
-bones/8/rotation = Quaternion(0.508198, -0.03936632, -0.08148962, 0.8564722)
-bones/9/rotation = Quaternion(0.2825596, 0.0075129503, -0.0023371382, 0.95921755)
-bones/11/rotation = Quaternion(0.15165053, -0.0068311705, -0.035979196, 0.98775554)
-bones/12/rotation = Quaternion(0.019741103, -0.0007170024, -0.003392111, 0.99979913)
-bones/13/rotation = Quaternion(0.01974305, -0.0007444782, -0.00342745, 0.99979895)
-bones/14/rotation = Quaternion(-0.6631478, -0.35007185, 0.5086386, -0.4230502)
-bones/15/rotation = Quaternion(0.34715068, 0.013235437, 0.18427193, 0.919432)
-bones/16/rotation = Quaternion(-0.020071559, -0.06052605, 0.47831768, 0.87586874)
-bones/17/rotation = Quaternion(-0.13230129, 0.23943596, 0.018015869, 0.9616872)
-bones/18/rotation = Quaternion(0.46263313, 0.00040627684, -0.020383243, 0.88631535)
-bones/19/rotation = Quaternion(0.28389895, -0.00037493143, -0.035198137, 0.95820796)
-bones/20/rotation = Quaternion(0.11389505, 0.00055697316, -0.011210959, 0.9934294)
-bones/22/rotation = Quaternion(0.3796705, -0.009997709, -0.00322728, 0.9250621)
-bones/23/rotation = Quaternion(0.27153754, -5.2820425e-05, -0.031147119, 0.9619237)
-bones/24/rotation = Quaternion(0.18128367, 0.00013047073, -0.020237982, 0.9832226)
-bones/26/rotation = Quaternion(0.23961955, -0.012759528, -0.046516873, 0.969668)
-bones/27/rotation = Quaternion(0.13548507, 2.7503589e-05, -0.011410048, 0.9907138)
-bones/28/rotation = Quaternion(0.21271369, -0.0014114962, -0.02979107, 0.97665936)
-bones/30/rotation = Quaternion(0.32740507, 0.0027681668, -0.042849183, 0.94390804)
-bones/31/rotation = Quaternion(0.1877592, 6.9478294e-05, -0.01629722, 0.98207986)
-bones/32/rotation = Quaternion(0.16346881, -0.0006898959, -0.019089747, 0.9863636)
-bones/34/rotation = Quaternion(0.22466455, 0.11588535, 0.327828, 0.9102885)
-bones/35/rotation = Quaternion(0.11064827, -0.004143592, -0.2872053, 0.95144784)
-bones/36/rotation = Quaternion(-0.015343453, 0.03822388, -0.026060347, 0.9988115)
-bones/38/rotation = Quaternion(0.03674494, 0.004185258, 0.000648453, 0.99931574)
-bones/39/rotation = Quaternion(-0.14776276, 0.030659458, 0.027925484, 0.98815304)
-bones/41/rotation = Quaternion(0.68773425, -0.31914866, 0.51265514, 0.40292734)
-bones/42/rotation = Quaternion(0.2935496, 0.0015743002, -0.31817, 0.90144)
-bones/43/rotation = Quaternion(-0.003757003, 0.03543628, -0.3242378, 0.9453043)
-bones/44/rotation = Quaternion(0.0054008476, -0.23077695, -0.027799666, 0.9725945)
-bones/45/rotation = Quaternion(0.41628364, -0.006991728, 0.006587699, 0.9091841)
-bones/46/rotation = Quaternion(0.30784002, 0.0004345178, 0.03217853, 0.9508937)
-bones/47/rotation = Quaternion(0.15807875, -0.0012907946, 0.009380457, 0.98738116)
-bones/49/rotation = Quaternion(0.3904073, 0.0047672414, -0.0060064723, 0.92061037)
-bones/50/rotation = Quaternion(0.23115171, 7.5605705e-05, 0.023835955, 0.9726258)
-bones/51/rotation = Quaternion(0.047611076, -0.00014924338, 0.0039545363, 0.99885815)
-bones/53/rotation = Quaternion(0.2191389, 0.0018837042, 0.0395173, 0.9748913)
-bones/54/rotation = Quaternion(0.20080502, 1.9680709e-05, 0.017390715, 0.97947687)
-bones/55/rotation = Quaternion(0.10939979, 0.0003849906, 0.015783783, 0.9938724)
-bones/57/rotation = Quaternion(0.30485645, 0.005707385, 0.0004904432, 0.9523811)
-bones/58/rotation = Quaternion(0.17977522, -1.972483e-05, 0.013475483, 0.9836154)
-bones/59/rotation = Quaternion(0.037021626, 0.00022871737, 0.005246829, 0.99930066)
-bones/61/rotation = Quaternion(0.10357833, -0.1359855, -0.35540098, 0.9189503)
-bones/62/rotation = Quaternion(0.21522425, -0.05738851, 0.29192612, 0.93014205)
-bones/63/rotation = Quaternion(0.118685104, 0.12587872, 0.01656693, 0.98478115)
-
-[node name="AnimationPlayer" parent="Tables/tables3/child" index="1" unique_id=1440593640]
-autoplay = &"table_sit"
-
-[node name="tables4" parent="Tables" unique_id=850801923 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.171542)
-
-[node name="child" parent="Tables/tables4" unique_id=1252262858 instance=ExtResource("14_typg4")]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0.29703677, -0.13845009, 0)
-
-[node name="Skeleton3D" parent="Tables/tables4/child/Armature" parent_id_path=PackedInt32Array(1252262858, 1675991531) index="0" unique_id=998187239]
-bones/0/position = Vector3(-0.011094174, 0.29978132, -3.6363227)
-bones/0/rotation = Quaternion(-0.76298594, 0.008476368, 0.021320192, 0.64600784)
-bones/1/rotation = Quaternion(0.081799105, 0.6522374, 0.7496739, -0.07671018)
-bones/2/rotation = Quaternion(-0.7397945, 0.018287284, -0.07783793, 0.6680651)
-bones/3/rotation = Quaternion(0.48362166, 0.056294367, 0.07222399, 0.87047386)
-bones/4/rotation = Quaternion(0.27492958, -0.0068085017, 0.0019470378, 0.9614383)
-bones/6/rotation = Quaternion(-0.049209375, 0.66359484, 0.7445299, 0.053811263)
-bones/7/rotation = Quaternion(-0.7621205, 0.07152941, -0.052090287, 0.64136004)
-bones/8/rotation = Quaternion(0.508198, -0.03936632, -0.08148962, 0.8564722)
-bones/9/rotation = Quaternion(0.2825596, 0.0075129503, -0.0023371382, 0.95921755)
-bones/11/rotation = Quaternion(0.15165053, -0.0068311705, -0.035979196, 0.98775554)
-bones/12/rotation = Quaternion(0.019741103, -0.0007170024, -0.003392111, 0.99979913)
-bones/13/rotation = Quaternion(0.01974305, -0.0007444782, -0.00342745, 0.99979895)
-bones/14/rotation = Quaternion(-0.6631478, -0.35007185, 0.5086386, -0.4230502)
-bones/15/rotation = Quaternion(0.34715068, 0.013235437, 0.18427193, 0.919432)
-bones/16/rotation = Quaternion(-0.020071559, -0.06052605, 0.47831768, 0.87586874)
-bones/17/rotation = Quaternion(-0.13230129, 0.23943596, 0.018015869, 0.9616872)
-bones/18/rotation = Quaternion(0.46263313, 0.00040627684, -0.020383243, 0.88631535)
-bones/19/rotation = Quaternion(0.28389895, -0.00037493143, -0.035198137, 0.95820796)
-bones/20/rotation = Quaternion(0.11389505, 0.00055697316, -0.011210959, 0.9934294)
-bones/22/rotation = Quaternion(0.3796705, -0.009997709, -0.00322728, 0.9250621)
-bones/23/rotation = Quaternion(0.27153754, -5.2820425e-05, -0.031147119, 0.9619237)
-bones/24/rotation = Quaternion(0.18128367, 0.00013047073, -0.020237982, 0.9832226)
-bones/26/rotation = Quaternion(0.23961955, -0.012759528, -0.046516873, 0.969668)
-bones/27/rotation = Quaternion(0.13548507, 2.7503589e-05, -0.011410048, 0.9907138)
-bones/28/rotation = Quaternion(0.21271369, -0.0014114962, -0.02979107, 0.97665936)
-bones/30/rotation = Quaternion(0.32740507, 0.0027681668, -0.042849183, 0.94390804)
-bones/31/rotation = Quaternion(0.1877592, 6.9478294e-05, -0.01629722, 0.98207986)
-bones/32/rotation = Quaternion(0.16346881, -0.0006898959, -0.019089747, 0.9863636)
-bones/34/rotation = Quaternion(0.22466455, 0.11588535, 0.327828, 0.9102885)
-bones/35/rotation = Quaternion(0.11064827, -0.004143592, -0.2872053, 0.95144784)
-bones/36/rotation = Quaternion(-0.015343453, 0.03822388, -0.026060347, 0.9988115)
-bones/38/rotation = Quaternion(0.03674494, 0.004185258, 0.000648453, 0.99931574)
-bones/39/rotation = Quaternion(-0.14776276, 0.030659458, 0.027925484, 0.98815304)
-bones/41/rotation = Quaternion(0.68773425, -0.31914866, 0.51265514, 0.40292734)
-bones/42/rotation = Quaternion(0.2935496, 0.0015743002, -0.31817, 0.90144)
-bones/43/rotation = Quaternion(-0.003757003, 0.03543628, -0.3242378, 0.9453043)
-bones/44/rotation = Quaternion(0.0054008476, -0.23077695, -0.027799666, 0.9725945)
-bones/45/rotation = Quaternion(0.41628364, -0.006991728, 0.006587699, 0.9091841)
-bones/46/rotation = Quaternion(0.30784002, 0.0004345178, 0.03217853, 0.9508937)
-bones/47/rotation = Quaternion(0.15807875, -0.0012907946, 0.009380457, 0.98738116)
-bones/49/rotation = Quaternion(0.3904073, 0.0047672414, -0.0060064723, 0.92061037)
-bones/50/rotation = Quaternion(0.23115171, 7.5605705e-05, 0.023835955, 0.9726258)
-bones/51/rotation = Quaternion(0.047611076, -0.00014924338, 0.0039545363, 0.99885815)
-bones/53/rotation = Quaternion(0.2191389, 0.0018837042, 0.0395173, 0.9748913)
-bones/54/rotation = Quaternion(0.20080502, 1.9680709e-05, 0.017390715, 0.97947687)
-bones/55/rotation = Quaternion(0.10939979, 0.0003849906, 0.015783783, 0.9938724)
-bones/57/rotation = Quaternion(0.30485645, 0.005707385, 0.0004904432, 0.9523811)
-bones/58/rotation = Quaternion(0.17977522, -1.972483e-05, 0.013475483, 0.9836154)
-bones/59/rotation = Quaternion(0.037021626, 0.00022871737, 0.005246829, 0.99930066)
-bones/61/rotation = Quaternion(0.10357833, -0.1359855, -0.35540098, 0.9189503)
-bones/62/rotation = Quaternion(0.21522425, -0.05738851, 0.29192612, 0.93014205)
-bones/63/rotation = Quaternion(0.118685104, 0.12587872, 0.01656693, 0.98478115)
-
-[node name="AnimationPlayer" parent="Tables/tables4/child" index="1" unique_id=1440593640]
-autoplay = &"table_sit"
-
-[node name="tables5" parent="Tables" unique_id=1373698054 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.5425215)
-
-[node name="child" parent="Tables/tables5" unique_id=397173698 instance=ExtResource("14_typg4")]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0.29703677, -0.13845009, 0)
-
-[node name="Skeleton3D" parent="Tables/tables5/child/Armature" parent_id_path=PackedInt32Array(397173698, 1675991531) index="0" unique_id=998187239]
-bones/0/position = Vector3(-0.011094174, 0.29978132, -3.6363227)
-bones/0/rotation = Quaternion(-0.76298594, 0.008476368, 0.021320192, 0.64600784)
-bones/1/rotation = Quaternion(0.081799105, 0.6522374, 0.7496739, -0.07671018)
-bones/2/rotation = Quaternion(-0.7397945, 0.018287284, -0.07783793, 0.6680651)
-bones/3/rotation = Quaternion(0.48362166, 0.056294367, 0.07222399, 0.87047386)
-bones/4/rotation = Quaternion(0.27492958, -0.0068085017, 0.0019470378, 0.9614383)
-bones/6/rotation = Quaternion(-0.049209375, 0.66359484, 0.7445299, 0.053811263)
-bones/7/rotation = Quaternion(-0.7621205, 0.07152941, -0.052090287, 0.64136004)
-bones/8/rotation = Quaternion(0.508198, -0.03936632, -0.08148962, 0.8564722)
-bones/9/rotation = Quaternion(0.2825596, 0.0075129503, -0.0023371382, 0.95921755)
-bones/11/rotation = Quaternion(0.15165053, -0.0068311705, -0.035979196, 0.98775554)
-bones/12/rotation = Quaternion(0.019741103, -0.0007170024, -0.003392111, 0.99979913)
-bones/13/rotation = Quaternion(0.01974305, -0.0007444782, -0.00342745, 0.99979895)
-bones/14/rotation = Quaternion(-0.6631478, -0.35007185, 0.5086386, -0.4230502)
-bones/15/rotation = Quaternion(0.34715068, 0.013235437, 0.18427193, 0.919432)
-bones/16/rotation = Quaternion(-0.020071559, -0.06052605, 0.47831768, 0.87586874)
-bones/17/rotation = Quaternion(-0.13230129, 0.23943596, 0.018015869, 0.9616872)
-bones/18/rotation = Quaternion(0.46263313, 0.00040627684, -0.020383243, 0.88631535)
-bones/19/rotation = Quaternion(0.28389895, -0.00037493143, -0.035198137, 0.95820796)
-bones/20/rotation = Quaternion(0.11389505, 0.00055697316, -0.011210959, 0.9934294)
-bones/22/rotation = Quaternion(0.3796705, -0.009997709, -0.00322728, 0.9250621)
-bones/23/rotation = Quaternion(0.27153754, -5.2820425e-05, -0.031147119, 0.9619237)
-bones/24/rotation = Quaternion(0.18128367, 0.00013047073, -0.020237982, 0.9832226)
-bones/26/rotation = Quaternion(0.23961955, -0.012759528, -0.046516873, 0.969668)
-bones/27/rotation = Quaternion(0.13548507, 2.7503589e-05, -0.011410048, 0.9907138)
-bones/28/rotation = Quaternion(0.21271369, -0.0014114962, -0.02979107, 0.97665936)
-bones/30/rotation = Quaternion(0.32740507, 0.0027681668, -0.042849183, 0.94390804)
-bones/31/rotation = Quaternion(0.1877592, 6.9478294e-05, -0.01629722, 0.98207986)
-bones/32/rotation = Quaternion(0.16346881, -0.0006898959, -0.019089747, 0.9863636)
-bones/34/rotation = Quaternion(0.22466455, 0.11588535, 0.327828, 0.9102885)
-bones/35/rotation = Quaternion(0.11064827, -0.004143592, -0.2872053, 0.95144784)
-bones/36/rotation = Quaternion(-0.015343453, 0.03822388, -0.026060347, 0.9988115)
-bones/38/rotation = Quaternion(0.03674494, 0.004185258, 0.000648453, 0.99931574)
-bones/39/rotation = Quaternion(-0.14776276, 0.030659458, 0.027925484, 0.98815304)
-bones/41/rotation = Quaternion(0.68773425, -0.31914866, 0.51265514, 0.40292734)
-bones/42/rotation = Quaternion(0.2935496, 0.0015743002, -0.31817, 0.90144)
-bones/43/rotation = Quaternion(-0.003757003, 0.03543628, -0.3242378, 0.9453043)
-bones/44/rotation = Quaternion(0.0054008476, -0.23077695, -0.027799666, 0.9725945)
-bones/45/rotation = Quaternion(0.41628364, -0.006991728, 0.006587699, 0.9091841)
-bones/46/rotation = Quaternion(0.30784002, 0.0004345178, 0.03217853, 0.9508937)
-bones/47/rotation = Quaternion(0.15807875, -0.0012907946, 0.009380457, 0.98738116)
-bones/49/rotation = Quaternion(0.3904073, 0.0047672414, -0.0060064723, 0.92061037)
-bones/50/rotation = Quaternion(0.23115171, 7.5605705e-05, 0.023835955, 0.9726258)
-bones/51/rotation = Quaternion(0.047611076, -0.00014924338, 0.0039545363, 0.99885815)
-bones/53/rotation = Quaternion(0.2191389, 0.0018837042, 0.0395173, 0.9748913)
-bones/54/rotation = Quaternion(0.20080502, 1.9680709e-05, 0.017390715, 0.97947687)
-bones/55/rotation = Quaternion(0.10939979, 0.0003849906, 0.015783783, 0.9938724)
-bones/57/rotation = Quaternion(0.30485645, 0.005707385, 0.0004904432, 0.9523811)
-bones/58/rotation = Quaternion(0.17977522, -1.972483e-05, 0.013475483, 0.9836154)
-bones/59/rotation = Quaternion(0.037021626, 0.00022871737, 0.005246829, 0.99930066)
-bones/61/rotation = Quaternion(0.10357833, -0.1359855, -0.35540098, 0.9189503)
-bones/62/rotation = Quaternion(0.21522425, -0.05738851, 0.29192612, 0.93014205)
-bones/63/rotation = Quaternion(0.118685104, 0.12587872, 0.01656693, 0.98478115)
-
-[node name="AnimationPlayer" parent="Tables/tables5/child" index="1" unique_id=1440593640]
-autoplay = &"table_sit"
-
-[node name="tables6" parent="Tables" unique_id=1602512939 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6789701, 0, 0)
-
-[node name="child" parent="Tables/tables6" unique_id=1747348281 instance=ExtResource("14_typg4")]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0.29703677, -0.13845009, 0)
-
-[node name="Skeleton3D" parent="Tables/tables6/child/Armature" parent_id_path=PackedInt32Array(1747348281, 1675991531) index="0" unique_id=998187239]
-bones/0/position = Vector3(-0.011094174, 0.29978132, -3.6363227)
-bones/0/rotation = Quaternion(-0.76298594, 0.008476368, 0.021320192, 0.64600784)
-bones/1/rotation = Quaternion(0.081799105, 0.6522374, 0.7496739, -0.07671018)
-bones/2/rotation = Quaternion(-0.7397945, 0.018287284, -0.07783793, 0.6680651)
-bones/3/rotation = Quaternion(0.48362166, 0.056294367, 0.07222399, 0.87047386)
-bones/4/rotation = Quaternion(0.27492958, -0.0068085017, 0.0019470378, 0.9614383)
-bones/6/rotation = Quaternion(-0.049209375, 0.66359484, 0.7445299, 0.053811263)
-bones/7/rotation = Quaternion(-0.7621205, 0.07152941, -0.052090287, 0.64136004)
-bones/8/rotation = Quaternion(0.508198, -0.03936632, -0.08148962, 0.8564722)
-bones/9/rotation = Quaternion(0.2825596, 0.0075129503, -0.0023371382, 0.95921755)
-bones/11/rotation = Quaternion(0.15165053, -0.0068311705, -0.035979196, 0.98775554)
-bones/12/rotation = Quaternion(0.019741103, -0.0007170024, -0.003392111, 0.99979913)
-bones/13/rotation = Quaternion(0.01974305, -0.0007444782, -0.00342745, 0.99979895)
-bones/14/rotation = Quaternion(-0.6631478, -0.35007185, 0.5086386, -0.4230502)
-bones/15/rotation = Quaternion(0.34715068, 0.013235437, 0.18427193, 0.919432)
-bones/16/rotation = Quaternion(-0.020071559, -0.06052605, 0.47831768, 0.87586874)
-bones/17/rotation = Quaternion(-0.13230129, 0.23943596, 0.018015869, 0.9616872)
-bones/18/rotation = Quaternion(0.46263313, 0.00040627684, -0.020383243, 0.88631535)
-bones/19/rotation = Quaternion(0.28389895, -0.00037493143, -0.035198137, 0.95820796)
-bones/20/rotation = Quaternion(0.11389505, 0.00055697316, -0.011210959, 0.9934294)
-bones/22/rotation = Quaternion(0.3796705, -0.009997709, -0.00322728, 0.9250621)
-bones/23/rotation = Quaternion(0.27153754, -5.2820425e-05, -0.031147119, 0.9619237)
-bones/24/rotation = Quaternion(0.18128367, 0.00013047073, -0.020237982, 0.9832226)
-bones/26/rotation = Quaternion(0.23961955, -0.012759528, -0.046516873, 0.969668)
-bones/27/rotation = Quaternion(0.13548507, 2.7503589e-05, -0.011410048, 0.9907138)
-bones/28/rotation = Quaternion(0.21271369, -0.0014114962, -0.02979107, 0.97665936)
-bones/30/rotation = Quaternion(0.32740507, 0.0027681668, -0.042849183, 0.94390804)
-bones/31/rotation = Quaternion(0.1877592, 6.9478294e-05, -0.01629722, 0.98207986)
-bones/32/rotation = Quaternion(0.16346881, -0.0006898959, -0.019089747, 0.9863636)
-bones/34/rotation = Quaternion(0.22466455, 0.11588535, 0.327828, 0.9102885)
-bones/35/rotation = Quaternion(0.11064827, -0.004143592, -0.2872053, 0.95144784)
-bones/36/rotation = Quaternion(-0.015343453, 0.03822388, -0.026060347, 0.9988115)
-bones/38/rotation = Quaternion(0.03674494, 0.004185258, 0.000648453, 0.99931574)
-bones/39/rotation = Quaternion(-0.14776276, 0.030659458, 0.027925484, 0.98815304)
-bones/41/rotation = Quaternion(0.68773425, -0.31914866, 0.51265514, 0.40292734)
-bones/42/rotation = Quaternion(0.2935496, 0.0015743002, -0.31817, 0.90144)
-bones/43/rotation = Quaternion(-0.003757003, 0.03543628, -0.3242378, 0.9453043)
-bones/44/rotation = Quaternion(0.0054008476, -0.23077695, -0.027799666, 0.9725945)
-bones/45/rotation = Quaternion(0.41628364, -0.006991728, 0.006587699, 0.9091841)
-bones/46/rotation = Quaternion(0.30784002, 0.0004345178, 0.03217853, 0.9508937)
-bones/47/rotation = Quaternion(0.15807875, -0.0012907946, 0.009380457, 0.98738116)
-bones/49/rotation = Quaternion(0.3904073, 0.0047672414, -0.0060064723, 0.92061037)
-bones/50/rotation = Quaternion(0.23115171, 7.5605705e-05, 0.023835955, 0.9726258)
-bones/51/rotation = Quaternion(0.047611076, -0.00014924338, 0.0039545363, 0.99885815)
-bones/53/rotation = Quaternion(0.2191389, 0.0018837042, 0.0395173, 0.9748913)
-bones/54/rotation = Quaternion(0.20080502, 1.9680709e-05, 0.017390715, 0.97947687)
-bones/55/rotation = Quaternion(0.10939979, 0.0003849906, 0.015783783, 0.9938724)
-bones/57/rotation = Quaternion(0.30485645, 0.005707385, 0.0004904432, 0.9523811)
-bones/58/rotation = Quaternion(0.17977522, -1.972483e-05, 0.013475483, 0.9836154)
-bones/59/rotation = Quaternion(0.037021626, 0.00022871737, 0.005246829, 0.99930066)
-bones/61/rotation = Quaternion(0.10357833, -0.1359855, -0.35540098, 0.9189503)
-bones/62/rotation = Quaternion(0.21522425, -0.05738851, 0.29192612, 0.93014205)
-bones/63/rotation = Quaternion(0.118685104, 0.12587872, 0.01656693, 0.98478115)
-
-[node name="AnimationPlayer" parent="Tables/tables6/child" index="1" unique_id=1440593640]
-autoplay = &"table_sit"
-
-[node name="tables7" parent="Tables" unique_id=1734900602 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6789701, 0, -1.3919983)
-
-[node name="child" parent="Tables/tables7" unique_id=1281836678 instance=ExtResource("14_typg4")]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0.29703677, -0.13845009, 0)
-
-[node name="Skeleton3D" parent="Tables/tables7/child/Armature" parent_id_path=PackedInt32Array(1281836678, 1675991531) index="0" unique_id=998187239]
-bones/0/position = Vector3(-0.011094174, 0.29978132, -3.6363227)
-bones/0/rotation = Quaternion(-0.76298594, 0.008476368, 0.021320192, 0.64600784)
-bones/1/rotation = Quaternion(0.081799105, 0.6522374, 0.7496739, -0.07671018)
-bones/2/rotation = Quaternion(-0.7397945, 0.018287284, -0.07783793, 0.6680651)
-bones/3/rotation = Quaternion(0.48362166, 0.056294367, 0.07222399, 0.87047386)
-bones/4/rotation = Quaternion(0.27492958, -0.0068085017, 0.0019470378, 0.9614383)
-bones/6/rotation = Quaternion(-0.049209375, 0.66359484, 0.7445299, 0.053811263)
-bones/7/rotation = Quaternion(-0.7621205, 0.07152941, -0.052090287, 0.64136004)
-bones/8/rotation = Quaternion(0.508198, -0.03936632, -0.08148962, 0.8564722)
-bones/9/rotation = Quaternion(0.2825596, 0.0075129503, -0.0023371382, 0.95921755)
-bones/11/rotation = Quaternion(0.15165053, -0.0068311705, -0.035979196, 0.98775554)
-bones/12/rotation = Quaternion(0.019741103, -0.0007170024, -0.003392111, 0.99979913)
-bones/13/rotation = Quaternion(0.01974305, -0.0007444782, -0.00342745, 0.99979895)
-bones/14/rotation = Quaternion(-0.6631478, -0.35007185, 0.5086386, -0.4230502)
-bones/15/rotation = Quaternion(0.34715068, 0.013235437, 0.18427193, 0.919432)
-bones/16/rotation = Quaternion(-0.020071559, -0.06052605, 0.47831768, 0.87586874)
-bones/17/rotation = Quaternion(-0.13230129, 0.23943596, 0.018015869, 0.9616872)
-bones/18/rotation = Quaternion(0.46263313, 0.00040627684, -0.020383243, 0.88631535)
-bones/19/rotation = Quaternion(0.28389895, -0.00037493143, -0.035198137, 0.95820796)
-bones/20/rotation = Quaternion(0.11389505, 0.00055697316, -0.011210959, 0.9934294)
-bones/22/rotation = Quaternion(0.3796705, -0.009997709, -0.00322728, 0.9250621)
-bones/23/rotation = Quaternion(0.27153754, -5.2820425e-05, -0.031147119, 0.9619237)
-bones/24/rotation = Quaternion(0.18128367, 0.00013047073, -0.020237982, 0.9832226)
-bones/26/rotation = Quaternion(0.23961955, -0.012759528, -0.046516873, 0.969668)
-bones/27/rotation = Quaternion(0.13548507, 2.7503589e-05, -0.011410048, 0.9907138)
-bones/28/rotation = Quaternion(0.21271369, -0.0014114962, -0.02979107, 0.97665936)
-bones/30/rotation = Quaternion(0.32740507, 0.0027681668, -0.042849183, 0.94390804)
-bones/31/rotation = Quaternion(0.1877592, 6.9478294e-05, -0.01629722, 0.98207986)
-bones/32/rotation = Quaternion(0.16346881, -0.0006898959, -0.019089747, 0.9863636)
-bones/34/rotation = Quaternion(0.22466455, 0.11588535, 0.327828, 0.9102885)
-bones/35/rotation = Quaternion(0.11064827, -0.004143592, -0.2872053, 0.95144784)
-bones/36/rotation = Quaternion(-0.015343453, 0.03822388, -0.026060347, 0.9988115)
-bones/38/rotation = Quaternion(0.03674494, 0.004185258, 0.000648453, 0.99931574)
-bones/39/rotation = Quaternion(-0.14776276, 0.030659458, 0.027925484, 0.98815304)
-bones/41/rotation = Quaternion(0.68773425, -0.31914866, 0.51265514, 0.40292734)
-bones/42/rotation = Quaternion(0.2935496, 0.0015743002, -0.31817, 0.90144)
-bones/43/rotation = Quaternion(-0.003757003, 0.03543628, -0.3242378, 0.9453043)
-bones/44/rotation = Quaternion(0.0054008476, -0.23077695, -0.027799666, 0.9725945)
-bones/45/rotation = Quaternion(0.41628364, -0.006991728, 0.006587699, 0.9091841)
-bones/46/rotation = Quaternion(0.30784002, 0.0004345178, 0.03217853, 0.9508937)
-bones/47/rotation = Quaternion(0.15807875, -0.0012907946, 0.009380457, 0.98738116)
-bones/49/rotation = Quaternion(0.3904073, 0.0047672414, -0.0060064723, 0.92061037)
-bones/50/rotation = Quaternion(0.23115171, 7.5605705e-05, 0.023835955, 0.9726258)
-bones/51/rotation = Quaternion(0.047611076, -0.00014924338, 0.0039545363, 0.99885815)
-bones/53/rotation = Quaternion(0.2191389, 0.0018837042, 0.0395173, 0.9748913)
-bones/54/rotation = Quaternion(0.20080502, 1.9680709e-05, 0.017390715, 0.97947687)
-bones/55/rotation = Quaternion(0.10939979, 0.0003849906, 0.015783783, 0.9938724)
-bones/57/rotation = Quaternion(0.30485645, 0.005707385, 0.0004904432, 0.9523811)
-bones/58/rotation = Quaternion(0.17977522, -1.972483e-05, 0.013475483, 0.9836154)
-bones/59/rotation = Quaternion(0.037021626, 0.00022871737, 0.005246829, 0.99930066)
-bones/61/rotation = Quaternion(0.10357833, -0.1359855, -0.35540098, 0.9189503)
-bones/62/rotation = Quaternion(0.21522425, -0.05738851, 0.29192612, 0.93014205)
-bones/63/rotation = Quaternion(0.118685104, 0.12587872, 0.01656693, 0.98478115)
-
-[node name="AnimationPlayer" parent="Tables/tables7/child" index="1" unique_id=1440593640]
-autoplay = &"table_sit"
-
-[node name="tables8" parent="Tables" unique_id=1436089873 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6789701, 0, -2.761901)
-
-[node name="tables9" parent="Tables" unique_id=1619499319 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6789701, 0, -4.171542)
-
-[node name="child" parent="Tables/tables9" unique_id=1911112959 instance=ExtResource("14_typg4")]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0.29703677, -0.13845009, 0)
-
-[node name="Skeleton3D" parent="Tables/tables9/child/Armature" parent_id_path=PackedInt32Array(1911112959, 1675991531) index="0" unique_id=998187239]
-bones/0/position = Vector3(-0.011094174, 0.29978132, -3.6363227)
-bones/0/rotation = Quaternion(-0.76298594, 0.008476368, 0.021320192, 0.64600784)
-bones/1/rotation = Quaternion(0.081799105, 0.6522374, 0.7496739, -0.07671018)
-bones/2/rotation = Quaternion(-0.7397945, 0.018287284, -0.07783793, 0.6680651)
-bones/3/rotation = Quaternion(0.48362166, 0.056294367, 0.07222399, 0.87047386)
-bones/4/rotation = Quaternion(0.27492958, -0.0068085017, 0.0019470378, 0.9614383)
-bones/6/rotation = Quaternion(-0.049209375, 0.66359484, 0.7445299, 0.053811263)
-bones/7/rotation = Quaternion(-0.7621205, 0.07152941, -0.052090287, 0.64136004)
-bones/8/rotation = Quaternion(0.508198, -0.03936632, -0.08148962, 0.8564722)
-bones/9/rotation = Quaternion(0.2825596, 0.0075129503, -0.0023371382, 0.95921755)
-bones/11/rotation = Quaternion(0.15165053, -0.0068311705, -0.035979196, 0.98775554)
-bones/12/rotation = Quaternion(0.019741103, -0.0007170024, -0.003392111, 0.99979913)
-bones/13/rotation = Quaternion(0.01974305, -0.0007444782, -0.00342745, 0.99979895)
-bones/14/rotation = Quaternion(-0.6631478, -0.35007185, 0.5086386, -0.4230502)
-bones/15/rotation = Quaternion(0.34715068, 0.013235437, 0.18427193, 0.919432)
-bones/16/rotation = Quaternion(-0.020071559, -0.06052605, 0.47831768, 0.87586874)
-bones/17/rotation = Quaternion(-0.13230129, 0.23943596, 0.018015869, 0.9616872)
-bones/18/rotation = Quaternion(0.46263313, 0.00040627684, -0.020383243, 0.88631535)
-bones/19/rotation = Quaternion(0.28389895, -0.00037493143, -0.035198137, 0.95820796)
-bones/20/rotation = Quaternion(0.11389505, 0.00055697316, -0.011210959, 0.9934294)
-bones/22/rotation = Quaternion(0.3796705, -0.009997709, -0.00322728, 0.9250621)
-bones/23/rotation = Quaternion(0.27153754, -5.2820425e-05, -0.031147119, 0.9619237)
-bones/24/rotation = Quaternion(0.18128367, 0.00013047073, -0.020237982, 0.9832226)
-bones/26/rotation = Quaternion(0.23961955, -0.012759528, -0.046516873, 0.969668)
-bones/27/rotation = Quaternion(0.13548507, 2.7503589e-05, -0.011410048, 0.9907138)
-bones/28/rotation = Quaternion(0.21271369, -0.0014114962, -0.02979107, 0.97665936)
-bones/30/rotation = Quaternion(0.32740507, 0.0027681668, -0.042849183, 0.94390804)
-bones/31/rotation = Quaternion(0.1877592, 6.9478294e-05, -0.01629722, 0.98207986)
-bones/32/rotation = Quaternion(0.16346881, -0.0006898959, -0.019089747, 0.9863636)
-bones/34/rotation = Quaternion(0.22466455, 0.11588535, 0.327828, 0.9102885)
-bones/35/rotation = Quaternion(0.11064827, -0.004143592, -0.2872053, 0.95144784)
-bones/36/rotation = Quaternion(-0.015343453, 0.03822388, -0.026060347, 0.9988115)
-bones/38/rotation = Quaternion(0.03674494, 0.004185258, 0.000648453, 0.99931574)
-bones/39/rotation = Quaternion(-0.14776276, 0.030659458, 0.027925484, 0.98815304)
-bones/41/rotation = Quaternion(0.68773425, -0.31914866, 0.51265514, 0.40292734)
-bones/42/rotation = Quaternion(0.2935496, 0.0015743002, -0.31817, 0.90144)
-bones/43/rotation = Quaternion(-0.003757003, 0.03543628, -0.3242378, 0.9453043)
-bones/44/rotation = Quaternion(0.0054008476, -0.23077695, -0.027799666, 0.9725945)
-bones/45/rotation = Quaternion(0.41628364, -0.006991728, 0.006587699, 0.9091841)
-bones/46/rotation = Quaternion(0.30784002, 0.0004345178, 0.03217853, 0.9508937)
-bones/47/rotation = Quaternion(0.15807875, -0.0012907946, 0.009380457, 0.98738116)
-bones/49/rotation = Quaternion(0.3904073, 0.0047672414, -0.0060064723, 0.92061037)
-bones/50/rotation = Quaternion(0.23115171, 7.5605705e-05, 0.023835955, 0.9726258)
-bones/51/rotation = Quaternion(0.047611076, -0.00014924338, 0.0039545363, 0.99885815)
-bones/53/rotation = Quaternion(0.2191389, 0.0018837042, 0.0395173, 0.9748913)
-bones/54/rotation = Quaternion(0.20080502, 1.9680709e-05, 0.017390715, 0.97947687)
-bones/55/rotation = Quaternion(0.10939979, 0.0003849906, 0.015783783, 0.9938724)
-bones/57/rotation = Quaternion(0.30485645, 0.005707385, 0.0004904432, 0.9523811)
-bones/58/rotation = Quaternion(0.17977522, -1.972483e-05, 0.013475483, 0.9836154)
-bones/59/rotation = Quaternion(0.037021626, 0.00022871737, 0.005246829, 0.99930066)
-bones/61/rotation = Quaternion(0.10357833, -0.1359855, -0.35540098, 0.9189503)
-bones/62/rotation = Quaternion(0.21522425, -0.05738851, 0.29192612, 0.93014205)
-bones/63/rotation = Quaternion(0.118685104, 0.12587872, 0.01656693, 0.98478115)
-
-[node name="AnimationPlayer" parent="Tables/tables9/child" index="1" unique_id=1440593640]
-autoplay = &"table_sit"
-
-[node name="tables10" parent="Tables" unique_id=656774572 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6789701, 0, -5.5425215)
-
-[node name="child" parent="Tables/tables10" unique_id=1369783279 instance=ExtResource("14_typg4")]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0.29703677, -0.13845009, 0)
-
-[node name="Skeleton3D" parent="Tables/tables10/child/Armature" parent_id_path=PackedInt32Array(1369783279, 1675991531) index="0" unique_id=998187239]
-bones/0/position = Vector3(-0.011094174, 0.29978132, -3.6363227)
-bones/0/rotation = Quaternion(-0.76298594, 0.008476368, 0.021320192, 0.64600784)
-bones/1/rotation = Quaternion(0.081799105, 0.6522374, 0.7496739, -0.07671018)
-bones/2/rotation = Quaternion(-0.7397945, 0.018287284, -0.07783793, 0.6680651)
-bones/3/rotation = Quaternion(0.48362166, 0.056294367, 0.07222399, 0.87047386)
-bones/4/rotation = Quaternion(0.27492958, -0.0068085017, 0.0019470378, 0.9614383)
-bones/6/rotation = Quaternion(-0.049209375, 0.66359484, 0.7445299, 0.053811263)
-bones/7/rotation = Quaternion(-0.7621205, 0.07152941, -0.052090287, 0.64136004)
-bones/8/rotation = Quaternion(0.508198, -0.03936632, -0.08148962, 0.8564722)
-bones/9/rotation = Quaternion(0.2825596, 0.0075129503, -0.0023371382, 0.95921755)
-bones/11/rotation = Quaternion(0.15165053, -0.0068311705, -0.035979196, 0.98775554)
-bones/12/rotation = Quaternion(0.019741103, -0.0007170024, -0.003392111, 0.99979913)
-bones/13/rotation = Quaternion(0.01974305, -0.0007444782, -0.00342745, 0.99979895)
-bones/14/rotation = Quaternion(-0.6631478, -0.35007185, 0.5086386, -0.4230502)
-bones/15/rotation = Quaternion(0.34715068, 0.013235437, 0.18427193, 0.919432)
-bones/16/rotation = Quaternion(-0.020071559, -0.06052605, 0.47831768, 0.87586874)
-bones/17/rotation = Quaternion(-0.13230129, 0.23943596, 0.018015869, 0.9616872)
-bones/18/rotation = Quaternion(0.46263313, 0.00040627684, -0.020383243, 0.88631535)
-bones/19/rotation = Quaternion(0.28389895, -0.00037493143, -0.035198137, 0.95820796)
-bones/20/rotation = Quaternion(0.11389505, 0.00055697316, -0.011210959, 0.9934294)
-bones/22/rotation = Quaternion(0.3796705, -0.009997709, -0.00322728, 0.9250621)
-bones/23/rotation = Quaternion(0.27153754, -5.2820425e-05, -0.031147119, 0.9619237)
-bones/24/rotation = Quaternion(0.18128367, 0.00013047073, -0.020237982, 0.9832226)
-bones/26/rotation = Quaternion(0.23961955, -0.012759528, -0.046516873, 0.969668)
-bones/27/rotation = Quaternion(0.13548507, 2.7503589e-05, -0.011410048, 0.9907138)
-bones/28/rotation = Quaternion(0.21271369, -0.0014114962, -0.02979107, 0.97665936)
-bones/30/rotation = Quaternion(0.32740507, 0.0027681668, -0.042849183, 0.94390804)
-bones/31/rotation = Quaternion(0.1877592, 6.9478294e-05, -0.01629722, 0.98207986)
-bones/32/rotation = Quaternion(0.16346881, -0.0006898959, -0.019089747, 0.9863636)
-bones/34/rotation = Quaternion(0.22466455, 0.11588535, 0.327828, 0.9102885)
-bones/35/rotation = Quaternion(0.11064827, -0.004143592, -0.2872053, 0.95144784)
-bones/36/rotation = Quaternion(-0.015343453, 0.03822388, -0.026060347, 0.9988115)
-bones/38/rotation = Quaternion(0.03674494, 0.004185258, 0.000648453, 0.99931574)
-bones/39/rotation = Quaternion(-0.14776276, 0.030659458, 0.027925484, 0.98815304)
-bones/41/rotation = Quaternion(0.68773425, -0.31914866, 0.51265514, 0.40292734)
-bones/42/rotation = Quaternion(0.2935496, 0.0015743002, -0.31817, 0.90144)
-bones/43/rotation = Quaternion(-0.003757003, 0.03543628, -0.3242378, 0.9453043)
-bones/44/rotation = Quaternion(0.0054008476, -0.23077695, -0.027799666, 0.9725945)
-bones/45/rotation = Quaternion(0.41628364, -0.006991728, 0.006587699, 0.9091841)
-bones/46/rotation = Quaternion(0.30784002, 0.0004345178, 0.03217853, 0.9508937)
-bones/47/rotation = Quaternion(0.15807875, -0.0012907946, 0.009380457, 0.98738116)
-bones/49/rotation = Quaternion(0.3904073, 0.0047672414, -0.0060064723, 0.92061037)
-bones/50/rotation = Quaternion(0.23115171, 7.5605705e-05, 0.023835955, 0.9726258)
-bones/51/rotation = Quaternion(0.047611076, -0.00014924338, 0.0039545363, 0.99885815)
-bones/53/rotation = Quaternion(0.2191389, 0.0018837042, 0.0395173, 0.9748913)
-bones/54/rotation = Quaternion(0.20080502, 1.9680709e-05, 0.017390715, 0.97947687)
-bones/55/rotation = Quaternion(0.10939979, 0.0003849906, 0.015783783, 0.9938724)
-bones/57/rotation = Quaternion(0.30485645, 0.005707385, 0.0004904432, 0.9523811)
-bones/58/rotation = Quaternion(0.17977522, -1.972483e-05, 0.013475483, 0.9836154)
-bones/59/rotation = Quaternion(0.037021626, 0.00022871737, 0.005246829, 0.99930066)
-bones/61/rotation = Quaternion(0.10357833, -0.1359855, -0.35540098, 0.9189503)
-bones/62/rotation = Quaternion(0.21522425, -0.05738851, 0.29192612, 0.93014205)
-bones/63/rotation = Quaternion(0.118685104, 0.12587872, 0.01656693, 0.98478115)
-
-[node name="AnimationPlayer" parent="Tables/tables10/child" index="1" unique_id=1440593640]
-autoplay = &"table_sit"
-
-[node name="tables11" parent="Tables" unique_id=85953762 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4275553, 0, 0)
-
-[node name="tables12" parent="Tables" unique_id=795209288 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4275553, 0, -1.3919983)
-
-[node name="tables13" parent="Tables" unique_id=66052413 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4275553, 0, -2.761901)
-
-[node name="tables14" parent="Tables" unique_id=1883512999 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4275553, 0, -4.171542)
-
-[node name="tables15" parent="Tables" unique_id=1215560178 instance=ExtResource("9_7kuuc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4275553, 0, -5.5425215)
+[node name="tables4" parent="Tables" unique_id=1466506763 instance=ExtResource("9_7kuuc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 
 [node name="Sketchfab_Scene" parent="." unique_id=531336404 instance=ExtResource("4_m81is")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -1, -0.69294596, 0, 0.3552487)
@@ -991,77 +477,75 @@ visible = false
 [node name="child" parent="Children" unique_id=322983698 instance=ExtResource("14_typg4")]
 transform = Transform3D(-0.028189763, 0, -0.9996026, 0, 1, 0, 0.9996026, 0, -0.028189763, 1.0706193, 0, -1.6604352)
 
-[node name="AnimationPlayer" parent="Children/child" index="1" unique_id=1440593640]
+[node name="AnimationPlayer" parent="Children/child" index="1" unique_id=1157527858]
 autoplay = &"sitting"
 
 [node name="child2" parent="Children" unique_id=1195906958 instance=ExtResource("14_typg4")]
 transform = Transform3D(0.3803389, 0, -0.9248471, 0, 1, 0, 0.9248471, 0, 0.3803389, 2.2946215, 0, -1.6604352)
 
-[node name="AnimationPlayer" parent="Children/child2" index="1" unique_id=1440593640]
+[node name="AnimationPlayer" parent="Children/child2" index="1" unique_id=1157527858]
 autoplay = &"sitting"
 
 [node name="child3" parent="Children" unique_id=247949536 instance=ExtResource("14_typg4")]
 transform = Transform3D(-0.0065362155, 0, -0.9999786, 0, 1, 0, 0.9999786, 0, -0.0065362155, 0.44351804, 0, 0.84724736)
 
-[node name="AnimationPlayer" parent="Children/child3" index="1" unique_id=1440593640]
+[node name="AnimationPlayer" parent="Children/child3" index="1" unique_id=1157527858]
 autoplay = &"sitting"
 
 [node name="child4" parent="Children" unique_id=1057966469 instance=ExtResource("14_typg4")]
 transform = Transform3D(-0.18990526, 0, -0.98180246, 0, 1, 0, 0.98180246, 0, -0.18990526, 1.2166209, 0, 1.7124941)
 
-[node name="AnimationPlayer" parent="Children/child4" index="1" unique_id=1440593640]
+[node name="AnimationPlayer" parent="Children/child4" index="1" unique_id=1157527858]
 autoplay = &"sitting"
 
 [node name="child5" parent="Children" unique_id=1641550039 instance=ExtResource("14_typg4")]
 transform = Transform3D(0.2580197, 0, -0.9661397, 0, 1, 0, 0.9661397, 0, 0.2580197, 2.0466373, 0, 1.6923087)
 
-[node name="AnimationPlayer" parent="Children/child5" index="1" unique_id=1440593640]
+[node name="AnimationPlayer" parent="Children/child5" index="1" unique_id=1157527858]
 autoplay = &"sitting"
 
 [node name="child6" parent="Children" unique_id=1347122362 instance=ExtResource("14_typg4")]
 transform = Transform3D(-0.08214146, 0, -0.99662066, 0, 1, 0, 0.99662066, 0, -0.08214146, 0.69603896, 0, -0.8196504)
 
-[node name="AnimationPlayer" parent="Children/child6" index="1" unique_id=1440593640]
+[node name="AnimationPlayer" parent="Children/child6" index="1" unique_id=1157527858]
 autoplay = &"sitting"
 
 [node name="child7" parent="Children" unique_id=770441596 instance=ExtResource("14_typg4")]
 transform = Transform3D(0.25215435, 0, -0.9676871, 0, 1, 0, 0.9676871, 0, 0.25215435, 1.7743412, 0, -2.1130743)
 
-[node name="AnimationPlayer" parent="Children/child7" index="1" unique_id=1440593640]
+[node name="AnimationPlayer" parent="Children/child7" index="1" unique_id=1157527858]
 autoplay = &"sitting"
 
 [node name="child8" parent="Children" unique_id=696496682 instance=ExtResource("14_typg4")]
 transform = Transform3D(0.16434443, 0, -0.986403, 0, 1, 0, 0.986403, 0, 0.16434443, 2.699192, 0, -0.7669911)
 
-[node name="AnimationPlayer" parent="Children/child8" index="1" unique_id=1440593640]
+[node name="AnimationPlayer" parent="Children/child8" index="1" unique_id=1157527858]
 autoplay = &"sitting"
 
 [node name="child9" parent="Children" unique_id=625152573 instance=ExtResource("14_typg4")]
 transform = Transform3D(-0.027900845, 0, -0.9996107, 0, 1, 0, 0.9996107, 0, -0.027900845, 2.699192, 0, 0.91242534)
 
-[node name="AnimationPlayer" parent="Children/child9" index="1" unique_id=1440593640]
+[node name="AnimationPlayer" parent="Children/child9" index="1" unique_id=1157527858]
 autoplay = &"sitting"
 
 [node name="teacher" parent="." unique_id=413567451 instance=ExtResource("16_68lq7")]
 transform = Transform3D(0.097819194, 0, 0.9952041, 0, 1, 0, -0.9952041, 0, 0.097819194, -2.918143, -0.12519264, -2.0231342)
 
-[node name="AnimationPlayer" parent="teacher" index="1" unique_id=1673551361]
+[node name="AnimationPlayer" parent="teacher" index="1" unique_id=1418162655]
 autoplay = &"Idle_Talking"
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/new_player"]
+[editable path="XROrigin3D/LeftHand/LeftHand"]
+[editable path="XROrigin3D/LeftHand/LeftHand/Hand_Nails_L"]
+[editable path="XROrigin3D/RightHand/RightHand"]
+[editable path="XROrigin3D/RightHand/RightHand/Hand_Nails_R"]
 [editable path="old_school"]
 [editable path="Path3D/PathFollow3D/rep"]
 [editable path="Tables/tables"]
-[editable path="Tables/tables/child"]
-[editable path="Tables/tables2/child"]
-[editable path="Tables/tables3/child"]
-[editable path="Tables/tables4/child"]
-[editable path="Tables/tables5/child"]
-[editable path="Tables/tables6/child"]
-[editable path="Tables/tables7/child"]
-[editable path="Tables/tables9/child"]
-[editable path="Tables/tables10/child"]
+[editable path="Tables/tables2"]
+[editable path="Tables/tables3"]
+[editable path="Tables/tables4"]
 [editable path="Sketchfab_Scene"]
 [editable path="Children/child"]
 [editable path="Children/child2"]

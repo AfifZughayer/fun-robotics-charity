@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://h48p1poenc53"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_wptyy"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_457aw"]
+radius = 5.0
+
+[node name="PickableObject" unique_id=1949184625 instance=ExtResource("1_wptyy")]
+gravity_scale = 0.0
+freeze = true
+
+[node name="CollisionShape3D" parent="." index="0"]
+shape = SubResource("SphereShape3D_457aw")
