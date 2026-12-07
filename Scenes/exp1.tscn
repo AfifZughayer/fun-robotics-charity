@@ -532,7 +532,7 @@ use_model_front = true
 [node name="boy2" parent="Path3D2/PathFollow3D" unique_id=2021235103 instance=ExtResource("28_2trjc")]
 transform = Transform3D(0.1, 0, -3.7252903e-09, 0, 0.1, 0, 3.7252903e-09, 0, 0.1, 0, 0.07838582, 0)
 
-[node name="AnimationPlayer" parent="Path3D2/PathFollow3D/boy2" index="1" unique_id=1861546408]
+[node name="AnimationPlayer" parent="Path3D2/PathFollow3D/boy2" index="1" unique_id=1009959786]
 autoplay = &"run"
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D2" unique_id=2133835098]
@@ -542,7 +542,7 @@ use_model_front = true
 [node name="child" parent="Path3D2/PathFollow3D2" unique_id=1046382507 instance=ExtResource("29_tayg0")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.10214297, 0)
 
-[node name="AnimationPlayer" parent="Path3D2/PathFollow3D2/child" index="1" unique_id=1126145028]
+[node name="AnimationPlayer" parent="Path3D2/PathFollow3D2/child" index="1" unique_id=1322870470]
 autoplay = &"running"
 
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=421334187]
