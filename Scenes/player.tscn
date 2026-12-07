@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://btcu71gitg6tx"]
 
 [ext_resource type="Shader" uid="uid://c1q5jrk0uwju" path="res://Shaders/blur.gdshader" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://brvtrwoomshic" path="res://Scripts/player_look.gd" id="2_x3wgy"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="3_fkybt"]
 [ext_resource type="Shader" uid="uid://crgou0mlv2l0s" path="res://addons/godot-xr-tools/effects/fade.gdshader" id="3_x3wgy"]
 [ext_resource type="PackedScene" uid="uid://hwxkthnq3mtn" path="res://Models/Characters/new_player.blend" id="6_x3wgy"]
@@ -60,13 +61,15 @@ size = Vector3(0.042114258, 0.13330078, 0.2020874)
 
 [node name="XROrigin3D" type="XROrigin3D" unique_id=907830045]
 
-[node name="new_player" parent="." unique_id=414104516 instance=ExtResource("6_x3wgy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9283267e-08, -0.3674848, -0.048475027)
+[node name="new_player" parent="." unique_id=414104516 node_paths=PackedStringArray("cam") instance=ExtResource("6_x3wgy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+script = ExtResource("2_x3wgy")
+cam = NodePath("../XRCamera3D")
 
-[node name="Armature" parent="new_player" index="0" unique_id=428477921]
+[node name="Armature" parent="new_player" index="0" unique_id=1136769559]
 transform = Transform3D(0.01, 0, 0, 0, -4.3711387e-10, -0.01, 0, 0.01, -4.3711387e-10, 0, 0, 0)
 
-[node name="Skeleton3D" parent="new_player/Armature" index="0" unique_id=666754394]
+[node name="Skeleton3D" parent="new_player/Armature" index="0" unique_id=1646207417]
 bones/0/position = Vector3(-2.3281076e-07, -2.6630447, -99.163055)
 bones/0/rotation = Quaternion(5.3385087e-08, 0.7071068, -0.7071068, -5.3385087e-08)
 bones/1/position = Vector3(9.816022, -5.5924335, -0.3106762)
@@ -296,11 +299,11 @@ settings/1/apply_bone_name = "mixamorig12_RightHand"
 settings/1/apply_bone = 44
 settings/1/reference_type = 1
 settings/1/reference_node = NodePath("../../../../RightHand/Marker3D")
-settings/0/copy = 3
+settings/0/copy = 2
 settings/0/axes = 7
 settings/0/invert = 0
 settings/0/additive = false
-settings/1/copy = 3
+settings/1/copy = 2
 settings/1/axes = 7
 settings/1/invert = 0
 settings/1/additive = false
@@ -326,14 +329,14 @@ settings/1/twist_from_rest = true
 settings/1/disperse_mode = 0
 settings/1/joint_count = 2
 
-[node name="AnimationPlayer" parent="new_player" index="1" unique_id=630455464]
+[node name="AnimationPlayer" parent="new_player" index="1" unique_id=1675676826]
 autoplay = &"default"
 
 [node name="LPole" type="Marker3D" parent="new_player" unique_id=121965114]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49999997, 0.96748483, 0.29676324)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, 0)
 
 [node name="RPole" type="Marker3D" parent="new_player" unique_id=949451563]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.96748483, 0.29676324)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
 
 [node name="AnimationTree" type="AnimationTree" parent="new_player" unique_id=891075725]
 tree_root = SubResource("AnimationNodeBlendTree_eri4c")
@@ -349,7 +352,17 @@ visible = false
 mesh = SubResource("QuadMesh_0156v")
 
 [node name="Fade" type="MeshInstance3D" parent="XRCamera3D" unique_id=518377845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0013290048, 0, 6.967783e-05)
 mesh = SubResource("QuadMesh_fkybt")
+
+[node name="Subtitles" type="Label3D" parent="XRCamera3D" unique_id=1095203936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -4)
+no_depth_test = true
+render_priority = 100
+outline_render_priority = 99
+text = "test"
+font_size = 64
+outline_size = 32
 
 [node name="LeftHand" type="XRController3D" parent="." unique_id=108358260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)

@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://duyjnmrgyniw1"]
+
+[resource]
+resource_name = "defaultMat"
+cull_mode = 2
+albedo_color = Color(1, 0.8862745, 0.93333334, 1)

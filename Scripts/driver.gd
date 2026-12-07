@@ -18,33 +18,42 @@ const knock = preload("uid://bsn0xs3cmlfe2")
 
 
 @export var screen: MeshInstance3D
+@export var button: Area3D
 var og_mat: StandardMaterial3D
 const VOICE_MAT = preload("uid://bxum4c2f1cg01")
+const APPS = preload("uid://sru2vmwapfwr")
 
 @export var label: PackedScene
 var current_label: Node3D
 
 var notif: bool = false
-
-@export var book_snap: Node3D
-@export var phone_snap: Node3D
+var book_init_pos: Vector3
+var book_init_rot: Vector3
+var phone_init_pos: Vector3
+var phone_init_rot: Vector3
 
 func _ready() -> void:
+	button.monitoring = false
 	book.enabled = false
+	book_init_pos = book.global_position
+	book_init_rot = book.global_rotation
 	phone.enabled = false
+	phone_init_pos = phone.global_position
+	phone_init_rot = phone.global_rotation
 	book.grabbed.connect(ring_phone)
-	phone.grabbed.connect(play_voice_message)
+	phone.grabbed.connect(open_phone)
 	hand.grabbed.connect(transfer_loc)
+	button.body_entered.connect(play_voice_message)
 	await get_tree().create_timer(20).timeout
 	blur_vision()
 	book.enabled = true
 
 func _process(delta: float) -> void:
 	if book.is_picked_up() or phone.is_picked_up(): return
-	book.global_position = book.global_position.lerp(book_snap.global_position, 0.1)
-	book.global_rotation = book.global_rotation.lerp(book_snap.global_rotation, 0.1)
-	phone.global_position = phone.global_position.lerp(phone_snap.global_position, 0.1)
-	phone.global_rotation = phone.global_rotation.lerp(phone_snap.global_rotation, 0.1)
+	book.global_position = book.global_position.lerp(book_init_pos, 0.1)
+	book.global_rotation = book.global_rotation.lerp(book_init_rot, 0.1)
+	phone.global_position = phone.global_position.lerp(phone_init_pos, 0.1)
+	phone.global_rotation = phone.global_rotation.lerp(phone_init_rot, 0.1)
 
 func show_label(pos: Vector3, text: String):
 	var inst = label.instantiate()
@@ -78,11 +87,16 @@ func ring_phone(picked, by) -> void:
 		light.visible = !light.visible
 		await get_tree().create_timer(2).timeout
 
-func play_voice_message(picked, by) -> void:
+func open_phone(picked, by) -> void:
 	if by is XRToolsSnapZone: return
 	delete_current_label()
+	light.visible = false
 	notif = false
-	phone.grabbed.disconnect(play_voice_message)
+	phone.grabbed.disconnect(open_phone)
+	screen.set_surface_override_material(1, APPS)
+	button.monitoring = true
+
+func play_voice_message(body) -> void:
 	screen.set_surface_override_material(1, VOICE_MAT)
 	audio.stream = SCRIPT
 	audio.play()
@@ -111,7 +125,6 @@ func transfer_loc(picked, by) -> void:
 	player.global_position = Vector3(1.454, 21.86, -16.77)
 	await get_tree().create_timer(10).timeout
 	fix_vision()
-
 
 func fix_vision() -> void:
 	start_fade(4)

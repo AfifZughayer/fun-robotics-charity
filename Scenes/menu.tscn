@@ -1,3 +1,31 @@
 [gd_scene format=3 uid="uid://duspij60n2dw2"]
 
+[ext_resource type="PackedScene" uid="uid://btcu71gitg6tx" path="res://Scenes/player.tscn" id="1_1rerr"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u4yt8"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_1rerr"]
+sky_material = SubResource("ProceduralSkyMaterial_u4yt8")
+
+[sub_resource type="Environment" id="Environment_xhh6f"]
+background_mode = 2
+sky = SubResource("Sky_1rerr")
+
 [node name="Menu" type="Node3D" unique_id=468142845]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1178811895]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1964462682]
+environment = SubResource("Environment_xhh6f")
+
+[node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("1_1rerr")]
+
+[node name="Subtitles" parent="XROrigin3D/XRCamera3D" parent_id_path=PackedInt32Array(907830045, 416253833) index="2" unique_id=1095203936]
+visible = false
+
+[editable path="XROrigin3D"]
+[editable path="XROrigin3D/new_player"]

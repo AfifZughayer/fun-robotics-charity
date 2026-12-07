@@ -4,17 +4,33 @@
 [ext_resource type="Texture2D" uid="uid://deefhexqcsudf" path="res://Models/living_room/qwantani_noon_puresky_4k.exr" id="1_v6a8r"]
 [ext_resource type="PackedScene" uid="uid://di1d31a3bbp14" path="res://Models/desert/desert.blend" id="2_5mqsm"]
 [ext_resource type="Script" uid="uid://bh8slek1nc58h" path="res://Scripts/driver_3.gd" id="2_tm534"]
+[ext_resource type="PackedScene" uid="uid://dshre4iv6kk3x" path="res://Scenes/label.tscn" id="3_i3q0e"]
+[ext_resource type="Script" uid="uid://b3isi0erecua3" path="res://Scripts/script3.gd" id="3_keyt3"]
 [ext_resource type="PackedScene" uid="uid://btcu71gitg6tx" path="res://Scenes/player.tscn" id="3_vocv2"]
 [ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="4_0x7vk"]
-[ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="5_35wev"]
+[ext_resource type="Script" uid="uid://cjfu28jmrajlo" path="res://addons/godot-xr-tools/overrides/ground_physics_settings.gd" id="6_hf0oe"]
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="6_ruyl2"]
 [ext_resource type="PackedScene" uid="uid://dwsnj8q48071q" path="res://Models/mosque/mosque.blend" id="7_0x7vk"]
 [ext_resource type="PackedScene" uid="uid://bnvxqb33lltmj" path="res://addons/godot-xr-tools/interactables/interactable_hinge.tscn" id="9_ruyl2"]
 [ext_resource type="PackedScene" uid="uid://bddj5m7ull6g0" path="res://addons/godot-xr-tools/interactables/interactable_handle.tscn" id="10_scjbo"]
 [ext_resource type="PackedScene" uid="uid://dln81rm8uflf" path="res://Models/Characters/rep.blend" id="12_bhjj4"]
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="12_i3q0e"]
 [ext_resource type="PackedScene" uid="uid://dt8ei67lmvu4" path="res://Models/wudu.blend" id="13_pmcmg"]
 [ext_resource type="PackedScene" uid="uid://h48p1poenc53" path="res://Scenes/knob.tscn" id="14_0imeu"]
 [ext_resource type="AudioStream" uid="uid://dojyoag7ykjah" path="res://Audio/697217__dhallcomposer__looping-gentle-wind-ambience-on-an-open-desert-plain.wav" id="15_xdsaq"]
+[ext_resource type="PackedScene" uid="uid://b1d1l0a8qkuxh" path="res://Models/pump+-+3/water_pump.blend" id="16_a3ric"]
+[ext_resource type="AudioStream" uid="uid://b1x2l6sw0mej5" path="res://Audio/most-beautiful-azan-ever-heard-subscribe_5uN7bYes.mp3" id="17_q3ayf"]
+[ext_resource type="AudioStream" uid="uid://xia6ydmcp17" path="res://Audio/141702__ermfilm__water-sink-6.wav" id="19_x10go"]
+[ext_resource type="PackedScene" uid="uid://wmmfi87tnumi" path="res://Models/desert/stuff/man1.blend" id="20_385hs"]
+[ext_resource type="PackedScene" uid="uid://b7rxc3hglsyps" path="res://Models/desert/stuff/man2.blend" id="21_fox7r"]
+[ext_resource type="PackedScene" uid="uid://b5ll0igynnn1c" path="res://Models/desert/stuff/man3.blend" id="22_heplx"]
+[ext_resource type="PackedScene" uid="uid://c5gasdektxnyx" path="res://Models/desert/stuff/2020_jeep_gladiator/scene.gltf" id="23_xx7io"]
+
+[sub_resource type="Resource" id="Resource_xx7io"]
+script = ExtResource("6_hf0oe")
+move_drag = 30.0
+move_max_slope = 85.0
+metadata/_custom_type_script = "uid://cjfu28jmrajlo"
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_v8qjt"]
 panorama = ExtResource("1_v6a8r")
@@ -25,6 +41,8 @@ sky_material = SubResource("PanoramaSkyMaterial_v8qjt")
 [sub_resource type="Environment" id="Environment_0156v"]
 background_mode = 2
 sky = SubResource("Sky_p5wjf")
+fog_enabled = true
+fog_light_energy = 0.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_eri4c"]
 size = Vector3(0.5, 0.1, 0.1)
@@ -38,6 +56,9 @@ _data = {
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 18
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_x10go"]
+radius = 0.21047898
 
 [sub_resource type="Curve" id="Curve_q3ayf"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.49999997, 0), 0.0, 0.0, 0, 0]
@@ -58,6 +79,7 @@ gravity = Vector3(0, 9.8, 0)
 alpha_curve = SubResource("CurveTexture_a3ric")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xdsaq"]
+render_priority = 10
 transparency = 1
 vertex_color_use_as_albedo = true
 
@@ -65,6 +87,37 @@ vertex_color_use_as_albedo = true
 material = SubResource("StandardMaterial3D_xdsaq")
 radius = 0.1
 height = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eri4c"]
+size = Vector3(6.317505, 52.700928, 77.46997)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i3q0e"]
+emission_shape_scale = Vector3(0.1, 1, 0.1)
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+use_rotation_3d = true
+rotation_3d_min = Vector3(0, 10, 0)
+rotation_3d_max = Vector3(0, 10, 0)
+direction = Vector3(0, -1, 0)
+spread = 2.0
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+
+[sub_resource type="Curve" id="Curve_ualfn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.49999997, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m81is"]
+render_priority = 50
+transparency = 1
+albedo_color = Color(0.2901961, 0.39607844, 0.5137255, 0.29411766)
+use_particle_trails = true
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_x10go"]
+material = SubResource("StandardMaterial3D_m81is")
+size = 0.2
+section_segments = 5
+curve = SubResource("Curve_ualfn")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xdsaq"]
 emission_shape_scale = Vector3(0.1, 0.1, 0.1)
@@ -77,31 +130,48 @@ initial_velocity_max = 1.0
 gravity = Vector3(0, 9.8, 0)
 alpha_curve = SubResource("CurveTexture_a3ric")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kkhn0"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_vhqxi"]
-material = SubResource("ShaderMaterial_kkhn0")
+[sub_resource type="BoxShape3D" id="BoxShape3D_i3q0e"]
+size = Vector3(2.3989258, 3.4229126, 1.7086792)
 
 [node name="Exp3" type="Node3D" unique_id=141275433]
 script = ExtResource("1_35wev")
 
-[node name="Driver" type="Node3D" parent="." unique_id=994632265 node_paths=PackedStringArray("player", "rep", "follow")]
+[node name="Driver" type="Node3D" parent="." unique_id=994632265 node_paths=PackedStringArray("handle1", "handle2", "handle3", "handle4", "handle5", "handle6", "hand", "audio", "player", "rep", "follow", "area", "anim", "sub")]
 script = ExtResource("2_tm534")
+handle1 = NodePath("../wudu/wuduk_pCube2_wuduk_blinn1_0/PickableObject")
+handle2 = NodePath("../wudu/wuduk_pCube2_wuduk_pasted__blinn1_0/PickableObject")
+handle3 = NodePath("../wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0/PickableObject")
+handle4 = NodePath("../wudu2/wuduk_pCube2_wuduk_blinn1_0/PickableObject")
+handle5 = NodePath("../wudu2/wuduk_pCube2_wuduk_pasted__blinn1_0/PickableObject")
+handle6 = NodePath("../wudu2/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0/PickableObject")
+hand = NodePath("../Path3D/PathFollow3D/rep/Hand")
+audio = NodePath("../AudioStreamPlayer")
 player = NodePath("../XROrigin3D")
 rep = NodePath("../Path3D/PathFollow3D/rep")
 follow = NodePath("../Path3D/PathFollow3D")
+area = NodePath("../Area3D")
+anim = NodePath("../Path3D/PathFollow3D/rep/AnimationPlayer")
+sub = NodePath("../XROrigin3D/XRCamera3D/Subtitles")
+
+[node name="Subtitles" type="Node3D" parent="." unique_id=1220455866 node_paths=PackedStringArray("label")]
+script = ExtResource("3_keyt3")
+label = NodePath("../XROrigin3D/XRCamera3D/Subtitles")
 
 [node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("3_vocv2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7057706, 0)
 
-[node name="XROrigin3D_LeftHand_LeftHand#MovementDirect" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(907830045, 108358260) index="3" unique_id=1998915899 instance=ExtResource("4_0x7vk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -1.7057706, 1.5)
+[node name="Collision" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(907830045, 108358260) index="0" unique_id=1846152649]
+process_mode = 4
 
-[node name="XROrigin3D_LeftHand_LeftHand#MovementTurn" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(907830045, 108358260) index="4" unique_id=713097921 instance=ExtResource("5_35wev")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -1.7057706, 0.5)
-turn_mode = 2
+[node name="MovementDirect" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(907830045, 108358260) index="3" unique_id=1071974098 instance=ExtResource("4_0x7vk")]
+max_speed = 2.0
+
+[node name="Collision" parent="XROrigin3D/RightHand" parent_id_path=PackedInt32Array(907830045, 1769851802) index="0" unique_id=441989974]
+process_mode = 4
 
 [node name="PlayerBody" parent="XROrigin3D" unique_id=172787250 instance=ExtResource("6_ruyl2")]
+push_rigid_bodies = false
+physics = SubResource("Resource_xx7io")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=557288371]
 transform = Transform3D(-0.86602545, -0.39168316, -0.31078035, 0, -0.6215606, 0.7833661, -0.5000001, 0.67841494, 0.5382872, -10.204465, 11.783095, 17.674646)
@@ -114,22 +184,11 @@ environment = SubResource("Environment_0156v")
 
 [node name="desert" parent="." unique_id=1477918761 instance=ExtResource("2_5mqsm")]
 
+[node name="CollisionShape3D" parent="desert/Desert/StaticBody3D" parent_id_path=PackedInt32Array(1477918761, 682828334) index="0" unique_id=1445786844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7142296e-06, 0, 0)
+
 [node name="mosque" parent="." unique_id=1942025794 instance=ExtResource("7_0x7vk")]
-transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, -6.281322, 0, -14.711907)
-
-[node name="InteractableHinge" parent="." unique_id=26448161 instance=ExtResource("9_ruyl2")]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="InteractableHinge" unique_id=936343977]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14815712, 0, 0)
-mesh = SubResource("BoxMesh_eri4c")
-
-[node name="Node3D" type="Node3D" parent="InteractableHinge" unique_id=48116355]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35377368, 0, 0)
-
-[node name="InteractableHandle" parent="InteractableHinge/Node3D" unique_id=701075430 instance=ExtResource("10_scjbo")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableHinge/Node3D/InteractableHandle" unique_id=2044249474]
-shape = SubResource("SphereShape3D_eri4c")
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -7.1031127, -0.1484927, -14.711907)
 
 [node name="Node3D" type="Node3D" parent="." unique_id=220985827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08019996, 1.551607, -15.623029)
@@ -157,18 +216,40 @@ shape = SubResource("SphereShape3D_eri4c")
 curve = SubResource("Curve3D_tm534")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=917030027]
-transform = Transform3D(7.549785e-08, -0.08619995, -0.99627656, 0, 0.99627125, -0.08620041, 0.99999934, 6.507915e-09, 7.521679e-08, 2.4029946, -0.07849121, -14.830634)
+transform = Transform3D(7.549785e-08, -0.08619982, -0.99627656, 0, 0.9962698, -0.08620041, 0.99999934, 6.5079053e-09, 7.521679e-08, 2.4029946, -0.07849121, -14.830634)
 loop = false
 
 [node name="rep" parent="Path3D/PathFollow3D" unique_id=823781163 instance=ExtResource("12_bhjj4")]
-transform = Transform3D(1.1999999, 0, -1.4210855e-14, 0, 1.2, 5.8741227e-16, -1.4210855e-14, 5.874077e-16, 1.2000002, 0, 0, 0)
+transform = Transform3D(1.1, 9.5649e-30, 1.9539929e-14, 0, 1.1, -5.3845593e-16, -1.9539929e-14, 5.3845593e-16, 1.1, 0, -0.04693985, 0.004061222)
+
+[node name="AvatarRoot_002" parent="Path3D/PathFollow3D/rep" index="0" unique_id=89876734]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="AnimationPlayer" parent="Path3D/PathFollow3D/rep" index="1" unique_id=1307021430]
+autoplay = &"shake"
+
+[node name="Hand" parent="Path3D/PathFollow3D/rep" unique_id=1591483897 instance=ExtResource("12_i3q0e")]
+transform = Transform3D(1, 0, 0, 0, 1.0000012, 0, 0, 0, 1, 0.014717817, 0.99553466, 0.6667447)
+gravity_scale = 0.0
+sleeping = true
+freeze = true
+freeze_mode = 0
+
+[node name="CollisionShape3D" parent="Path3D/PathFollow3D/rep/Hand" index="0"]
+shape = SubResource("SphereShape3D_x10go")
+
+[node name="Waypoint" parent="Path3D/PathFollow3D/rep/Hand" unique_id=1763652540 instance=ExtResource("3_i3q0e")]
+transform = Transform3D(1.0000002, 1.3322676e-15, 1.4210855e-14, -1.3322676e-15, 1, 1.4901161e-08, -7.1054274e-15, 7.4505815e-09, 1.0000001, 0, 0, 0)
+
+[node name="Label3D" parent="Path3D/PathFollow3D/rep/Hand/Waypoint" index="0" unique_id=1343919545]
+text = "رد السلام"
 
 [node name="wudu" parent="." unique_id=1763418399 instance=ExtResource("13_pmcmg")]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.2937957, 1.177746, -14.675651)
+transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, -0.6131352, 1.0362737, -14.782679)
 
-[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 370022259) index="0" unique_id=1949184625 instance=ExtResource("14_0imeu")]
+[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 1117605718) index="0" unique_id=1949184625 instance=ExtResource("14_0imeu")]
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 370022259) index="1" unique_id=223819561]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 1117605718) index="1" unique_id=223819561]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.4130688, -2.685814, 0)
 emitting = false
 amount = 20
@@ -178,9 +259,19 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_vhqxi")
 draw_pass_1 = SubResource("SphereMesh_kkhn0")
 
-[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 643551136) index="0" unique_id=686356064 instance=ExtResource("14_0imeu")]
+[node name="wuduk_pCube2_wuduk_lambert7_0" parent="wudu" index="1" unique_id=1125732286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.766575, 0)
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 643551136) index="1" unique_id=1258857141]
+[node name="StaticBody3D" type="StaticBody3D" parent="wudu/wuduk_pCube2_wuduk_lambert7_0" index="0" unique_id=683256735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.266485, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wudu/wuduk_pCube2_wuduk_lambert7_0/StaticBody3D" unique_id=62174507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1303177, -1.0775166, -0.109313965)
+shape = SubResource("BoxShape3D_eri4c")
+
+[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 691960558) index="0" unique_id=686356064 instance=ExtResource("14_0imeu")]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 691960558) index="1" unique_id=1258857141]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.4130688, -2.685814, 0)
 emitting = false
 amount = 20
@@ -190,9 +281,9 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_vhqxi")
 draw_pass_1 = SubResource("SphereMesh_kkhn0")
 
-[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 572768443) index="0" unique_id=1666058959 instance=ExtResource("14_0imeu")]
+[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 230894623) index="0" unique_id=1666058959 instance=ExtResource("14_0imeu")]
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 572768443) index="1" unique_id=403176130]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 230894623) index="1" unique_id=403176130]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.4130688, -2.685814, 0)
 emitting = false
 amount = 20
@@ -201,6 +292,76 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_vhqxi")
 draw_pass_1 = SubResource("SphereMesh_kkhn0")
+
+[node name="wudu2" parent="." unique_id=297941492 instance=ExtResource("13_pmcmg")]
+transform = Transform3D(-0.035, 0, -3.059797e-09, 0, 0.035, 0, 3.059797e-09, 0, -0.035, 46.786983, 1.2977245, -15.591737)
+
+[node name="PickableObject" parent="wudu2/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(297941492, 1117605718) index="0" unique_id=1002354055 instance=ExtResource("14_0imeu")]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu2/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(297941492, 1117605718) index="1" unique_id=659618308]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.413086, -42.434547, 0)
+emitting = false
+amount = 20
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_vhqxi")
+draw_pass_1 = SubResource("SphereMesh_kkhn0")
+
+[node name="Rains" type="GPUParticles3D" parent="wudu2/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(297941492, 1117605718) index="2" unique_id=467811155]
+transform = Transform3D(11.075681, 0, -26.337345, 0, 28.571432, 0, 26.337345, 0, 11.075681, 2.6572266, -6.3727493, -0.03439331)
+emitting = false
+amount = 100
+visibility_aabb = AABB(-15.082985, -174.29666, -10.166343, 30.12458, 175.29663, 20.401722)
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_i3q0e")
+draw_pass_1 = SubResource("RibbonTrailMesh_x10go")
+
+[node name="wuduk_pCube2_wuduk_lambert7_0" parent="wudu2" index="1" unique_id=1125732286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.766575, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wudu2/wuduk_pCube2_wuduk_lambert7_0" index="0" unique_id=2094746565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.266485, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wudu2/wuduk_pCube2_wuduk_lambert7_0/StaticBody3D" unique_id=1428031940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1303177, -1.0775166, -0.109313965)
+shape = SubResource("BoxShape3D_eri4c")
+
+[node name="PickableObject" parent="wudu2/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(297941492, 691960558) index="0" unique_id=1383849133 instance=ExtResource("14_0imeu")]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu2/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(297941492, 691960558) index="1" unique_id=1563363052]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.413086, -42.434547, 0)
+emitting = false
+amount = 20
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_vhqxi")
+draw_pass_1 = SubResource("SphereMesh_kkhn0")
+
+[node name="Rains" type="GPUParticles3D" parent="wudu2/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(297941492, 691960558) index="2" unique_id=843860987]
+transform = Transform3D(11.075681, 0, -26.337345, 0, 28.571432, 0, 26.337345, 0, 11.075681, 2.6572266, -6.3727493, -0.03439331)
+emitting = false
+amount = 100
+visibility_aabb = AABB(-15.082985, -174.29666, -10.166343, 30.12458, 175.29663, 20.401722)
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_i3q0e")
+draw_pass_1 = SubResource("RibbonTrailMesh_x10go")
+
+[node name="PickableObject" parent="wudu2/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(297941492, 230894623) index="0" unique_id=1729630868 instance=ExtResource("14_0imeu")]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu2/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(297941492, 230894623) index="1" unique_id=1816798370]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.413086, -42.434547, 0)
+emitting = false
+amount = 20
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_vhqxi")
+draw_pass_1 = SubResource("SphereMesh_kkhn0")
+
+[node name="Rains" type="GPUParticles3D" parent="wudu2/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(297941492, 230894623) index="2" unique_id=1937087509]
+transform = Transform3D(11.075681, 0, -26.337345, 0, 28.571432, 0, 26.337345, 0, 11.075681, 2.6572266, -6.3727493, -0.03439331)
+emitting = false
+amount = 100
+visibility_aabb = AABB(-15.082985, -174.29666, -10.166343, 30.12458, 175.29663, 20.401722)
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_i3q0e")
+draw_pass_1 = SubResource("RibbonTrailMesh_x10go")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=500471398]
 stream = ExtResource("15_xdsaq")
@@ -215,15 +376,70 @@ lifetime = 0.5
 process_material = SubResource("ParticleProcessMaterial_xdsaq")
 draw_pass_1 = SubResource("SphereMesh_kkhn0")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=435373644]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6948423, 0)
-mesh = SubResource("CylinderMesh_vhqxi")
+[node name="water_pump" parent="." unique_id=887419217 instance=ExtResource("16_a3ric")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 49.776764, 0.07750891, -10.822248)
+
+[node name="Athan" type="AudioStreamPlayer" parent="." unique_id=1130406840]
+stream = ExtResource("17_q3ayf")
+autoplay = true
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1213575517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8355646, 0.40436125, -11.387165)
+collision_mask = 524288
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=549100449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17260742, 1.2114563, 0.3543396)
+shape = SubResource("BoxShape3D_i3q0e")
+
+[node name="water" type="AudioStreamPlayer" parent="." unique_id=439818744]
+stream = ExtResource("19_x10go")
+volume_db = -15.0
+
+[node name="Waypoint" parent="." unique_id=387236761 instance=ExtResource("3_i3q0e")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 47.49346, 1.4808321, -15.691754)
+
+[node name="Label3D" parent="Waypoint" index="0" unique_id=1343919545]
+render_priority = 2
+outline_render_priority = 1
+text = "توضأ هنا"
+
+[node name="man1" parent="." unique_id=404487643 instance=ExtResource("20_385hs")]
+transform = Transform3D(0.9769702, 0, -0.6967994, 0, 1.2, 0, 0.6967994, 0, 0.9769702, 0.350762, -0.18156472, -16.124306)
+
+[node name="AnimationPlayer" parent="man1" index="1" unique_id=1874654466]
+autoplay = &"mixamo_com"
+
+[node name="man2" parent="." unique_id=1689995119 instance=ExtResource("21_fox7r")]
+transform = Transform3D(-0.5702883, 0, 1.0558274, 0, 1.2, 0, -1.0558274, 0, -0.5702883, -8.6953945, 0.43401623, -4.054382)
+
+[node name="AnimationPlayer" parent="man2" index="1" unique_id=309596900]
+autoplay = &"mixamo_com"
+
+[node name="man3" parent="." unique_id=578294344 instance=ExtResource("22_heplx")]
+transform = Transform3D(1.0749925, 0, -0.5332835, 0, 1.2, 0, 0.5332835, 0, 1.0749925, -7.903517, 0.4360242, -5.341199)
+
+[node name="AnimationPlayer" parent="man3" index="1" unique_id=35580995]
+autoplay = &"mixamo_com"
+
+[node name="Sketchfab_Scene" parent="." unique_id=1663432874 instance=ExtResource("23_xx7io")]
+transform = Transform3D(132.08617, -0.6105563, -46.399055, -1.6217531, 139.84161, -6.456863, 46.374725, 6.629358, 131.92966, -11.906547, 0.050707817, -2.603384)
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/new_player"]
 [editable path="desert"]
 [editable path="mosque"]
+[editable path="Path3D/PathFollow3D/rep"]
+[editable path="Path3D/PathFollow3D/rep/Hand"]
+[editable path="Path3D/PathFollow3D/rep/Hand/Waypoint"]
 [editable path="wudu"]
 [editable path="wudu/wuduk_pCube2_wuduk_blinn1_0/PickableObject"]
 [editable path="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0/PickableObject"]
 [editable path="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0/PickableObject"]
+[editable path="wudu2"]
+[editable path="wudu2/wuduk_pCube2_wuduk_blinn1_0/PickableObject"]
+[editable path="wudu2/wuduk_pCube2_wuduk_pasted__blinn1_0/PickableObject"]
+[editable path="wudu2/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0/PickableObject"]
+[editable path="Waypoint"]
+[editable path="man1"]
+[editable path="man2"]
+[editable path="man3"]

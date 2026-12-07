@@ -1,0 +1,8 @@
+Model Information:
+* title:	Wood toys collection
+* source:	https://sketchfab.com/3d-models/wood-toys-collection-b83786cc0ab141c992a14f5e89af4ca7
+* author:	assetfactory (https://sketchfab.com/assetfactory)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works

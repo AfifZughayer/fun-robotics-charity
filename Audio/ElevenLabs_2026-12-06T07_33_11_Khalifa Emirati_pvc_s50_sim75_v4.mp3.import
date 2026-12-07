@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cu25xaq8qblc3"
+path="res://.godot/imported/ElevenLabs_2026-12-06T07_33_11_Khalifa Emirati_pvc_s50_sim75_v4.mp3-8f5d1d7790d35b030ad46c9eb39b421f.mp3str"
+
+[deps]
+
+source_file="res://Audio/ElevenLabs_2026-12-06T07_33_11_Khalifa Emirati_pvc_s50_sim75_v4.mp3"
+dest_files=["res://.godot/imported/ElevenLabs_2026-12-06T07_33_11_Khalifa Emirati_pvc_s50_sim75_v4.mp3-8f5d1d7790d35b030ad46c9eb39b421f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

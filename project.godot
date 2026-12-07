@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="fun-robotics-charity"
-run/main_scene="uid://dpk1ntmqljuhp"
+run/main_scene="uid://br5ojkc8fb0tv"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

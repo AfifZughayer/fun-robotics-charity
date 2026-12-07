@@ -15,6 +15,7 @@ const START_TIME = 20
 @export var follow: PathFollow3D
 @export var anim: AnimationPlayer
 @export var teacher_anim: AnimationPlayer
+@export var children2: Node3D
 
 @export var old_board: Node3D
 @export var new_board: Node3D
@@ -36,10 +37,16 @@ const music = preload("uid://k0hpcn6qfwnb")
 
 @export var children: Node3D
 
+@export var subtitles: Node3D
+
 signal next
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var childs = children2.find_children("*", "MeshInstance3D")
+	for c: MeshInstance3D in childs:
+		c.transparency = 1
+	
 	prepare_materials([old_board, old_table, old_walls, new_board, new_table, new_walls])
 	
 	new_board.visible = false
@@ -65,6 +72,7 @@ func _ready() -> void:
 	tween.tween_property(follow, "progress_ratio", 1, 3)
 	await tween.finished
 	anim.play("wave")
+	subtitles.first_subtitles()
 	audio.stream = rep_audio
 	audio.play()
 	await get_tree().create_timer(2).timeout
@@ -105,6 +113,7 @@ func _ready() -> void:
 	tween = create_tween()
 	tween.tween_property(rain_audio, "volume_db", -50, 1.5)
 	audio.stream = end
+	subtitles.second_subtitles()
 	audio.play()
 
 func prepare_materials(objs) -> void:
@@ -123,10 +132,22 @@ func bring_people_back() -> void:
 	var teach = teacher_anim.get_parent().find_children("*", "MeshInstance3D")
 	for t: MeshInstance3D in teach:
 		tween.tween_property(t, "transparency", 0, 1)
+	var childs = children2.find_children("*", "MeshInstance3D")
+	for c: MeshInstance3D in childs:
+		tween.tween_property(c, "transparency", 0, 1)
+	var anims = children2.find_children("*", "AnimationPlayer")
+	for a: AnimationPlayer in anims:
+		a.play("stand_to_sit")
+		a.pause()
+	await tween.finished
+	for c: MeshInstance3D in childs:
+		pass
+	for a: AnimationPlayer in anims:
+		a.play()
 
 func replace(first, second) -> void:
-	var first_meshes = first.find_children("*", "MeshInstance3D")
-	var second_meshes = second.find_children("*", "MeshInstance3D")
+	var first_meshes = first.find_children("*", "GeometryInstance3D")
+	var second_meshes = second.find_children("*", "GeometryInstance3D")
 
 	second.visible = true
 	var end_pos = second.position.y
@@ -134,9 +155,9 @@ func replace(first, second) -> void:
 	
 	var tween: Tween = create_tween()
 	tween.set_parallel()
-	for mesh: MeshInstance3D in first_meshes:
+	for mesh: GeometryInstance3D in first_meshes:
 		tween.tween_property(mesh, "transparency", 1, 1)
-	for mesh: MeshInstance3D in second_meshes:
+	for mesh: GeometryInstance3D in second_meshes:
 		if mesh.visible == false or mesh.transparency == 1: continue
 		mesh.transparency = 1
 		tween.tween_property(mesh, "transparency", 0, 1)

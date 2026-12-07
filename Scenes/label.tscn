@@ -43,7 +43,7 @@ _data = {
 [node name="Waypoint" type="Node3D" unique_id=1763652540]
 
 [node name="Label3D" type="Label3D" parent="." unique_id=1343919545]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.5008832, 0)
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.27883512, 0)
 billboard = 2
 text = "خذ الكتاب"
 font_size = 128
@@ -51,6 +51,7 @@ outline_size = 32
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=118106206]
 transform = Transform3D(0.075, 0, 0, 0, 0.075, 0, 0, 0, 0.075, 0, 0.25727743, 0)
+visible = false
 billboard = 2
 texture = ExtResource("1_1ytir")
 
