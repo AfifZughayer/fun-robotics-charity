@@ -1,0 +1,11 @@
+Model Information:
+* title:	Water well
+* source:	https://sketchfab.com/3d-models/water-well-c676d6de37064166871484dc54e45bca
+* author:	Mantas Stankaitis (https://sketchfab.com/mansta9)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Water well" (https://sketchfab.com/3d-models/water-well-c676d6de37064166871484dc54e45bca) by Mantas Stankaitis (https://sketchfab.com/mansta9) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

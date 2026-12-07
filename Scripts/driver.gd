@@ -14,6 +14,9 @@ extends Node3D
 @export var audio: AudioStreamPlayer
 const NOTIFICATION = preload("uid://cuw83a3ehursj")
 const SCRIPT = preload("uid://d15fbdtekoxip")
+const SCRIPT_2 = preload("uid://bci7qwbkh0mhb")
+const DOCTOR = preload("uid://duf5mx7w5dxgq")
+
 const knock = preload("uid://bsn0xs3cmlfe2")
 
 
@@ -97,9 +100,16 @@ func open_phone(picked, by) -> void:
 	button.monitoring = true
 
 func play_voice_message(body) -> void:
+	button.queue_free()
 	screen.set_surface_override_material(1, VOICE_MAT)
 	audio.stream = SCRIPT
 	audio.play()
+	await get_tree().create_timer(2.5).timeout
+	audio.stream = SCRIPT_2
+	audio.play()
+	await audio.finished
+	audio.stream = SCRIPT
+	audio.play(3)
 	await audio.finished
 	await get_tree().create_timer(2).timeout
 	audio.stream = knock
@@ -123,7 +133,10 @@ func transfer_loc(picked, by) -> void:
 	start_fade(2)
 	await get_tree().create_timer(1).timeout
 	player.global_position = Vector3(1.454, 21.86, -16.77)
-	await get_tree().create_timer(10).timeout
+	await get_tree().create_timer(2).timeout
+	audio.stream = DOCTOR
+	audio.play()
+	await audio.finished
 	fix_vision()
 
 func fix_vision() -> void:

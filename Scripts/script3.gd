@@ -19,10 +19,6 @@ func second_speech() -> void:
 	label.text = "أصبح بإمكاننا توفير المياه"
 	await get_tree().create_timer(2.5).timeout
 	label.text = "وإعادة الحياة إلى هذا المكان"
-	await get_tree().create_timer(3).timeout
-	label.text = "تعال معي، أريد أن أريك شيئاً"
-	await get_tree().create_timer(3).timeout
-	label.text = ""
 
 func third_speech() -> void:
 	label.text = "بفضل الله، ثم بعطاء أهل الخير"
