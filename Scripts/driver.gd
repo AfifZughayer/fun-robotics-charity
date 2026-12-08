@@ -3,6 +3,7 @@ extends Node3D
 @export var player: XROrigin3D
 @export var env: WorldEnvironment
 @export var fade: MeshInstance3D
+@onready var subtitles: Label3D = $"../XROrigin3D/XRCamera3D/Subtitles"
 
 @export var book: XRToolsPickable
 @export var phone: XRToolsPickable
@@ -13,9 +14,18 @@ extends Node3D
 
 @export var audio: AudioStreamPlayer
 const NOTIFICATION = preload("uid://cuw83a3ehursj")
-const SCRIPT = preload("uid://d15fbdtekoxip")
-const SCRIPT_2 = preload("uid://bci7qwbkh0mhb")
+const SCRIPT = preload("uid://bmx0sk3f1levo")
+const SCRIPT_ENGLISH = preload("uid://cdk2jeaat7642")
+const SALAM_ENGLISH = preload("uid://bwd8s70vludr1")
+const SALAM = preload("uid://db0g5cud3g8wn")
+const SCRIPT_2 = preload("uid://bj3vuthhho8lm")
+const SCRIPT_2_ENGLISH = preload("uid://bci7qwbkh0mhb")
 const DOCTOR = preload("uid://duf5mx7w5dxgq")
+const DOCTOR_ENGLISH = preload("uid://35w7bh8tssi4")
+
+const END = preload("uid://br2xo64ytl6a6")
+const END_ENGLISH = preload("uid://bj3vuthhho8lm")
+
 
 const knock = preload("uid://bsn0xs3cmlfe2")
 
@@ -36,6 +46,7 @@ var phone_init_pos: Vector3
 var phone_init_rot: Vector3
 
 func _ready() -> void:
+	subtitles.text = ""
 	button.monitoring = false
 	book.enabled = false
 	book_init_pos = book.global_position
@@ -74,7 +85,7 @@ func blur_vision() -> void:
 	var tween: Tween = create_tween()
 	tween.tween_property(comp, "sigma", 15, 1)
 	await tween.finished
-	show_label(book.global_position, "اقرأ الكتاب")
+	show_label(book.global_position, "اقرأ الكتاب" if !Global.language else "Read the book")
 
 func ring_phone(picked, by) -> void:
 	if by is XRToolsSnapZone: return
@@ -84,7 +95,7 @@ func ring_phone(picked, by) -> void:
 	await get_tree().create_timer(5).timeout
 	phone.enabled = true
 	audio.stream = NOTIFICATION
-	show_label(phone.global_position, "افتح الهاتف")
+	show_label(phone.global_position, "افتح الهاتف" if !Global.language else "Open the phone")
 	while notif:
 		audio.play()
 		light.visible = !light.visible
@@ -102,23 +113,21 @@ func open_phone(picked, by) -> void:
 func play_voice_message(body) -> void:
 	button.queue_free()
 	screen.set_surface_override_material(1, VOICE_MAT)
-	audio.stream = SCRIPT
-	audio.play()
-	await get_tree().create_timer(2.5).timeout
-	audio.stream = SCRIPT_2
+	audio.stream = SCRIPT if !Global.language else SCRIPT_ENGLISH
 	audio.play()
 	await audio.finished
-	audio.stream = SCRIPT
-	audio.play(3)
-	await audio.finished
+	screen.set_surface_override_material(1, null)
 	await get_tree().create_timer(2).timeout
 	audio.stream = knock
 	audio.play()
 	await audio.finished
-	screen.set_surface_override_material(1, null)
 	representative.start_walking()
 	await representative.finished
-	show_label(hand.global_position, "رد السلام")
+	audio.stream = SALAM if !Global.language else SALAM_ENGLISH
+	audio.play()
+	await get_tree().create_timer(3 if !Global.language else 2.45).timeout
+	audio.stop()
+	show_label(hand.global_position, "رد السلام" if !Global.language else "Shake his hand")
 
 func start_fade(interval: float) -> void:
 	var mat: Material = fade.get_active_material(0)
@@ -134,9 +143,13 @@ func transfer_loc(picked, by) -> void:
 	await get_tree().create_timer(1).timeout
 	player.global_position = Vector3(1.454, 21.86, -16.77)
 	await get_tree().create_timer(2).timeout
-	audio.stream = DOCTOR
+	audio.stream = DOCTOR if !Global.language else DOCTOR_ENGLISH
 	audio.play()
 	await audio.finished
+	audio.stream = SALAM if !Global.language else SALAM_ENGLISH
+	audio.play(2.5)
+	await get_tree().create_timer(2 if !Global.language else 1.5).timeout
+	audio.stream_paused = true
 	fix_vision()
 
 func fix_vision() -> void:
@@ -144,3 +157,32 @@ func fix_vision() -> void:
 	await get_tree().create_timer(1).timeout
 	var comp: GaussianBlurCompositorEffect = env.compositor.compositor_effects[0]
 	comp.sigma = 0.01
+	await get_tree().create_timer(4).timeout
+	audio.stream_paused = false
+	await audio.finished
+	audio.stream = END if !Global.language else END_ENGLISH
+	audio.play()
+	start_subtitles()
+	await audio.finished
+	
+
+func subtitles_english() -> void:
+	label.text = "Many people are still suffering from cataracts"
+	await get_tree().create_timer(1).timeout
+	label.text = "waiting for someone to help them"
+	await get_tree().create_timer(1).timeout
+	label.text = "see the beautiful details of life clearly once again"
+	await get_tree().create_timer(1).timeout
+	label.text = "Extend a helping hand, ease their suffering\nand restore hope to their lives"
+	await get_tree().create_timer(1).timeout
+
+func start_subtitles() -> void:
+	label.text = "لا يزالُ هناكَ الكثير ممن يعانون من المياه البيضاء"
+	await get_tree().create_timer(1).timeout
+	label.text = "وينتظرون من يساعدُهم على"
+	await get_tree().create_timer(1).timeout
+	label.text = "رؤيةِ تفاصيلِ الحياة بوضوحٍ من جديد"
+	await get_tree().create_timer(1).timeout
+	label.text = "مدّ يد العون، وساهم في تخفيف معاناتهم\nوإعادة الأمل إلى حياتهم"
+	await get_tree().create_timer(1).timeout
+	

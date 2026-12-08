@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://btcu71gitg6tx"]
 
-[ext_resource type="Shader" uid="uid://c1q5jrk0uwju" path="res://Shaders/blur.gdshader" id="1_v0iea"]
 [ext_resource type="Script" uid="uid://brvtrwoomshic" path="res://Scripts/player_look.gd" id="2_x3wgy"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="3_fkybt"]
 [ext_resource type="Shader" uid="uid://crgou0mlv2l0s" path="res://addons/godot-xr-tools/effects/fade.gdshader" id="3_x3wgy"]
@@ -34,17 +33,6 @@ nodes/right_hand/node = SubResource("AnimationNodeAdd2_tx1dd")
 nodes/right_hand/position = Vector2(240, 160)
 node_connections = [&"output", 0, &"right_hand", &"left_hand", 0, &"Animation 3", &"left_hand", 1, &"Animation", &"right_hand", 0, &"left_hand", &"right_hand", 1, &"Animation 2"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_v0iea"]
-render_priority = 0
-shader = ExtResource("1_v0iea")
-shader_parameter/blur_amount = 0.0
-
-[sub_resource type="QuadMesh" id="QuadMesh_0156v"]
-material = SubResource("ShaderMaterial_v0iea")
-size = Vector2(2, 2)
-subdivide_width = 5
-subdivide_depth = 5
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_x3wgy"]
 render_priority = 50
 shader = ExtResource("3_x3wgy")
@@ -53,6 +41,34 @@ shader_parameter/alpha = 0.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_fkybt"]
 material = SubResource("ShaderMaterial_x3wgy")
+custom_aabb = AABB(-5000, -5000, -5000, 10000, 10000, 10000)
+size = Vector2(2, 2)
+
+[sub_resource type="Shader" id="Shader_fkybt"]
+code = "shader_type spatial;
+render_mode depth_test_disabled, skip_vertex_transform, unshaded, cull_disabled;
+
+uniform vec4 albedo : source_color;
+uniform float alpha : hint_range(0.0, 1.0, 0.1) = 1;
+
+void vertex() {
+	POSITION = vec4(VERTEX.x, -VERTEX.y, 0.0, 1.0);
+}
+
+void fragment() {
+	ALBEDO = albedo.rgb;
+	ALPHA = albedo.a * alpha;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3smsa"]
+render_priority = 50
+shader = SubResource("Shader_fkybt")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/alpha = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_8erm5"]
+material = SubResource("ShaderMaterial_3smsa")
 custom_aabb = AABB(-5000, -5000, -5000, 10000, 10000, 10000)
 size = Vector2(2, 2)
 
@@ -347,14 +363,6 @@ parameters/right_hand/add_amount = 0.0
 [node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=416253833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
-[node name="Blur" type="MeshInstance3D" parent="XRCamera3D" unique_id=821321941]
-visible = false
-mesh = SubResource("QuadMesh_0156v")
-
-[node name="Fade" type="MeshInstance3D" parent="XRCamera3D" unique_id=518377845]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0013290048, 0, 6.967783e-05)
-mesh = SubResource("QuadMesh_fkybt")
-
 [node name="Subtitles" type="Label3D" parent="XRCamera3D" unique_id=1095203936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -4)
 no_depth_test = true
@@ -363,6 +371,14 @@ outline_render_priority = 99
 text = "test"
 font_size = 64
 outline_size = 32
+
+[node name="Fade" type="MeshInstance3D" parent="XRCamera3D" unique_id=518377845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0013290048, 0, 6.967783e-05)
+mesh = SubResource("QuadMesh_fkybt")
+
+[node name="WhiteFade" type="MeshInstance3D" parent="XRCamera3D" unique_id=1311833467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0013290048, 0, 6.967783e-05)
+mesh = SubResource("QuadMesh_8erm5")
 
 [node name="LeftHand" type="XRController3D" parent="." unique_id=108358260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)

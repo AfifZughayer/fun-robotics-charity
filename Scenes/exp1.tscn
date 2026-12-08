@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dpk1ntmqljuhp"]
 
 [ext_resource type="PackedScene" uid="uid://cx36uj547dmpu" path="res://Models/living_room/scene.gltf" id="1_0q2kq"]
-[ext_resource type="Script" uid="uid://bcgdief57ujtd" path="res://Scripts/xr_init.gd" id="1_8o7e3"]
+[ext_resource type="Script" uid="uid://177gygw2xqqu" path="res://addons/godot-xr-tools/staging/scene_base.gd" id="1_bg5sa"]
 [ext_resource type="Texture2D" uid="uid://deefhexqcsudf" path="res://Models/living_room/qwantani_noon_puresky_4k.exr" id="2_4v5hb"]
 [ext_resource type="Script" uid="uid://cknigaypeb4ov" path="res://Scripts/driver.gd" id="2_tgf62"]
 [ext_resource type="PackedScene" uid="uid://dshre4iv6kk3x" path="res://Scenes/label.tscn" id="3_vc36r"]
@@ -98,7 +98,7 @@ size = Vector3(2.366272, 0.18121338, 1.2197266)
 [sub_resource type="Curve3D" id="Curve3D_uu3n1"]
 closed = true
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -0.657, 0, -2.139, 0, 0, 0, 0, 0, 0, -1.281, 0, -2.355, 0, 0, 0, 0, 0, 0, -1.459, 0, -3.061, 0, 0, 0, 0, 0, 0, -1.065, 0, -3.5, 0, 0, 0, 0, 0, 0, -0.174, 0, -3.64, 0, 0, 0, 0, 0, 0, 0.163, 0, -3.577, 0, 0, 0, 0, 0, 0, 0.818, 0, -3.844, 0, 0, 0, 0, 0, 0, 1.289, 0, -3.996, 0, 0, 0, 0, 0, 0, 1.754, 0, -3.767, 0, 0, 0, 0, 0, 0, 1.932, 0, -3.246, 0, 0, 0, 0, 0, 0, 1.83, 0, -2.807, 0, 0, 0, 0, 0, 0, 1.073, 0, -3.004, 0, 0, 0, 0, 0, 0, 0.85, 0, -2.788, 0, 0, 0, 0, 0, 0, 0.901, 0, -2.457, 0, 0, 0, 0, 0, 0, 0.907, 0, -2.209, 0, 0, 0, 0, 0, 0, 0.29, 0, -2.444, 0, 0, 0, 0, 0, 0, -0.117, 0, -2.858, 0, 0, 0, 0, 0, 0, -0.422, 0, -2.826, 0, 0, 0, 0, 0, 0, -0.556, 0, -2.603),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -0.657, 0, -2.139, 0, 0, 0, 0, 0, 0, -1.281, 0, -2.355, 0, 0, 0, 0, 0, 0, -1.459, 0, -3.061, 0, 0, 0, 0, 0, 0, -1.065, 0, -3.5, 0, 0, 0, 0, 0, 0, -0.174, 0, -3.64, 0, 0, 0, 0, 0, 0, 0.163, 0, -3.577, 0, 0, 0, 0, 0, 0, 0.818, 0, -3.844, 0, 0, 0, 0, 0, 0, 1.289, 0, -3.996, 0, 0, 0, 0, 0, 0, 1.754, 0, -3.767, 0, 0, 0, 0, 0, 0, 1.932, 0, -3.3846385, 0, 0, 0, 0, 0, 0, 1.5359851, 0, -3.0267584, 0, 0, 0, 0, 0, 0, 1.073, 0, -3.004, 0, 0, 0, 0, 0, 0, 0.85, 0, -2.788, 0, 0, 0, 0, 0, 0, 0.901, 0, -2.457, 0, 0, 0, 0, 0, 0, 0.6385057, -0.0034799576, -2.1931148, 0, 0, 0, 0, 0, 0, 0.29, 0, -2.444, 0, 0, 0, 0, 0, 0, -0.117, 0, -2.858, 0, 0, 0, 0, 0, 0, -0.422, 0, -2.826, 0, 0, 0, 0, 0, 0, -0.556, 0, -2.603),
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 19
@@ -108,7 +108,7 @@ height = 0.17144775
 radius = 0.05517578
 
 [node name="Exp1" type="Node3D" unique_id=689184253]
-script = ExtResource("1_8o7e3")
+script = ExtResource("1_bg5sa")
 
 [node name="Driver" type="Node3D" parent="." unique_id=882476785 node_paths=PackedStringArray("player", "env", "fade", "book", "phone", "representative", "hand", "light", "audio", "screen", "button")]
 script = ExtResource("2_tgf62")
@@ -126,7 +126,7 @@ button = NodePath("../Phone/Area3D")
 label = ExtResource("3_vc36r")
 
 [node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("4_yyuxi")]
-transform = Transform3D(0.032878995, 0, 0.99945945, 0, 1, 0, -0.99945945, 0, 0.032878995, 1.3200148, -0.02939248, -0.9274386)
+transform = Transform3D(0.032878995, 0, 0.99945945, 0, 1, 0, -0.99945945, 0, 0.032878995, 1.1470875, -0.02939248, -0.9274386)
 current = true
 
 [node name="XRCamera3D" parent="XROrigin3D" index="1" unique_id=416253833]
@@ -134,9 +134,6 @@ transform = Transform3D(0.99974936, -0.02091004, -0.007977998, 0.02104538, 0.757
 
 [node name="Fade" parent="XROrigin3D/XRCamera3D" index="1" unique_id=518377845]
 transform = Transform3D(1, 2.1536835e-09, -3.7252903e-09, -3.1432137e-09, 0.9999997, -1.3572753e-07, 0, 7.2961484e-08, 0.9999998, 0.0034607053, 0.0016374886, -0.0015814304)
-
-[node name="Subtitles" parent="XROrigin3D/XRCamera3D" index="2" unique_id=1095203936]
-visible = false
 
 [node name="Collision" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(907830045, 108358260) index="0" unique_id=1846152649]
 collision_layer = 5

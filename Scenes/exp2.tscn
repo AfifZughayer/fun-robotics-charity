@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://br5ojkc8fb0tv"]
 
+[ext_resource type="Script" uid="uid://177gygw2xqqu" path="res://addons/godot-xr-tools/staging/scene_base.gd" id="1_a5wjq"]
 [ext_resource type="PackedScene" uid="uid://btcu71gitg6tx" path="res://Scenes/player.tscn" id="1_o6fk4"]
-[ext_resource type="Script" uid="uid://bcgdief57ujtd" path="res://Scripts/xr_init.gd" id="1_spk3n"]
 [ext_resource type="Script" uid="uid://b6njfj35ug1cc" path="res://Scripts/driver_2.gd" id="2_ualfn"]
 [ext_resource type="Script" uid="uid://bqb81m6bxqv5g" path="res://Scripts/script2.gd" id="3_a5wjq"]
 [ext_resource type="Texture2D" uid="uid://bqbwjvp6c4yoy" path="res://Models/book/goegap_4k.exr" id="4_86mck"]
@@ -85,7 +85,13 @@ _data = {
 point_count = 8
 
 [node name="Exp2" type="Node3D" unique_id=1638719319]
-script = ExtResource("1_spk3n")
+script = ExtResource("1_a5wjq")
+
+[node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("1_o6fk4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.7487456, -0.25748253, -0.10558228)
+
+[node name="Fade" parent="XROrigin3D/XRCamera3D" parent_id_path=PackedInt32Array(907830045, 416253833) index="1" unique_id=518377845]
+visible = false
 
 [node name="Driver2" type="Node3D" parent="." unique_id=977213286 node_paths=PackedStringArray("rain", "rain2", "drops", "rain_audio", "env", "light", "fade", "door", "follow", "anim", "teacher_anim", "children2", "old_board", "new_board", "old_table", "new_table", "old_walls", "new_walls", "tables", "audio", "children", "subtitles")]
 script = ExtResource("2_ualfn")
@@ -115,9 +121,6 @@ subtitles = NodePath("../Script")
 [node name="Script" type="Node3D" parent="." unique_id=652896632 node_paths=PackedStringArray("label")]
 script = ExtResource("3_a5wjq")
 label = NodePath("../XROrigin3D/XRCamera3D/Subtitles")
-
-[node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("1_o6fk4")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.7487456, -0.25748253, -0.10558228)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1200379375]
 environment = SubResource("Environment_m81is")
@@ -390,10 +393,10 @@ loop = false
 
 [node name="rep" parent="Path3D/PathFollow3D" unique_id=537309342 instance=ExtResource("11_68lq7")]
 
-[node name="AvatarRoot_002" parent="Path3D/PathFollow3D/rep" index="0" unique_id=89876734]
+[node name="AvatarRoot_002" parent="Path3D/PathFollow3D/rep" index="0" unique_id=147427662]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Path3D/PathFollow3D/rep" index="1" unique_id=1307021430]
+[node name="AnimationPlayer" parent="Path3D/PathFollow3D/rep" index="1" unique_id=353214568]
 autoplay = &"walking"
 
 [node name="Tables" type="Node3D" parent="." unique_id=1976683014]
@@ -457,91 +460,91 @@ visible = false
 [node name="child" parent="Children" unique_id=322983698 instance=ExtResource("14_typg4")]
 transform = Transform3D(-0.031008761, 0, -1.0995629, 0, 1.1, 0, 1.0995629, 0, -0.031008761, 1.0706193, 0, -1.6604352)
 
-[node name="AnimationPlayer" parent="Children/child" index="1" unique_id=1126145028]
+[node name="AnimationPlayer" parent="Children/child" index="1" unique_id=1322870470]
 autoplay = &"sitting"
 
 [node name="child2" parent="Children" unique_id=1195906958 instance=ExtResource("14_typg4")]
 transform = Transform3D(0.41837287, 0, -1.017332, 0, 1.1, 0, 1.017332, 0, 0.41837287, 2.2946215, 0, -1.6604352)
 
-[node name="AnimationPlayer" parent="Children/child2" index="1" unique_id=1126145028]
+[node name="AnimationPlayer" parent="Children/child2" index="1" unique_id=1322870470]
 autoplay = &"sitting"
 
 [node name="child3" parent="Children" unique_id=247949536 instance=ExtResource("14_typg4")]
 transform = Transform3D(-0.007189867, 0, -1.0999765, 0, 1.1, 0, 1.0999765, 0, -0.007189867, 0.44351804, 0, 0.84724736)
 
-[node name="AnimationPlayer" parent="Children/child3" index="1" unique_id=1126145028]
+[node name="AnimationPlayer" parent="Children/child3" index="1" unique_id=1322870470]
 autoplay = &"sitting"
 
 [node name="child4" parent="Children" unique_id=1057966469 instance=ExtResource("14_typg4")]
 transform = Transform3D(-0.20889574, 0, -1.0799826, 0, 1.1, 0, 1.0799826, 0, -0.20889574, 1.2166209, 0, 1.7124941)
 
-[node name="AnimationPlayer" parent="Children/child4" index="1" unique_id=1126145028]
+[node name="AnimationPlayer" parent="Children/child4" index="1" unique_id=1322870470]
 autoplay = &"sitting"
 
 [node name="child5" parent="Children" unique_id=1641550039 instance=ExtResource("14_typg4")]
 transform = Transform3D(0.28382158, 0, -1.0627537, 0, 1.1, 0, 1.0627537, 0, 0.28382158, 2.0466373, 0, 1.6923087)
 
-[node name="AnimationPlayer" parent="Children/child5" index="1" unique_id=1126145028]
+[node name="AnimationPlayer" parent="Children/child5" index="1" unique_id=1322870470]
 autoplay = &"sitting"
 
 [node name="boy2" parent="Children" unique_id=1747039619 instance=ExtResource("16_p1eey")]
 transform = Transform3D(0.017846437, 0, -0.11866552, 0, 0.12, 0, 0.11866552, 0, 0.017846437, 0.10945171, 0, -1.0580047)
 
-[node name="AnimationPlayer" parent="Children/boy2" index="1" unique_id=1861546408]
+[node name="AnimationPlayer" parent="Children/boy2" index="1" unique_id=1009959786]
 autoplay = &"sitting"
 
 [node name="boy3" parent="Children" unique_id=403714338 instance=ExtResource("16_p1eey")]
 transform = Transform3D(-0.011807536, 0, -0.11941768, 0, 0.12, 0, 0.11941768, 0, -0.011807536, 1.6046064, 0, 0.7458106)
 
-[node name="AnimationPlayer" parent="Children/boy3" index="1" unique_id=1861546408]
+[node name="AnimationPlayer" parent="Children/boy3" index="1" unique_id=1009959786]
 autoplay = &"sitting"
 
 [node name="boy4" parent="Children" unique_id=99062143 instance=ExtResource("16_p1eey")]
 transform = Transform3D(0.0070097763, 0, -0.119795084, 0, 0.12, 0, 0.119795084, 0, 0.0070097763, 2.600609, 0, -1.133503)
 
-[node name="AnimationPlayer" parent="Children/boy4" index="1" unique_id=1861546408]
+[node name="AnimationPlayer" parent="Children/boy4" index="1" unique_id=1009959786]
 autoplay = &"sitting2"
 
 [node name="boy5" parent="Children" unique_id=979553916 instance=ExtResource("16_p1eey")]
 transform = Transform3D(-0.03648925, 0, -0.114317685, 0, 0.12, 0, 0.114317685, 0, -0.03648925, 0.3389609, 0, 1.8372787)
 
-[node name="AnimationPlayer" parent="Children/boy5" index="1" unique_id=1861546408]
+[node name="AnimationPlayer" parent="Children/boy5" index="1" unique_id=1009959786]
 autoplay = &"sitting2"
 
 [node name="boy6" parent="Children" unique_id=370115784 instance=ExtResource("16_p1eey")]
 transform = Transform3D(-0.07759006, 0, -0.09154115, 0, 0.12, 0, 0.09154115, 0, -0.07759006, 1.6978834, 0, 2.4585056)
 
-[node name="AnimationPlayer" parent="Children/boy6" index="1" unique_id=1861546408]
+[node name="AnimationPlayer" parent="Children/boy6" index="1" unique_id=1009959786]
 autoplay = &"sitting2"
 
 [node name="girl" parent="Children" unique_id=1377651213 instance=ExtResource("17_0qgsl")]
 transform = Transform3D(-0.02397038, 0, -0.12573554, 0, 0.12800004, 0, 0.12573554, 0, -0.02397038, 1.8021815, 0, -1.526415)
 
-[node name="AnimationPlayer" parent="Children/girl" index="1" unique_id=1121382874]
+[node name="AnimationPlayer" parent="Children/girl" index="1" unique_id=1116437439]
 autoplay = &"sit"
 
 [node name="girl2" parent="Children" unique_id=1188377276 instance=ExtResource("17_0qgsl")]
 transform = Transform3D(-0.074548475, 0, -0.1040506, 0, 0.128, 0, 0.1040506, 0, -0.074548475, 2.6834445, 0, 0.7887758)
 
-[node name="AnimationPlayer" parent="Children/girl2" index="1" unique_id=1121382874]
+[node name="AnimationPlayer" parent="Children/girl2" index="1" unique_id=1116437439]
 autoplay = &"sit"
 
 [node name="girl3" parent="Children" unique_id=2061690406 instance=ExtResource("17_0qgsl")]
 transform = Transform3D(-0.025247663, 0, -0.12548529, 0, 0.128, 0, 0.12548529, 0, -0.025247663, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Children/girl3" index="1" unique_id=1121382874]
+[node name="AnimationPlayer" parent="Children/girl3" index="1" unique_id=1116437439]
 autoplay = &"sit2"
 
 [node name="girl4" parent="Children" unique_id=243632512 instance=ExtResource("17_0qgsl")]
 transform = Transform3D(0.038111202, 0, -0.12219466, 0, 0.128, 0, 0.12219466, 0, 0.038111202, 1.6634456, 0, -2.5088363)
 
-[node name="AnimationPlayer" parent="Children/girl4" index="1" unique_id=1121382874]
+[node name="AnimationPlayer" parent="Children/girl4" index="1" unique_id=1116437439]
 autoplay = &"sit2"
 
 [node name="girl5" parent="Children" unique_id=1872354984 instance=ExtResource("17_0qgsl")]
 transform = Transform3D(0.005119341, 0, -0.12789759, 0, 0.128, 0, 0.12789759, 0, 0.005119341, 2.7219033, 0, -0.23119271)
 
-[node name="AnimationPlayer" parent="Children/girl5" index="1" unique_id=1121382874]
+[node name="AnimationPlayer" parent="Children/girl5" index="1" unique_id=1116437439]
 autoplay = &"sit2"
 
 [node name="Children2" type="Node3D" parent="." unique_id=1751626477]
@@ -549,7 +552,7 @@ autoplay = &"sit2"
 [node name="child" parent="Children2" unique_id=574350724 instance=ExtResource("14_typg4")]
 transform = Transform3D(-0.031008761, 0, -1.0995629, 0, 1.1, 0, 1.0995629, 0, -0.031008761, -0.073, -0.031, 1.311)
 
-[node name="Skeleton3D" parent="Children2/child/Armature" parent_id_path=PackedInt32Array(574350724, 1237315713) index="0" unique_id=1346713899]
+[node name="Skeleton3D" parent="Children2/child/Armature" parent_id_path=PackedInt32Array(574350724, 999814733) index="0" unique_id=550941963]
 bones/0/position = Vector3(-0.009453148, 0.009779066, -6.016523)
 bones/0/rotation = Quaternion(-0.6354075, -0.027320374, -0.012777446, 0.77158785)
 bones/1/rotation = Quaternion(-0.11080412, -0.12220497, 0.98369884, 0.07158913)
@@ -604,13 +607,13 @@ bones/61/rotation = Quaternion(0.32161725, 0.17929712, -0.33063206, 0.8689635)
 bones/62/rotation = Quaternion(-0.02948769, 0.01695022, 0.21920954, 0.9750848)
 bones/63/rotation = Quaternion(-0.004673507, 0.0024366858, -0.012560563, 0.9999073)
 
-[node name="AnimationPlayer" parent="Children2/child" index="1" unique_id=1126145028]
+[node name="AnimationPlayer" parent="Children2/child" index="1" unique_id=1322870470]
 autoplay = &"stand_to_sit"
 
 [node name="boy2" parent="Children2" unique_id=2068180177 instance=ExtResource("16_p1eey")]
 transform = Transform3D(0.017846437, 0, -0.11866552, 0, 0.12, 0, 0.11866552, 0, 0.017846437, -0.152, 0.085, 2.661)
 
-[node name="Skeleton3D" parent="Children2/boy2/Armature" parent_id_path=PackedInt32Array(2068180177, 1689843886) index="0" unique_id=1628774309]
+[node name="Skeleton3D" parent="Children2/boy2/Armature" parent_id_path=PackedInt32Array(2068180177, 1666936860) index="0" unique_id=2010365714]
 bones/0/position = Vector3(0.2907206, -0.031170845, -56.605618)
 bones/0/rotation = Quaternion(-0.72782123, -0.053556055, 0.012242788, 0.6835629)
 bones/1/rotation = Quaternion(0.13472474, 0.108079314, 0.98230314, -0.07244731)
@@ -679,13 +682,13 @@ bones/62/rotation = Quaternion(-0.1120786, -0.063876525, 0.35757336, 0.9249322)
 bones/63/position = Vector3(0.10733724, 2.2298682, -1.0867968e-06)
 bones/63/rotation = Quaternion(-0.053804368, 0.07866968, 0.02932267, 0.99501574)
 
-[node name="AnimationPlayer" parent="Children2/boy2" index="1" unique_id=1861546408]
+[node name="AnimationPlayer" parent="Children2/boy2" index="1" unique_id=1009959786]
 autoplay = &"stand_to_sit"
 
 [node name="child2" parent="Children2" unique_id=17333557 instance=ExtResource("14_typg4")]
 transform = Transform3D(-4.8082526e-08, 0, -1.1, 0, 1.1, 0, 1.1, 0, -4.8082526e-08, 3.0862494, 0.0472354, -1.3915985)
 
-[node name="Skeleton3D" parent="Children2/child2/Armature" parent_id_path=PackedInt32Array(17333557, 1237315713) index="0" unique_id=1346713899]
+[node name="Skeleton3D" parent="Children2/child2/Armature" parent_id_path=PackedInt32Array(17333557, 999814733) index="0" unique_id=550941963]
 bones/0/position = Vector3(0.009623944, -2.3172166, -4.120472)
 bones/0/rotation = Quaternion(-0.76293457, 0.0040553, 0.02108901, 0.6461189)
 bones/1/rotation = Quaternion(0.05661905, 0.678629, 0.72649133, -0.09201799)
@@ -740,19 +743,19 @@ bones/61/rotation = Quaternion(0.09866661, -0.1333592, -0.36878163, 0.914593)
 bones/62/rotation = Quaternion(0.21607186, -0.058878873, 0.25964168, 0.93937874)
 bones/63/rotation = Quaternion(0.17957707, 0.121272154, 0.046433408, 0.97513545)
 
-[node name="AnimationPlayer" parent="Children2/child2" index="1" unique_id=1126145028]
+[node name="AnimationPlayer" parent="Children2/child2" index="1" unique_id=1322870470]
 autoplay = &"stand_to_sit"
 
 [node name="girl" parent="Children2" unique_id=169447650 instance=ExtResource("17_0qgsl")]
 transform = Transform3D(-0.023970379, 0, -0.12573552, 0, 0.12800005, 0, 0.12573552, 0, -0.023970379, 1.8021815, 0, -1.5264149)
 
-[node name="AnimationPlayer" parent="Children2/girl" index="1" unique_id=1121382874]
+[node name="AnimationPlayer" parent="Children2/girl" index="1" unique_id=1116437439]
 autoplay = &"sit"
 
 [node name="child3" parent="Children2" unique_id=1279190862 instance=ExtResource("14_typg4")]
 transform = Transform3D(-0.007189867, 0, -1.0999765, 0, 1.1, 0, 1.0999765, 0, -0.007189867, -0.073, -0.031, -1.389)
 
-[node name="Skeleton3D" parent="Children2/child3/Armature" parent_id_path=PackedInt32Array(1279190862, 1237315713) index="0" unique_id=1346713899]
+[node name="Skeleton3D" parent="Children2/child3/Armature" parent_id_path=PackedInt32Array(1279190862, 999814733) index="0" unique_id=550941963]
 bones/0/position = Vector3(0.009623944, -2.3172166, -4.120472)
 bones/0/rotation = Quaternion(-0.76293457, 0.0040553, 0.02108901, 0.6461189)
 bones/1/rotation = Quaternion(0.05661905, 0.678629, 0.72649133, -0.09201799)
@@ -807,13 +810,13 @@ bones/61/rotation = Quaternion(0.09866661, -0.1333592, -0.36878163, 0.914593)
 bones/62/rotation = Quaternion(0.21607186, -0.058878873, 0.25964168, 0.93937874)
 bones/63/rotation = Quaternion(0.17957707, 0.121272154, 0.046433408, 0.97513545)
 
-[node name="AnimationPlayer" parent="Children2/child3" index="1" unique_id=1126145028]
+[node name="AnimationPlayer" parent="Children2/child3" index="1" unique_id=1322870470]
 autoplay = &"stand_to_sit"
 
 [node name="boy3" parent="Children2" unique_id=1793119394 instance=ExtResource("16_p1eey")]
 transform = Transform3D(-0.011807534, 0, -0.11941768, 0, 0.12000003, 0, 0.11941768, 0, -0.011807534, -0.10357027, 0.04096629, -2.739)
 
-[node name="Skeleton3D" parent="Children2/boy3/Armature" parent_id_path=PackedInt32Array(1793119394, 1689843886) index="0" unique_id=1628774309]
+[node name="Skeleton3D" parent="Children2/boy3/Armature" parent_id_path=PackedInt32Array(1793119394, 1666936860) index="0" unique_id=2010365714]
 bones/0/position = Vector3(0.2907206, -0.031170845, -56.605618)
 bones/0/rotation = Quaternion(-0.72782123, -0.053556055, 0.012242788, 0.6835629)
 bones/1/rotation = Quaternion(0.13472474, 0.108079314, 0.98230314, -0.07244731)
@@ -882,13 +885,13 @@ bones/62/rotation = Quaternion(-0.1120786, -0.063876525, 0.35757336, 0.9249322)
 bones/63/position = Vector3(0.10733724, 2.2298682, -1.0867968e-06)
 bones/63/rotation = Quaternion(-0.053804368, 0.07866968, 0.02932267, 0.99501574)
 
-[node name="AnimationPlayer" parent="Children2/boy3" index="1" unique_id=1861546408]
+[node name="AnimationPlayer" parent="Children2/boy3" index="1" unique_id=1009959786]
 autoplay = &"stand_to_sit"
 
 [node name="child4" parent="Children2" unique_id=962064848 instance=ExtResource("14_typg4")]
 transform = Transform3D(-4.8082523e-08, 0, -1.0999999, 0, 1.1, 0, 1.0999999, 0, -4.8082523e-08, 3.0862494, 0.015830278, -2.733715)
 
-[node name="Skeleton3D" parent="Children2/child4/Armature" parent_id_path=PackedInt32Array(962064848, 1237315713) index="0" unique_id=1346713899]
+[node name="Skeleton3D" parent="Children2/child4/Armature" parent_id_path=PackedInt32Array(962064848, 999814733) index="0" unique_id=550941963]
 bones/0/position = Vector3(0.009623944, -2.3172166, -4.120472)
 bones/0/rotation = Quaternion(-0.76293457, 0.0040553, 0.02108901, 0.6461189)
 bones/1/rotation = Quaternion(0.05661905, 0.678629, 0.72649133, -0.09201799)
@@ -943,13 +946,13 @@ bones/61/rotation = Quaternion(0.09866661, -0.1333592, -0.36878163, 0.914593)
 bones/62/rotation = Quaternion(0.21607186, -0.058878873, 0.25964168, 0.93937874)
 bones/63/rotation = Quaternion(0.17957707, 0.121272154, 0.046433408, 0.97513545)
 
-[node name="AnimationPlayer" parent="Children2/child4" index="1" unique_id=1126145028]
+[node name="AnimationPlayer" parent="Children2/child4" index="1" unique_id=1322870470]
 autoplay = &"stand_to_sit"
 
 [node name="child5" parent="Children2" unique_id=1342527089 instance=ExtResource("14_typg4")]
 transform = Transform3D(0.28382158, 0, -1.0627537, 0, 1.1, 0, 1.0627537, 0, 0.28382158, 1.4961809, 0.0056896806, 2.6611242)
 
-[node name="Skeleton3D" parent="Children2/child5/Armature" parent_id_path=PackedInt32Array(1342527089, 1237315713) index="0" unique_id=1346713899]
+[node name="Skeleton3D" parent="Children2/child5/Armature" parent_id_path=PackedInt32Array(1342527089, 999814733) index="0" unique_id=550941963]
 bones/0/position = Vector3(0.009623944, -2.3172166, -4.120472)
 bones/0/rotation = Quaternion(-0.76293457, 0.0040553, 0.02108901, 0.6461189)
 bones/1/rotation = Quaternion(0.05661905, 0.678629, 0.72649133, -0.09201799)
@@ -1004,13 +1007,13 @@ bones/61/rotation = Quaternion(0.09866661, -0.1333592, -0.36878163, 0.914593)
 bones/62/rotation = Quaternion(0.21607186, -0.058878873, 0.25964168, 0.93937874)
 bones/63/rotation = Quaternion(0.17957707, 0.121272154, 0.046433408, 0.97513545)
 
-[node name="AnimationPlayer" parent="Children2/child5" index="1" unique_id=1126145028]
+[node name="AnimationPlayer" parent="Children2/child5" index="1" unique_id=1322870470]
 autoplay = &"stand_to_sit"
 
 [node name="girl2" parent="Children2" unique_id=277904922 instance=ExtResource("17_0qgsl")]
 transform = Transform3D(-5.5950578e-09, 0, -0.128, 0, 0.128, 0, 0.128, 0, -5.5950578e-09, 1.4382542, 0.12764356, 1.2878544)
 
-[node name="Skeleton3D" parent="Children2/girl2/Armature" parent_id_path=PackedInt32Array(277904922, 753845720) index="0" unique_id=128808332]
+[node name="Skeleton3D" parent="Children2/girl2/Armature" parent_id_path=PackedInt32Array(277904922, 1179489405) index="0" unique_id=376910670]
 bones/0/position = Vector3(0.19667533, -24.787495, -28.467655)
 bones/0/rotation = Quaternion(-0.76293457, 0.0040553, 0.021089014, 0.6461189)
 bones/1/rotation = Quaternion(0.06761686, 0.6861213, 0.7199135, -0.0799383)
@@ -1070,13 +1073,13 @@ bones/61/rotation = Quaternion(0.10936503, -0.1318635, -0.34074226, 0.9244166)
 bones/62/rotation = Quaternion(0.21384741, -0.05826433, 0.2597801, 0.93988764)
 bones/63/rotation = Quaternion(0.111206226, 0.124212615, 0.03787243, 0.9852767)
 
-[node name="AnimationPlayer" parent="Children2/girl2" index="1" unique_id=1121382874]
+[node name="AnimationPlayer" parent="Children2/girl2" index="1" unique_id=1116437439]
 autoplay = &"stand_to_set"
 
 [node name="boy4" parent="Children2" unique_id=1668273886 instance=ExtResource("16_p1eey")]
 transform = Transform3D(-5.2453664e-09, 0, -0.12, 0, 0.12, 0, 0.12, 0, -5.2453664e-09, 1.4451706, 0.07348755, -1.3836002)
 
-[node name="Skeleton3D" parent="Children2/boy4/Armature" parent_id_path=PackedInt32Array(1668273886, 1689843886) index="0" unique_id=1628774309]
+[node name="Skeleton3D" parent="Children2/boy4/Armature" parent_id_path=PackedInt32Array(1668273886, 1666936860) index="0" unique_id=2010365714]
 bones/0/position = Vector3(0.21124397, -24.531235, -33.188316)
 bones/0/rotation = Quaternion(-0.76293457, 0.0040553, 0.021089014, 0.6461189)
 bones/1/rotation = Quaternion(0.06326915, 0.6869635, 0.71892935, -0.084963165)
@@ -1145,13 +1148,13 @@ bones/62/rotation = Quaternion(0.18224283, -0.04952945, 0.2615864, 0.94652367)
 bones/63/position = Vector3(0.10733724, 2.2298682, -1.0867968e-06)
 bones/63/rotation = Quaternion(0.21900547, 0.119288325, 0.051317185, 0.9670437)
 
-[node name="AnimationPlayer" parent="Children2/boy4" index="1" unique_id=1861546408]
+[node name="AnimationPlayer" parent="Children2/boy4" index="1" unique_id=1009959786]
 autoplay = &"sitting2"
 
 [node name="girl3" parent="Children2" unique_id=1415220656 instance=ExtResource("17_0qgsl")]
 transform = Transform3D(-5.5950578e-09, 0, -0.128, 0, 0.128, 0, 0.128, 0, -5.5950578e-09, 1.4258497, 0.08980253, -2.6916256)
 
-[node name="Skeleton3D" parent="Children2/girl3/Armature" parent_id_path=PackedInt32Array(1415220656, 753845720) index="0" unique_id=128808332]
+[node name="Skeleton3D" parent="Children2/girl3/Armature" parent_id_path=PackedInt32Array(1415220656, 1179489405) index="0" unique_id=376910670]
 bones/0/position = Vector3(0.19667533, -24.787495, -28.467655)
 bones/0/rotation = Quaternion(-0.76293457, 0.0040553, 0.021089014, 0.6461189)
 bones/1/rotation = Quaternion(0.06761686, 0.6861213, 0.7199135, -0.0799383)
@@ -1211,13 +1214,13 @@ bones/61/rotation = Quaternion(0.10936503, -0.1318635, -0.34074226, 0.9244166)
 bones/62/rotation = Quaternion(0.21384741, -0.05826433, 0.2597801, 0.93988764)
 bones/63/rotation = Quaternion(0.111206226, 0.124212615, 0.03787243, 0.9852767)
 
-[node name="AnimationPlayer" parent="Children2/girl3" index="1" unique_id=1121382874]
+[node name="AnimationPlayer" parent="Children2/girl3" index="1" unique_id=1116437439]
 autoplay = &"stand_to_set"
 
 [node name="boy5" parent="Children2" unique_id=1759317078 instance=ExtResource("16_p1eey")]
 transform = Transform3D(-5.2453664e-09, 0, -0.12, 0, 0.12, 0, 0.12, 0, -5.2453664e-09, 3.0862494, 0.08473438, 2.6611242)
 
-[node name="Skeleton3D" parent="Children2/boy5/Armature" parent_id_path=PackedInt32Array(1759317078, 1689843886) index="0" unique_id=1628774309]
+[node name="Skeleton3D" parent="Children2/boy5/Armature" parent_id_path=PackedInt32Array(1759317078, 1666936860) index="0" unique_id=2010365714]
 bones/0/position = Vector3(0.21124397, -24.531235, -33.188316)
 bones/0/rotation = Quaternion(-0.76293457, 0.0040553, 0.021089014, 0.6461189)
 bones/1/rotation = Quaternion(0.06326915, 0.6869635, 0.71892935, -0.084963165)
@@ -1286,13 +1289,13 @@ bones/62/rotation = Quaternion(0.18224283, -0.04952945, 0.2615864, 0.94652367)
 bones/63/position = Vector3(0.10733724, 2.2298682, -1.0867968e-06)
 bones/63/rotation = Quaternion(0.21900547, 0.119288325, 0.051317185, 0.9670437)
 
-[node name="AnimationPlayer" parent="Children2/boy5" index="1" unique_id=1861546408]
+[node name="AnimationPlayer" parent="Children2/boy5" index="1" unique_id=1009959786]
 autoplay = &"stand_to_sit"
 
 [node name="boy6" parent="Children2" unique_id=1191578660 instance=ExtResource("16_p1eey")]
 transform = Transform3D(-5.2453664e-09, 0, -0.12, 0, 0.12, 0, 0.12, 0, -5.2453664e-09, 3.0862494, 0.08473438, 1.3041892)
 
-[node name="Skeleton3D" parent="Children2/boy6/Armature" parent_id_path=PackedInt32Array(1191578660, 1689843886) index="0" unique_id=1628774309]
+[node name="Skeleton3D" parent="Children2/boy6/Armature" parent_id_path=PackedInt32Array(1191578660, 1666936860) index="0" unique_id=2010365714]
 bones/0/position = Vector3(0.21124397, -24.531235, -33.188316)
 bones/0/rotation = Quaternion(-0.76293457, 0.0040553, 0.021089014, 0.6461189)
 bones/1/rotation = Quaternion(0.06326915, 0.6869635, 0.71892935, -0.084963165)
@@ -1361,13 +1364,13 @@ bones/62/rotation = Quaternion(0.18224283, -0.04952945, 0.2615864, 0.94652367)
 bones/63/position = Vector3(0.10733724, 2.2298682, -1.0867968e-06)
 bones/63/rotation = Quaternion(0.21900547, 0.119288325, 0.051317185, 0.9670437)
 
-[node name="AnimationPlayer" parent="Children2/boy6" index="1" unique_id=1861546408]
+[node name="AnimationPlayer" parent="Children2/boy6" index="1" unique_id=1009959786]
 autoplay = &"stand_to_sit"
 
 [node name="girl4" parent="Children2" unique_id=489797938 instance=ExtResource("17_0qgsl")]
 transform = Transform3D(-5.5950578e-09, 0, -0.128, 0, 0.128, 0, 0.128, 0, -5.5950578e-09, -0.15612414, 0.092953205, -0.049149036)
 
-[node name="Skeleton3D" parent="Children2/girl4/Armature" parent_id_path=PackedInt32Array(489797938, 753845720) index="0" unique_id=128808332]
+[node name="Skeleton3D" parent="Children2/girl4/Armature" parent_id_path=PackedInt32Array(489797938, 1179489405) index="0" unique_id=376910670]
 bones/0/position = Vector3(0.27615196, -0.2874322, -51.884956)
 bones/0/rotation = Quaternion(-0.72782123, -0.053556055, 0.012242788, 0.6835629)
 bones/1/rotation = Quaternion(0.1350954, 0.106608786, 0.98287565, -0.06587361)
@@ -1427,13 +1430,13 @@ bones/61/rotation = Quaternion(0.20459427, -0.053292435, -0.32280788, 0.92254883
 bones/62/rotation = Quaternion(-0.08103213, -0.07581871, 0.35523278, 0.9281676)
 bones/63/rotation = Quaternion(-0.16302468, 0.08141931, 0.020483505, 0.98304343)
 
-[node name="AnimationPlayer" parent="Children2/girl4" index="1" unique_id=1121382874]
+[node name="AnimationPlayer" parent="Children2/girl4" index="1" unique_id=1116437439]
 autoplay = &"stand_to_set"
 
 [node name="girl5" parent="Children2" unique_id=1774717135 instance=ExtResource("17_0qgsl")]
 transform = Transform3D(0.005119341, 0, -0.12789759, 0, 0.128, 0, 0.12789759, 0, 0.005119341, 3.086, 0.085, -0.039)
 
-[node name="Skeleton3D" parent="Children2/girl5/Armature" parent_id_path=PackedInt32Array(1774717135, 753845720) index="0" unique_id=128808332]
+[node name="Skeleton3D" parent="Children2/girl5/Armature" parent_id_path=PackedInt32Array(1774717135, 1179489405) index="0" unique_id=376910670]
 bones/0/position = Vector3(0.19667533, -24.787495, -28.467655)
 bones/0/rotation = Quaternion(-0.76293457, 0.0040553, 0.021089014, 0.6461189)
 bones/1/rotation = Quaternion(0.06761686, 0.6861213, 0.7199135, -0.0799383)
@@ -1493,7 +1496,7 @@ bones/61/rotation = Quaternion(0.10936503, -0.1318635, -0.34074226, 0.9244166)
 bones/62/rotation = Quaternion(0.21384741, -0.05826433, 0.2597801, 0.93988764)
 bones/63/rotation = Quaternion(0.111206226, 0.124212615, 0.03787243, 0.9852767)
 
-[node name="AnimationPlayer" parent="Children2/girl5" index="1" unique_id=1121382874]
+[node name="AnimationPlayer" parent="Children2/girl5" index="1" unique_id=1116437439]
 autoplay = &"stand_to_set"
 
 [node name="teacher" parent="." unique_id=413567451 instance=ExtResource("16_68lq7")]

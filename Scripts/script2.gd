@@ -6,37 +6,99 @@ func _ready() -> void:
 	label.text = ""
 
 func first_subtitles() -> void:
-	label.text = "السلام عليكم ورحمة الله"
+	label.text = "السلام عليكم"
 	await get_tree().create_timer(2).timeout
 	label.text = ""
 	await get_tree().create_timer(4).timeout
-	label.text = "كيف حالكم يا أبطال؟ أتمنى أن تكونوا بخير"
+	label.text = "ندري إن عندكم أحلام كبيرة"
+	await get_tree().create_timer(3).timeout
+	label.text = "لكن أبسط أمنياتكم إنكم تدرسون في صف يحميكم"
 	await get_tree().create_timer(4).timeout
-	label.text = "لقد جئناكم اليوم بخبر سعيد!"
-	await get_tree().create_timer(3).timeout
-	label.text = "لقد قام أحد المتبرعين الكرام"
+	label.text = "من حرّ الصيف وبرد الشتا"
 	await get_tree().create_timer(2.5).timeout
-	label.text = "بالمساهمة في بناء مدرسة جديدة لكم"
+	label.text = "وفي مكان تحسّون فيه بالراحة والأمان"
 	await get_tree().create_timer(3).timeout
-	label.text = "لتكون مكاناً آمناً وجميلاً تتعلمون فيه وتحققون أحلامكم."
+	label.text = "واليوم، يايين نفرّح قلوبكم ونبشّركم"
+	await get_tree().create_timer(4).timeout
+	label.text = "أهل الخير سمعوا عن معاناتكم"
+	await get_tree().create_timer(4).timeout
+	label.text = "وآمنوا بأحلامكم"
+	await get_tree().create_timer(2).timeout
+	label.text = "وحبّوا يكونون جزء من مستقبلكم"
+	await get_tree().create_timer(2).timeout
+	label.text = "وتبرّعوا ببناء مدرسة يديدة لكم"
+	await get_tree().create_timer(3).timeout
+	label.text = "من صفوف متهالكة وظروف صعبة"
+	await get_tree().create_timer(3).timeout
+	label.text = "إلى مدرسة جميلة وآمنة"
+	await get_tree().create_timer(2.5).timeout
+	label.text = "تليق فيكم وبأحلامكم"
+	await get_tree().create_timer(2).timeout
+	label.text = "تتعلّمون فيها براحة"
+	await get_tree().create_timer(2).timeout
+	label.text = "وتكبر فيها طموحاتكم"
+	await get_tree().create_timer(2).timeout
+	label.text = "وتخطون فيها أولى خطواتكم نحو مستقبل أجمل"
+	await get_tree().create_timer(5.5).timeout
+	label.text = ""
+
+func first_subtitles_english() -> void:
+	label.text = "Peace be upon you"
+	await get_tree().create_timer(2).timeout
+	label.text = ""
+	await get_tree().create_timer(4).timeout
+	label.text = "We know you have big dreams"
+	await get_tree().create_timer(3).timeout
+	label.text = "yet your simplest wish is to study in a classroom that shelters you"
+	await get_tree().create_timer(5).timeout
+	label.text = "from the summer heat and winter cold"
+	await get_tree().create_timer(2.5).timeout
+	label.text = "in a place where you feel\ncomfortable and safe"
+	await get_tree().create_timer(3).timeout
+	label.text = "Today, we’re here to bring joy to your hearts and\nshare some wonderful news"
+	await get_tree().create_timer(5.5).timeout
+	label.text = "kindness has found its way to you"
+	await get_tree().create_timer(5.5).timeout
+	label.text = "Generous donors heard about your struggles\nbelieved in your dreams"
+	await get_tree().create_timer(5.5).timeout
+	label.text = "and wanted to be part of your future"
+	await get_tree().create_timer(5.5).timeout
+	label.text = "They have donated to build a new school for you"
+	await get_tree().create_timer(5.5).timeout
+	label.text = "From deteriorating classrooms and difficult conditions"
+	await get_tree().create_timer(5.5).timeout
+	label.text = "to a beautiful, safe school that you and your dreams deserve"
+	await get_tree().create_timer(5.5).timeout
+	label.text = "A place where you can learn comfortably"
+	await get_tree().create_timer(5.5).timeout
+	label.text = "nurture your ambitions"
+	await get_tree().create_timer(5.5).timeout
+	label.text = "and take your first steps towards a brighter future"
 	await get_tree().create_timer(5.5).timeout
 	label.text = ""
 
 func second_subtitles() -> void:
-	label.text = "من مدرسة متهالكة"
-	await get_tree().create_timer(2).timeout
-	label.text = "إلى مستقبل مليء بالأمل"
+	label.text = "لا يزال هناك الكثير من الأطفال"
+	await get_tree().create_timer(2.7).timeout
+	label.text = "الذين يواجهون ظروفاً قاسية في سبيل التعلّم"
+	await get_tree().create_timer(4.3).timeout
+	label.text = "وينتظرون فرصة لتحقيق أحلامهم"
+	await get_tree().create_timer(4).timeout
+	label.text = "ساهم في بناء مدرسة"
 	await get_tree().create_timer(2.5).timeout
-	label.text = "قد تبني مدرسة"
-	await get_tree().create_timer(1.5).timeout
-	label.text = "لكنك في الحقيقة تبني أجيالاً"
+	label.text = "وكن سبباً في بناء مستقبل"
 	await get_tree().create_timer(3).timeout
-	label.text = "ساهم في توفير بيئة تعليمية آمنة ومناسبة للأطفال"
-	await get_tree().create_timer(5).timeout
-	label.text = "وكن سبباً في صناعة مستقبل أفضل"
-	await get_tree().create_timer(3).timeout
-	label.text = "جمعية دبي الخيرية"
+	label.text = ""
+
+func second_subtitles_english() -> void:
+	label.text = "Many children still face harsh conditions"
 	await get_tree().create_timer(2).timeout
-	label.text = "شكراً لكل من ساهم في بناء الأمل"
+	label.text = "in their pursuit of education"
+	await get_tree().create_timer(2.5).timeout
+	label.text = "waiting for an opportunity to fulfil their dreams"
+	await get_tree().create_timer(1.5).timeout
+	label.text = "Help build a school..."
+	await get_tree().create_timer(3).timeout
+	label.text = "and be part of building a brighter future"
 	await get_tree().create_timer(3).timeout
 	label.text = ""

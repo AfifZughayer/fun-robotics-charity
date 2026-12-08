@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cb7r00lnh4er1"]
 
-[ext_resource type="Script" uid="uid://bcgdief57ujtd" path="res://Scripts/xr_init.gd" id="1_35wev"]
+[ext_resource type="Script" uid="uid://177gygw2xqqu" path="res://addons/godot-xr-tools/staging/scene_base.gd" id="1_0vjd5"]
 [ext_resource type="Texture2D" uid="uid://deefhexqcsudf" path="res://Models/living_room/qwantani_noon_puresky_4k.exr" id="1_v6a8r"]
 [ext_resource type="PackedScene" uid="uid://di1d31a3bbp14" path="res://Models/desert/desert.blend" id="2_5mqsm"]
 [ext_resource type="Script" uid="uid://bh8slek1nc58h" path="res://Scripts/driver_3.gd" id="2_tm534"]
@@ -51,15 +51,15 @@ size = Vector3(0.5, 0.1, 0.1)
 [sub_resource type="SphereShape3D" id="SphereShape3D_eri4c"]
 radius = 0.16281949
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_x10go"]
-radius = 0.21047898
-
 [sub_resource type="Curve3D" id="Curve3D_0vjd5"]
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0, 0, 0, 2.4277155, -0.1282959, -14.817371, 0, 0, 0, 0, 0, 0, 4.11446, 0.006225586, -14.71731, 0, 0, 0, 0, 0, 0, 5.7154384, 0.16333008, -14.845961, 0, 0, 0, 0, 0, 0, 7.999246, 0.30529785, -14.8778515, 0, 0, 0, 0, 0, 0, 10.046751, 0.31933594, -14.750414, 0, 0, 0, 0, 0, 0, 12.538679, 0.26135254, -14.54217, 0, 0, 0, 0, 0, 0, 15.040207, 0.21179199, -14.627937, 0, 0, 0, 0, 0, 0, 16.998547, 0.19445801, -14.627937, 0, 0, 0, 0, 0, 0, 19.209215, 0.17797852, -14.650839, 0, 0, 0, 0, 0, 0, 21.757341, 0.13183594, -14.634989, 0, 0, 0, 0, 0, 0, 24.690191, -0.0748291, -14.670307, 0, 0, 0, 0, 0, 0, 27.566069, -0.2130127, -14.697037, 0, 0, 0, 0, 0, 0, 30.512339, -0.12158203, -14.638283, 0, 0, 0, 0, 0, 0, 34.7277, 0.18005371, -14.461681, 0, 0, 0, 0, 0, 0, 37.99037, 0.23095703, -14.66604, 0, 0, 0, 0, 0, 0, 39.916115, 0.12207031, -14.69409, 0, 0, 0, 0, 0, 0, 42.2752, -0.008178711, -14.489939, 0, 0, 0, 0, 0, 0, 44.15793, -0.056274414, -14.081636, 0, 0, 0, 0, 0, 0, 45.81382, -0.05114746, -13.5826, 0, 0, 0, 0, 0, 0, 48.014122, -0.0107421875, -13.33308),
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 20
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_x10go"]
+radius = 0.21047898
 
 [sub_resource type="Curve" id="Curve_q3ayf"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.49999997, 0), 0.0, 0.0, 0, 0]
@@ -146,31 +146,7 @@ height = 40.787
 radius = 9.591
 
 [node name="Exp3" type="Node3D" unique_id=141275433]
-script = ExtResource("1_35wev")
-
-[node name="Driver" type="Node3D" parent="." unique_id=994632265 node_paths=PackedStringArray("handle1", "handle2", "handle3", "old_handle", "hand", "waypoint", "audio", "player", "rep", "guy", "well", "follow", "area", "anim", "guy_anim", "sub", "waters")]
-script = ExtResource("2_tm534")
-handle1 = NodePath("../wudu/wuduk_pCube2_wuduk_blinn1_0/PickableObject")
-handle2 = NodePath("../wudu/wuduk_pCube2_wuduk_pasted__blinn1_0/PickableObject")
-handle3 = NodePath("../wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0/PickableObject")
-old_handle = NodePath("../old_water_pump/PickableObject")
-hand = NodePath("../rep/Hand")
-waypoint = NodePath("../rep/Hand/Waypoint")
-audio = NodePath("../AudioStreamPlayer")
-player = NodePath("../XROrigin3D")
-rep = NodePath("../rep")
-guy = NodePath("../Path3D/PathFollow3D/man1")
-well = NodePath("../water_pump")
-follow = NodePath("../Path3D/PathFollow3D")
-area = NodePath("../Area3D")
-anim = NodePath("../rep/AnimationPlayer")
-guy_anim = NodePath("../Path3D/PathFollow3D/man1/AnimationPlayer")
-sub = NodePath("../XROrigin3D/XRCamera3D/Subtitles")
-waters = NodePath("../wudu/water")
-
-[node name="Subtitles" type="Node3D" parent="." unique_id=1220455866 node_paths=PackedStringArray("label")]
-script = ExtResource("3_keyt3")
-label = NodePath("../XROrigin3D/XRCamera3D/Subtitles")
+script = ExtResource("1_0vjd5")
 
 [node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("3_vocv2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7057706, 0)
@@ -179,7 +155,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7057706, 0)
 process_mode = 4
 
 [node name="MovementDirect" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(907830045, 108358260) index="3" unique_id=1071974098 instance=ExtResource("4_0x7vk")]
-max_speed = 2.0
+strafe = true
 
 [node name="Collision" parent="XROrigin3D/RightHand" parent_id_path=PackedInt32Array(907830045, 1769851802) index="0" unique_id=441989974]
 process_mode = 4
@@ -187,6 +163,30 @@ process_mode = 4
 [node name="PlayerBody" parent="XROrigin3D" unique_id=172787250 instance=ExtResource("6_ruyl2")]
 push_rigid_bodies = false
 physics = SubResource("Resource_xx7io")
+
+[node name="Driver" type="Node3D" parent="." unique_id=994632265 node_paths=PackedStringArray("handle1", "handle2", "handle3", "old_handle", "hand", "waypoint", "audio", "player", "rep", "guy", "well", "follow", "area", "anim", "guy_anim", "sub", "waters")]
+script = ExtResource("2_tm534")
+handle1 = NodePath("../wudu/wuduk_pCube2_wuduk_blinn1_0/PickableObject")
+handle2 = NodePath("../wudu/wuduk_pCube2_wuduk_pasted__blinn1_0/PickableObject")
+handle3 = NodePath("../wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0/PickableObject")
+old_handle = NodePath("../old_water_pump/PickableObject")
+hand = NodePath("../Path3D/PathFollow3D/rep/Hand")
+waypoint = NodePath("../Path3D/PathFollow3D/rep/Hand/Waypoint")
+audio = NodePath("../AudioStreamPlayer")
+player = NodePath("../XROrigin3D")
+rep = NodePath("../Path3D/PathFollow3D/rep")
+guy = NodePath("../Path3D/PathFollow3D/man1")
+well = NodePath("../water_pump")
+follow = NodePath("../Path3D/PathFollow3D")
+area = NodePath("../Area3D")
+anim = NodePath("../Path3D/PathFollow3D/rep/AnimationPlayer")
+guy_anim = NodePath("../Path3D/PathFollow3D/man1/AnimationPlayer")
+sub = NodePath("../XROrigin3D/XRCamera3D/Subtitles")
+waters = NodePath("../wudu/water")
+
+[node name="Subtitles" type="Node3D" parent="." unique_id=1220455866 node_paths=PackedStringArray("label")]
+script = ExtResource("3_keyt3")
+label = NodePath("../XROrigin3D/XRCamera3D/Subtitles")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=557288371]
 transform = Transform3D(-0.86602545, -0.39168316, -0.31078035, 0, -0.6215606, 0.7833661, -0.5000001, 0.67841494, 0.5382872, -10.204465, 11.783095, 17.674646)
@@ -227,108 +227,51 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35377368, 0, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D2/InteractableHinge/Node3D/InteractableHandle" unique_id=1937066490]
 shape = SubResource("SphereShape3D_eri4c")
 
-[node name="rep" parent="." unique_id=823781163 instance=ExtResource("12_bhjj4")]
-transform = Transform3D(-0.45923665, 0.08616109, 0.9958288, 1.1958519e-15, 1.0958967, -0.09482045, -0.99954987, -0.039586138, -0.45752695, 0.033222914, -0.26639438, -12.672371)
-visible = false
+[node name="Path3D" type="Path3D" parent="." unique_id=1914439428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6376209, 0, -1.1558957)
+curve = SubResource("Curve3D_0vjd5")
 
-[node name="AvatarRoot_002" parent="rep" index="0" unique_id=89876734]
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=917030027]
+transform = Transform3D(-0.059217937, -0.079220995, -0.9950947, 0, 0.9968357, -0.07936094, 0.998242, -0.004699566, -0.059031233, 2.4277155, -0.1282959, -14.817371)
+loop = false
+
+[node name="man1" parent="Path3D/PathFollow3D" unique_id=404487643 instance=ExtResource("20_385hs")]
+transform = Transform3D(0.8594259, 4.015863e-07, 0.6865763, -0.059183605, 1.0959055, 0.07408277, -0.68402076, -0.094820656, 0.856227, 0, 0, 0)
+
+[node name="AnimationPlayer" parent="Path3D/PathFollow3D/man1" index="1" unique_id=1874654466]
+autoplay = &"sad"
+
+[node name="rep" parent="Path3D/PathFollow3D" unique_id=823781163 instance=ExtResource("12_bhjj4")]
+transform = Transform3D(1.0656081, -0.023524404, -0.27190143, 0.021659303, 1.0997411, -0.010268644, 0.27205753, 0.004591159, 1.0658166, 2.09241, -0.10697836, -0.4960692)
+
+[node name="AvatarRoot_002" parent="Path3D/PathFollow3D/rep" index="0" unique_id=147427662]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 
-[node name="Skeleton3D" parent="rep/AvatarRoot_002" index="0" unique_id=1931069190]
-bones/0/position = Vector3(-0.0011405067, -0.014117176, -0.9573138)
-bones/0/rotation = Quaternion(-0.7276225, -0.056173332, 0.009670218, 0.68360555)
-bones/1/rotation = Quaternion(0.13332039, 0.09747379, 0.98284155, -0.082140654)
-bones/2/rotation = Quaternion(-0.15864548, -0.017596446, 0.028200053, 0.986776)
-bones/3/rotation = Quaternion(0.57105, -0.20452179, 0.0725498, 0.7917129)
-bones/4/rotation = Quaternion(0.15708944, -0.0041741068, -0.05022879, 0.9862975)
-bones/11/rotation = Quaternion(-0.091017015, 0.017682372, 0.99530125, -0.027905446)
-bones/12/rotation = Quaternion(-0.12724213, 0.08445422, -0.020160424, 0.988064)
-bones/13/rotation = Quaternion(0.6138796, 0.19874284, -0.09817354, 0.75763786)
-bones/14/rotation = Quaternion(0.1759495, 0.011423931, 0.05188317, 0.98296463)
-bones/21/rotation = Quaternion(0.037773367, 0.013000452, 0.02572786, 0.9988705)
-bones/22/rotation = Quaternion(-0.072739504, 0.001931509, 0.013735081, 0.9972546)
-bones/23/rotation = Quaternion(0.022954835, 0.00115861, 0.013890651, 0.9996394)
-bones/24/rotation = Quaternion(0.6868598, 0.34108552, -0.37439388, 0.52126145)
-bones/25/rotation = Quaternion(0.5979281, 0.091984704, 0.0030090513, 0.79624856)
-bones/26/rotation = Quaternion(-0.005090229, 0.0015167687, 0.06682248, 0.99775076)
-bones/39/rotation = Quaternion(0.06180427, -0.278188, 0.026858974, 0.95815986)
-bones/40/rotation = Quaternion(0.054565117, -0.0012058641, 0.013059777, 0.99842405)
-bones/41/rotation = Quaternion(0.15393235, -0.00045705348, -0.03252308, 0.98754597)
-bones/42/rotation = Quaternion(0.060627993, 0.0034083626, 0.0048291716, 0.99814296)
-bones/49/rotation = Quaternion(0.1180175, -0.0030915663, -0.026839692, 0.99264395)
-bones/50/rotation = Quaternion(0.15133038, -0.00050928956, -0.010958009, 0.9884224)
-bones/51/rotation = Quaternion(0.16510905, -0.0014512573, -0.013993169, 0.98617506)
-bones/58/rotation = Quaternion(0.21373829, 0.0051206504, -0.048714302, 0.9756621)
-bones/59/rotation = Quaternion(0.16243152, 0.0046899817, -0.010552213, 0.9866523)
-bones/60/rotation = Quaternion(0.13439621, -1.5432715e-05, -0.0036129353, 0.99092114)
-bones/67/rotation = Quaternion(0.16588962, -0.004215565, -0.029444797, 0.9856956)
-bones/68/rotation = Quaternion(0.17346054, 0.001735206, -0.019349357, 0.98464924)
-bones/69/rotation = Quaternion(0.1658224, -0.0027209837, -0.011073531, 0.9860897)
-bones/76/rotation = Quaternion(0.11111557, 0.2639212, 0.2537822, 0.92390126)
-bones/77/rotation = Quaternion(-0.015977029, -0.11701555, -0.27812847, 0.9532559)
-bones/78/rotation = Quaternion(-0.12467422, -0.109962605, 0.0014151855, 0.98608446)
-bones/85/rotation = Quaternion(0.049076967, -0.0013552486, 0.0037923527, 0.99878687)
-bones/86/rotation = Quaternion(0.10991653, -0.0013386921, 0.0041712285, 0.99393123)
-bones/88/rotation = Quaternion(-0.1751773, 0.013560445, -0.0054231538, 0.9844286)
-bones/107/rotation = Quaternion(0.68837315, -0.34276628, 0.39513257, 0.5025175)
-bones/108/rotation = Quaternion(0.53358006, -0.18166225, -0.029831603, 0.82547027)
-bones/109/rotation = Quaternion(-0.0040448913, -0.001667564, -0.1125109, 0.9936409)
-bones/122/rotation = Quaternion(0.12604192, 0.1678901, -0.013399382, 0.9776231)
-bones/123/rotation = Quaternion(-0.005667749, 0.000129901, -0.015572284, 0.99986273)
-bones/124/rotation = Quaternion(0.15418868, 0.0004035355, 0.029307017, 0.9876066)
-bones/125/rotation = Quaternion(0.060744774, -0.0034209813, -0.0063236486, 0.99812746)
-bones/132/rotation = Quaternion(0.05860796, 0.0046731513, 0.017812021, 0.99811125)
-bones/133/rotation = Quaternion(0.15156522, 0.0010257364, 0.012540829, 0.98836726)
-bones/134/rotation = Quaternion(0.16537365, 0.001470861, 0.010559576, 0.9861734)
-bones/141/rotation = Quaternion(0.15564002, -0.0028821111, 0.042918973, 0.98687685)
-bones/142/rotation = Quaternion(0.16259934, -0.004713281, 0.0073217587, 0.9866538)
-bones/143/rotation = Quaternion(0.13454215, -8.475571e-05, 0.00052943884, 0.9909077)
-bones/150/rotation = Quaternion(0.10698652, 0.005405725, 0.024199514, 0.9939513)
-bones/151/rotation = Quaternion(0.17373002, -0.0016043328, 0.015504702, 0.98467)
-bones/152/rotation = Quaternion(0.16605894, 0.0026338366, 0.007775657, 0.98608166)
-bones/159/rotation = Quaternion(0.05906157, -0.270877, -0.25825202, 0.9254423)
-bones/160/rotation = Quaternion(-0.0002378812, 0.12515986, 0.31133252, 0.9420229)
-bones/161/rotation = Quaternion(-0.1583922, 0.10901586, 0.0045142183, 0.9813293)
-
-[node name="AnimationPlayer" parent="rep" index="1" unique_id=1307021430]
+[node name="AnimationPlayer" parent="Path3D/PathFollow3D/rep" index="1" unique_id=353214568]
 autoplay = &"idle"
 
-[node name="Hand" parent="rep" unique_id=1591483897 instance=ExtResource("12_i3q0e")]
+[node name="Hand" parent="Path3D/PathFollow3D/rep" unique_id=1591483897 instance=ExtResource("12_i3q0e")]
 transform = Transform3D(1, 0, 0, 0, 1.0000012, 0, 0, 0, 1, 0.014717817, 0.99553466, 0.6667447)
 gravity_scale = 0.0
 sleeping = true
 freeze = true
 freeze_mode = 0
 
-[node name="CollisionShape3D" parent="rep/Hand" index="0"]
+[node name="CollisionShape3D" parent="Path3D/PathFollow3D/rep/Hand" index="0"]
 shape = SubResource("SphereShape3D_x10go")
 
-[node name="Waypoint" parent="rep/Hand" unique_id=1763652540 instance=ExtResource("3_i3q0e")]
+[node name="Waypoint" parent="Path3D/PathFollow3D/rep/Hand" unique_id=1763652540 instance=ExtResource("3_i3q0e")]
 transform = Transform3D(1.0000002, 1.3322676e-15, 1.4210855e-14, -1.3322676e-15, 1, 1.4901161e-08, -7.1054274e-15, 7.4505815e-09, 1.0000001, 0, 0, 0)
 
-[node name="Label3D" parent="rep/Hand/Waypoint" index="0" unique_id=1343919545]
+[node name="Label3D" parent="Path3D/PathFollow3D/rep/Hand/Waypoint" index="0" unique_id=1343919545]
 text = "رد السلام"
-
-[node name="Path3D" type="Path3D" parent="." unique_id=1914439428]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6376209, 0, -1.1558957)
-curve = SubResource("Curve3D_0vjd5")
-
-[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=917030027]
-transform = Transform3D(-0.059217937, -0.07922093, -0.9950947, 0, 0.9968348, -0.07936094, 0.998242, -0.0046995617, -0.059031233, 2.4277155, -0.1282959, -14.817371)
-loop = false
-
-[node name="man1" parent="Path3D/PathFollow3D" unique_id=404487643 instance=ExtResource("20_385hs")]
-transform = Transform3D(0.93755656, 4.4703845e-07, 0.7489931, -0.064564005, 1.1955429, 0.08081764, -0.7462053, -0.10344153, 0.9340667, 0, 0, 0)
-
-[node name="AnimationPlayer" parent="Path3D/PathFollow3D/man1" index="1" unique_id=1874654466]
-autoplay = &"sad"
 
 [node name="wudu" parent="." unique_id=1763418399 instance=ExtResource("13_pmcmg")]
 transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, -0.6131352, 1.0362737, -14.782679)
 
-[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 1117605718) index="0" unique_id=1949184625 instance=ExtResource("14_0imeu")]
+[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 412199945) index="0" unique_id=1949184625 instance=ExtResource("14_0imeu")]
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 1117605718) index="1" unique_id=223819561]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 412199945) index="1" unique_id=223819561]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.4130688, -2.685814, 0)
 emitting = false
 amount = 20
@@ -338,7 +281,7 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_vhqxi")
 draw_pass_1 = SubResource("SphereMesh_kkhn0")
 
-[node name="wuduk_pCube2_wuduk_lambert7_0" parent="wudu" index="1" unique_id=1125732286]
+[node name="wuduk_pCube2_wuduk_lambert7_0" parent="wudu" index="1" unique_id=169183338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.766575, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="wudu/wuduk_pCube2_wuduk_lambert7_0" index="0" unique_id=683256735]
@@ -348,9 +291,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.266485, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1303177, -1.0775166, -0.109313965)
 shape = SubResource("BoxShape3D_eri4c")
 
-[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 691960558) index="0" unique_id=686356064 instance=ExtResource("14_0imeu")]
+[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 671512429) index="0" unique_id=686356064 instance=ExtResource("14_0imeu")]
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 691960558) index="1" unique_id=1258857141]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 671512429) index="1" unique_id=1258857141]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.4130688, -2.685814, 0)
 emitting = false
 amount = 20
@@ -360,9 +303,9 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_vhqxi")
 draw_pass_1 = SubResource("SphereMesh_kkhn0")
 
-[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 230894623) index="0" unique_id=1666058959 instance=ExtResource("14_0imeu")]
+[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 74817745) index="0" unique_id=1666058959 instance=ExtResource("14_0imeu")]
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 230894623) index="1" unique_id=403176130]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 74817745) index="1" unique_id=403176130]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.4130688, -2.685814, 0)
 emitting = false
 amount = 20
@@ -499,7 +442,7 @@ autoplay = &"mixamo_com"
 [node name="man3" parent="." unique_id=578294344 instance=ExtResource("22_heplx")]
 transform = Transform3D(1.0749925, 0, -0.5332835, 0, 1.2, 0, 0.5332835, 0, 1.0749925, -7.903517, 0.4360242, -5.341199)
 
-[node name="AnimationPlayer" parent="man3" index="1" unique_id=35580995]
+[node name="AnimationPlayer" parent="man3" index="1" unique_id=644927780]
 autoplay = &"mixamo_com"
 
 [node name="Sketchfab_Scene" parent="." unique_id=1663432874 instance=ExtResource("23_xx7io")]
@@ -521,10 +464,10 @@ volume_db = -5.0
 [editable path="XROrigin3D/new_player"]
 [editable path="desert"]
 [editable path="mosque"]
-[editable path="rep"]
-[editable path="rep/Hand"]
-[editable path="rep/Hand/Waypoint"]
 [editable path="Path3D/PathFollow3D/man1"]
+[editable path="Path3D/PathFollow3D/rep"]
+[editable path="Path3D/PathFollow3D/rep/Hand"]
+[editable path="Path3D/PathFollow3D/rep/Hand/Waypoint"]
 [editable path="wudu"]
 [editable path="wudu/wuduk_pCube2_wuduk_blinn1_0/PickableObject"]
 [editable path="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0/PickableObject"]

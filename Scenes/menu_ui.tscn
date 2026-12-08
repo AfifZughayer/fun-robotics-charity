@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bwfcomat17kfa"]
+
+[ext_resource type="Script" uid="uid://c17a5g033ck1o" path="res://Scripts/menu.gd" id="1_28efy"]
+[ext_resource type="Texture2D" uid="uid://dh82ybkdcpntg" path="res://Sprites/dubai_charity_logo.png" id="2_bhc3w"]
+
+[node name="MenuUI" type="Control" unique_id=1480540248]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_28efy")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=184830182]
+layout_mode = 0
+offset_left = 344.0
+offset_top = 64.0
+offset_right = 802.6666
+offset_bottom = 322.0
+texture = ExtResource("2_bhc3w")
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=923097160]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -508.5
+offset_top = 23.369995
+offset_right = 508.5
+offset_bottom = 149.87
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=443828029]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Experience 1"
+
+[node name="Button2" type="Button" parent="HBoxContainer" unique_id=29510021]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Experience 2"
+
+[node name="Button3" type="Button" parent="HBoxContainer" unique_id=1816609874]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Experience 3"
+
+[node name="CheckButton" type="CheckButton" parent="." unique_id=912608092]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 480.0
+offset_right = 571.0
+offset_bottom = 551.0
+scale = Vector2(2, 2)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "عربي"
+
+[connection signal="pressed" from="HBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button3" to="." method="_on_button_3_pressed"]
+[connection signal="toggled" from="CheckButton" to="." method="_on_check_button_toggled"]

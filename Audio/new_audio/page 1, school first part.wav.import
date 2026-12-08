@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dju4xmdxofqlf"
+path="res://.godot/imported/page 1, school first part.wav-5f91697785a3316de05a7028883bcf29.sample"
+
+[deps]
+
+source_file="res://Audio/new_audio/page 1, school first part.wav"
+dest_files=["res://.godot/imported/page 1, school first part.wav-5f91697785a3316de05a7028883bcf29.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

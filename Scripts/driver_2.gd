@@ -2,6 +2,8 @@ extends Node3D
 
 const START_TIME = 20
 
+@onready var scene_base : XRToolsSceneBase = XRTools.find_xr_ancestor(self, "*", "XRToolsSceneBase")
+
 @export var rain: GPUParticles3D
 @export var rain2: GPUParticles3D
 @export var drops: GPUParticles3D
@@ -30,10 +32,15 @@ const START_TIME = 20
 
 @export var audio: AudioStreamPlayer
 const group = preload("uid://cd1nsfnweynvd")
-const rep_audio = preload("uid://c4mf401kqegce")
+const rep_audio = preload("uid://dju4xmdxofqlf")
 const knock = preload("uid://bsn0xs3cmlfe2")
-const end = preload("uid://dug6sapwwx73g")
+const end = preload("uid://cunvj0dpwyd4u")
 const music = preload("uid://k0hpcn6qfwnb")
+
+const rep_audio_english = preload("uid://b3emj8pdmr6yw")
+const end_english = preload("uid://cwrwvx5i4dqgj")
+const group_english = preload("uid://dmu1xm6nxhhx8")
+
 
 @export var children: Node3D
 
@@ -66,22 +73,25 @@ func _ready() -> void:
 	audio.play()
 	
 	await audio.finished
-	teacher_anim.play("Idle_Listening")
+	teacher_anim.play("Idle_Listening", 0.4)
 	tween = create_tween()
 	tween.tween_property(door, "rotation_degrees:y", 75, 1).set_ease(Tween.EASE_OUT)
 	tween.tween_property(follow, "progress_ratio", 1, 3)
 	await tween.finished
-	anim.play("wave")
-	subtitles.first_subtitles()
-	audio.stream = rep_audio
+	anim.play("wave", .4)
+	if !Global.language: 
+		subtitles.first_subtitles() 
+	else: 
+		subtitles.first_subtitles_english()
+	audio.stream = rep_audio if Global.language == false else rep_audio_english
 	audio.play()
-	await get_tree().create_timer(2).timeout
-	anim.play("looking")
-	audio.stream = group
+	await get_tree().create_timer(2 if !Global.language else 1.3).timeout
+	anim.play("looking", .4)
+	audio.stream = group if Global.language == false else group_english
 	audio.play()
 	await audio.finished
-	audio.stream = rep_audio
-	audio.play(2)
+	audio.stream = rep_audio if Global.language == false else rep_audio_english
+	audio.play(2 if !Global.language else 1.3)
 	await audio.finished
 	
 	fade_out_people()
@@ -112,9 +122,15 @@ func _ready() -> void:
 	await get_tree().create_timer(2).timeout
 	tween = create_tween()
 	tween.tween_property(rain_audio, "volume_db", -50, 1.5)
-	audio.stream = end
-	subtitles.second_subtitles()
+	audio.stream = end if Global.language == false else end_english
+	if !Global.language:
+		subtitles.second_subtitles()
+	else:
+		subtitles.second_subtitles_english()
 	audio.play()
+	await audio.finished
+	await get_tree().create_timer(3).timeout
+	scene_base.load_scene("res://Scenes/menu.tscn")
 
 func prepare_materials(objs) -> void:
 	for obj in objs:

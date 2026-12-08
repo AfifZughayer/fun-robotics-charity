@@ -1,19 +1,17 @@
 [gd_scene format=3 uid="uid://duspij60n2dw2"]
 
 [ext_resource type="PackedScene" uid="uid://btcu71gitg6tx" path="res://Scenes/player.tscn" id="1_1rerr"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u4yt8"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_1rerr"]
-sky_material = SubResource("ProceduralSkyMaterial_u4yt8")
+[ext_resource type="Script" uid="uid://177gygw2xqqu" path="res://addons/godot-xr-tools/staging/scene_base.gd" id="1_jsrd8"]
+[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="2_cayip"]
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="3_cayip"]
+[ext_resource type="PackedScene" uid="uid://bwfcomat17kfa" path="res://Scenes/menu_ui.tscn" id="4_158mb"]
 
 [sub_resource type="Environment" id="Environment_xhh6f"]
-background_mode = 2
-sky = SubResource("Sky_1rerr")
+background_mode = 1
+background_color = Color(0.8235294, 0.8235294, 0.8235294, 1)
 
 [node name="Menu" type="Node3D" unique_id=468142845]
+script = ExtResource("1_jsrd8")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1178811895]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -26,6 +24,19 @@ environment = SubResource("Environment_xhh6f")
 
 [node name="Subtitles" parent="XROrigin3D/XRCamera3D" parent_id_path=PackedInt32Array(907830045, 416253833) index="2" unique_id=1095203936]
 visible = false
+
+[node name="FunctionPointer" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(907830045, 108358260) index="3" unique_id=1008738348 instance=ExtResource("2_cayip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.05, -0.1)
+
+[node name="FunctionPointer" parent="XROrigin3D/RightHand" parent_id_path=PackedInt32Array(907830045, 1769851802) index="3" unique_id=1784312876 instance=ExtResource("2_cayip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
+
+[node name="Viewport2Din3D" parent="." unique_id=1104021478 instance=ExtResource("3_cayip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2721786, -2.0444715)
+scene = ExtResource("4_158mb")
+viewport_size = Vector2(1152, 648)
+transparent = 1
+scene_properties_keys = PackedStringArray("menu.gd")
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/new_player"]
