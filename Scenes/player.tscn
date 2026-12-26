@@ -82,10 +82,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
 script = ExtResource("2_x3wgy")
 cam = NodePath("../XRCamera3D")
 
-[node name="Armature" parent="new_player" index="0" unique_id=1136769559]
+[node name="Armature" parent="new_player" index="0" unique_id=16820507]
 transform = Transform3D(0.01, 0, 0, 0, -4.3711387e-10, -0.01, 0, 0.01, -4.3711387e-10, 0, 0, 0)
 
-[node name="Skeleton3D" parent="new_player/Armature" index="0" unique_id=1646207417]
+[node name="Skeleton3D" parent="new_player/Armature" index="0" unique_id=294656383]
 bones/0/position = Vector3(-2.3281076e-07, -2.6630447, -99.163055)
 bones/0/rotation = Quaternion(5.3385087e-08, 0.7071068, -0.7071068, -5.3385087e-08)
 bones/1/position = Vector3(9.816022, -5.5924335, -0.3106762)
@@ -345,7 +345,7 @@ settings/1/twist_from_rest = true
 settings/1/disperse_mode = 0
 settings/1/joint_count = 2
 
-[node name="AnimationPlayer" parent="new_player" index="1" unique_id=1675676826]
+[node name="AnimationPlayer" parent="new_player" index="1" unique_id=782607416]
 autoplay = &"default"
 
 [node name="LPole" type="Marker3D" parent="new_player" unique_id=121965114]

@@ -145,6 +145,7 @@ func start_walk() -> void:
 	halfway = false
 
 func go_back(pickable, by) -> void:
+	old_handle.grabbed.disconnect(go_back)
 	pickable.get_parent().find_children("*", "GPUParticles3D")[0].emitting = true
 	
 	audio.stream = RETURN if !Global.language else RETURN_ENGLISH

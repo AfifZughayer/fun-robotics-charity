@@ -3,7 +3,7 @@ extends Node3D
 @export var player: XROrigin3D
 @export var env: WorldEnvironment
 @export var fade: MeshInstance3D
-@onready var subtitles: Label3D = $"../XROrigin3D/XRCamera3D/Subtitles"
+@export var subtitles: Label3D
 
 @export var book: XRToolsPickable
 @export var phone: XRToolsPickable

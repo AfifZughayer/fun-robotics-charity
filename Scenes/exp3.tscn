@@ -199,7 +199,7 @@ environment = SubResource("Environment_0156v")
 
 [node name="desert" parent="." unique_id=1477918761 instance=ExtResource("2_5mqsm")]
 
-[node name="CollisionShape3D" parent="desert/Desert/StaticBody3D" parent_id_path=PackedInt32Array(1477918761, 682828334) index="0" unique_id=1445786844]
+[node name="CollisionShape3D" parent="desert/Desert/StaticBody3D" parent_id_path=PackedInt32Array(1477918761, 971671668) index="0" unique_id=1680984390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7142296e-06, 0, 0)
 
 [node name="mosque" parent="." unique_id=1942025794 instance=ExtResource("7_0x7vk")]
@@ -232,22 +232,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6376209, 0, -1.1558957)
 curve = SubResource("Curve3D_0vjd5")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=917030027]
-transform = Transform3D(-0.059217937, -0.079220995, -0.9950947, 0, 0.9968357, -0.07936094, 0.998242, -0.004699566, -0.059031233, 2.4277155, -0.1282959, -14.817371)
+transform = Transform3D(-0.059217937, -0.07922101, -0.9950947, 0, 0.9968358, -0.07936094, 0.998242, -0.0046995664, -0.059031233, 2.4277155, -0.1282959, -14.817371)
 loop = false
 
 [node name="man1" parent="Path3D/PathFollow3D" unique_id=404487643 instance=ExtResource("20_385hs")]
 transform = Transform3D(0.8594259, 4.015863e-07, 0.6865763, -0.059183605, 1.0959055, 0.07408277, -0.68402076, -0.094820656, 0.856227, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Path3D/PathFollow3D/man1" index="1" unique_id=1874654466]
+[node name="AnimationPlayer" parent="Path3D/PathFollow3D/man1" index="1" unique_id=105021397]
 autoplay = &"sad"
 
 [node name="rep" parent="Path3D/PathFollow3D" unique_id=823781163 instance=ExtResource("12_bhjj4")]
 transform = Transform3D(1.0656081, -0.023524404, -0.27190143, 0.021659303, 1.0997411, -0.010268644, 0.27205753, 0.004591159, 1.0658166, 2.09241, -0.10697836, -0.4960692)
 
-[node name="AvatarRoot_002" parent="Path3D/PathFollow3D/rep" index="0" unique_id=147427662]
+[node name="AvatarRoot_002" parent="Path3D/PathFollow3D/rep" index="0" unique_id=1264705971]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Path3D/PathFollow3D/rep" index="1" unique_id=353214568]
+[node name="AnimationPlayer" parent="Path3D/PathFollow3D/rep" index="1" unique_id=1716733993]
 autoplay = &"idle"
 
 [node name="Hand" parent="Path3D/PathFollow3D/rep" unique_id=1591483897 instance=ExtResource("12_i3q0e")]
@@ -269,9 +269,9 @@ text = "رد السلام"
 [node name="wudu" parent="." unique_id=1763418399 instance=ExtResource("13_pmcmg")]
 transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, -0.6131352, 1.0362737, -14.782679)
 
-[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 412199945) index="0" unique_id=1949184625 instance=ExtResource("14_0imeu")]
+[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 2091804860) index="0" unique_id=1949184625 instance=ExtResource("14_0imeu")]
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 412199945) index="1" unique_id=223819561]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_blinn1_0" parent_id_path=PackedInt32Array(1763418399, 2091804860) index="1" unique_id=223819561]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.4130688, -2.685814, 0)
 emitting = false
 amount = 20
@@ -281,7 +281,7 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_vhqxi")
 draw_pass_1 = SubResource("SphereMesh_kkhn0")
 
-[node name="wuduk_pCube2_wuduk_lambert7_0" parent="wudu" index="1" unique_id=169183338]
+[node name="wuduk_pCube2_wuduk_lambert7_0" parent="wudu" index="1" unique_id=466104598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.766575, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="wudu/wuduk_pCube2_wuduk_lambert7_0" index="0" unique_id=683256735]
@@ -291,9 +291,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.266485, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1303177, -1.0775166, -0.109313965)
 shape = SubResource("BoxShape3D_eri4c")
 
-[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 671512429) index="0" unique_id=686356064 instance=ExtResource("14_0imeu")]
+[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 1955964195) index="0" unique_id=686356064 instance=ExtResource("14_0imeu")]
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 671512429) index="1" unique_id=1258857141]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 1955964195) index="1" unique_id=1258857141]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.4130688, -2.685814, 0)
 emitting = false
 amount = 20
@@ -303,9 +303,9 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_vhqxi")
 draw_pass_1 = SubResource("SphereMesh_kkhn0")
 
-[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 74817745) index="0" unique_id=1666058959 instance=ExtResource("14_0imeu")]
+[node name="PickableObject" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 1206054710) index="0" unique_id=1666058959 instance=ExtResource("14_0imeu")]
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 74817745) index="1" unique_id=403176130]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="wudu/wuduk_pCube2_wuduk_pasted__pasted__blinn1_0" parent_id_path=PackedInt32Array(1763418399, 1206054710) index="1" unique_id=403176130]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 3.4130688, -2.685814, 0)
 emitting = false
 amount = 20
@@ -436,13 +436,13 @@ text = "توضأ هنا"
 [node name="man2" parent="." unique_id=1689995119 instance=ExtResource("21_fox7r")]
 transform = Transform3D(-0.5702883, 0, 1.0558274, 0, 1.2, 0, -1.0558274, 0, -0.5702883, -8.6953945, 0.43401623, -4.054382)
 
-[node name="AnimationPlayer" parent="man2" index="1" unique_id=309596900]
+[node name="AnimationPlayer" parent="man2" index="1" unique_id=1468941921]
 autoplay = &"mixamo_com"
 
 [node name="man3" parent="." unique_id=578294344 instance=ExtResource("22_heplx")]
 transform = Transform3D(1.0749925, 0, -0.5332835, 0, 1.2, 0, 0.5332835, 0, 1.0749925, -7.903517, 0.4360242, -5.341199)
 
-[node name="AnimationPlayer" parent="man3" index="1" unique_id=644927780]
+[node name="AnimationPlayer" parent="man3" index="1" unique_id=1418859993]
 autoplay = &"mixamo_com"
 
 [node name="Sketchfab_Scene" parent="." unique_id=1663432874 instance=ExtResource("23_xx7io")]

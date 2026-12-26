@@ -20,7 +20,7 @@ func first_subtitles() -> void:
 	await get_tree().create_timer(3).timeout
 	label.text = "واليوم، يايين نفرّح قلوبكم ونبشّركم"
 	await get_tree().create_timer(4).timeout
-	label.text = "أهل الخير سمعوا عن معاناتكم"
+	label.text = "الخير مصلكم أهل الخير سمعوا عن معاناتكم"
 	await get_tree().create_timer(4).timeout
 	label.text = "وآمنوا بأحلامكم"
 	await get_tree().create_timer(2).timeout

@@ -59,6 +59,7 @@ energy_multiplier = 2.0
 
 [sub_resource type="Sky" id="Sky_ysj2q"]
 sky_material = SubResource("PanoramaSkyMaterial_v8qjt")
+process_mode = 3
 
 [sub_resource type="Environment" id="Environment_u063t"]
 background_mode = 2
@@ -110,11 +111,12 @@ radius = 0.05517578
 [node name="Exp1" type="Node3D" unique_id=689184253]
 script = ExtResource("1_bg5sa")
 
-[node name="Driver" type="Node3D" parent="." unique_id=882476785 node_paths=PackedStringArray("player", "env", "fade", "book", "phone", "representative", "hand", "light", "audio", "screen", "button")]
+[node name="Driver" type="Node3D" parent="." unique_id=882476785 node_paths=PackedStringArray("player", "env", "fade", "subtitles", "book", "phone", "representative", "hand", "light", "audio", "screen", "button")]
 script = ExtResource("2_tgf62")
 player = NodePath("../XROrigin3D")
 env = NodePath("../WorldEnvironment")
 fade = NodePath("../XROrigin3D/XRCamera3D/Fade")
+subtitles = NodePath("../XROrigin3D/XRCamera3D/Subtitles")
 book = NodePath("../Book")
 phone = NodePath("../Phone")
 representative = NodePath("../Path3D")
@@ -145,84 +147,84 @@ collision_layer = 5
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 visible = false
 
-[node name="Shell_Paredes_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Shell" parent_id_path=PackedInt32Array(75110584, 1785513747) index="0" unique_id=744570982]
+[node name="Shell_Paredes_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Shell" parent_id_path=PackedInt32Array(75110584, 2075797596) index="0" unique_id=1168693630]
 surface_material_override/0 = ExtResource("5_7txtg")
 
-[node name="Shell_Piso_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Shell" parent_id_path=PackedInt32Array(75110584, 1785513747) index="3" unique_id=1468535560]
+[node name="Shell_Piso_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Shell" parent_id_path=PackedInt32Array(75110584, 2075797596) index="3" unique_id=457904602]
 surface_material_override/0 = ExtResource("6_vvx6v")
 
-[node name="Escada_Paredes_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Escada" parent_id_path=PackedInt32Array(75110584, 275564711) index="0" unique_id=633433362]
+[node name="Escada_Paredes_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Escada" parent_id_path=PackedInt32Array(75110584, 1520764184) index="0" unique_id=407025059]
 surface_material_override/0 = ExtResource("5_7txtg")
 
-[node name="Escada_Porta-Madeira_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Escada" parent_id_path=PackedInt32Array(75110584, 275564711) index="1" unique_id=1887010761]
+[node name="Escada_Porta-Madeira_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Escada" parent_id_path=PackedInt32Array(75110584, 1520764184) index="1" unique_id=820511573]
 material_override = SubResource("StandardMaterial3D_8o7e3")
 
-[node name="Object_28" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Movel-Planejado1" parent_id_path=PackedInt32Array(75110584, 985749146) index="0" unique_id=1288258384]
+[node name="Object_28" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Movel-Planejado1" parent_id_path=PackedInt32Array(75110584, 1580986766) index="0" unique_id=409762561]
 visible = false
 
-[node name="Object_32" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Movel-Planejado002" parent_id_path=PackedInt32Array(75110584, 642707105) index="0" unique_id=1930094679]
+[node name="Object_32" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/Movel-Planejado002" parent_id_path=PackedInt32Array(75110584, 1988531728) index="0" unique_id=744655837]
 visible = false
 
-[node name="Sofa3L" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="9" unique_id=554981648]
+[node name="Sofa3L" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 524334517) index="9" unique_id=1937891644]
 visible = false
 
-[node name="Sofa_2L" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="10" unique_id=1018710797]
+[node name="Sofa_2L" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 524334517) index="10" unique_id=729387734]
 visible = false
 
-[node name="tapete_persa_tapete_persa_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/tapete_persa/Object_53" parent_id_path=PackedInt32Array(75110584, 1978745111) index="0" unique_id=182059739]
+[node name="tapete_persa_tapete_persa_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/tapete_persa/Object_53" parent_id_path=PackedInt32Array(75110584, 1423548317) index="0" unique_id=22861503]
 visible = false
 
-[node name="Sofa_1L" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="12" unique_id=1819690967]
+[node name="Sofa_1L" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 524334517) index="12" unique_id=1454428611]
 visible = false
 
-[node name="MesaCentro01" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="13" unique_id=1109700208]
+[node name="MesaCentro01" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 524334517) index="13" unique_id=1942173741]
 visible = false
 
-[node name="MesaCentro02_Mdeira_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/MesaCentro02/Object_63" parent_id_path=PackedInt32Array(75110584, 1718178851) index="0" unique_id=904801245]
+[node name="MesaCentro02_Mdeira_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/MesaCentro02/Object_63" parent_id_path=PackedInt32Array(75110584, 656217461) index="0" unique_id=1510875233]
 transform = Transform3D(1, 0, 0, 0, 1, 3.2099609e-22, 0, 3.2099609e-22, 1, -2.3841858e-07, 2.3841858e-07, 2.722271)
 
-[node name="abajur01" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="15" unique_id=495503995]
+[node name="abajur01" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 524334517) index="15" unique_id=1773514026]
 visible = false
 
-[node name="abajur01_pantala" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur01" index="1" unique_id=399773632]
+[node name="abajur01_pantala" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur01" index="1" unique_id=526268424]
 visible = false
 
-[node name="abajur01_pantala_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur01/abajur01_pantala/Object_70" parent_id_path=PackedInt32Array(75110584, 1456731843) index="0" unique_id=447716715]
+[node name="abajur01_pantala_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur01/abajur01_pantala/Object_70" parent_id_path=PackedInt32Array(75110584, 1896635537) index="0" unique_id=1043876564]
 surface_material_override/0 = SubResource("StandardMaterial3D_260li")
 
-[node name="TV" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="16" unique_id=740637556]
+[node name="TV" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 524334517) index="16" unique_id=1440237672]
 visible = false
 
-[node name="cortina001_Cortinas_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/cortina001" parent_id_path=PackedInt32Array(75110584, 92806316) index="0" unique_id=19036756]
+[node name="cortina001_Cortinas_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/cortina001" parent_id_path=PackedInt32Array(75110584, 1910354322) index="0" unique_id=1856329969]
 visible = false
 
-[node name="abajur002" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="33" unique_id=489219819]
+[node name="abajur002" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 524334517) index="33" unique_id=2128407166]
 visible = false
 
-[node name="abajur002_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur002/Object_138" parent_id_path=PackedInt32Array(75110584, 248353210) index="0" unique_id=881613801]
+[node name="abajur002_pantala_0" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode/abajur002/Object_138" parent_id_path=PackedInt32Array(75110584, 698514811) index="0" unique_id=955403565]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.0036811829, 0.0094156265, -0.02145195)
 
-[node name="Shell_Pedra001" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 585159344) index="37" unique_id=437939393]
+[node name="Shell_Pedra001" parent="Sketchfab_Scene/Sketchfab_model/dee91efd98c74d6fa104919921ba0321_fbx/RootNode" parent_id_path=PackedInt32Array(75110584, 524334517) index="37" unique_id=1197205908]
 visible = false
 
 [node name="oldCouch" parent="." unique_id=450657369 instance=ExtResource("8_0si0p")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5939746, 0, -1.5675532)
 
-[node name="couch02_lo" parent="oldCouch" index="0" unique_id=696948440]
+[node name="couch02_lo" parent="oldCouch" index="0" unique_id=187304066]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6553088, 0, -0.45805943)
 surface_material_override/0 = SubResource("StandardMaterial3D_ph4wh")
 
 [node name="oldCouch2" parent="." unique_id=1328127581 instance=ExtResource("8_0si0p")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.37113512, 0, 0.672428)
 
-[node name="couch02_lo" parent="oldCouch2" index="0" unique_id=696948440]
+[node name="couch02_lo" parent="oldCouch2" index="0" unique_id=187304066]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40036297, 0, -0.65530854)
 surface_material_override/0 = SubResource("StandardMaterial3D_ph4wh")
 
 [node name="oldCouch3" parent="." unique_id=448728704 instance=ExtResource("8_0si0p")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.4657435, 0, -0.39985025)
 
-[node name="couch02_lo" parent="oldCouch3" index="0" unique_id=696948440]
+[node name="couch02_lo" parent="oldCouch3" index="0" unique_id=187304066]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.40036303, 0, -0.90469575)
 surface_material_override/0 = SubResource("StandardMaterial3D_ph4wh")
 
@@ -238,79 +240,79 @@ transform = Transform3D(-0.8706947, 0, 0.49182382, 0, 1, 0, -0.49182382, 0, -0.8
 [node name="Sketchfab_Scene4" parent="oldCouch3" unique_id=874815075 instance=ExtResource("17_q2o77")]
 transform = Transform3D(0.0050841663, 0, 0.029566048, 0, 0.03, 0, -0.029566048, 0, 0.0050841663, -2.8966863, 0.17273462, -3.6605453)
 
-[node name="Cube" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="0" unique_id=142829257]
+[node name="Cube" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="0" unique_id=562555177]
 transform = Transform3D(-111.293816, 15.633462, 50.752014, -8.608269, -121.60236, 18.580887, 52.402946, 13.226749, 110.839836, 1145.5356, -119.185425, 5665.408)
 
-[node name="Cube_001" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="1" unique_id=616700113]
+[node name="Cube_001" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="1" unique_id=1465446236]
 transform = Transform3D(-111.293816, 15.633462, 50.752014, -8.608269, -121.60236, 18.580887, 52.402946, 13.226749, 110.839836, 1278.2883, -136.58228, 5348.5596)
 
-[node name="Cube_002" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="2" unique_id=303151801]
+[node name="Cube_002" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="2" unique_id=1184945932]
 transform = Transform3D(-111.293816, 15.633462, 50.752014, -8.608269, -121.60236, 18.580887, 52.402946, 13.226749, 110.839836, 820.54297, -171.98798, 5564.093)
 
-[node name="Cylinder" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="3" unique_id=2030004105]
+[node name="Cylinder" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="3" unique_id=630098209]
 transform = Transform3D(-111.293846, 50.75203, -15.633454, -8.608257, 18.580893, 121.60239, 52.40298, 110.83984, -13.226762, 1326.8687, 76.73743, 5308.6836)
 
-[node name="Cylinder_001" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="4" unique_id=241571231]
+[node name="Cylinder_001" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="4" unique_id=1834485869]
 transform = Transform3D(-111.293846, 50.75203, -15.633454, -8.608257, 18.580893, 121.60239, 52.40298, 110.83984, -13.226762, 1189.1709, 66.08807, 5373.5176)
 
-[node name="Cylinder_002" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="5" unique_id=863510632]
+[node name="Cylinder_002" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="5" unique_id=914881351]
 transform = Transform3D(-111.293846, 50.75203, -15.633454, -8.608257, 18.580893, 121.60239, 52.40298, 110.83984, -13.226762, 871.96265, 41.553833, 5522.875)
 
-[node name="Cylinder_003" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="6" unique_id=116097950]
+[node name="Cylinder_003" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="6" unique_id=1853306824]
 transform = Transform3D(-111.293846, 50.75203, -15.633454, -8.608257, 18.580893, 121.60239, 52.40298, 110.83984, -13.226762, 595.6875, 20.184143, 5652.961)
 
-[node name="Cylinder_004" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="7" unique_id=1116600775]
+[node name="Cylinder_004" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="7" unique_id=1710476016]
 transform = Transform3D(-111.293846, 50.75203, -15.633454, -8.608257, 18.580893, 121.60239, 52.40298, 110.83984, -13.226762, 354.4746, 1.526062, 5766.5376)
 
-[node name="Cylinder_005" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="8" unique_id=1700335877]
+[node name="Cylinder_005" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="8" unique_id=41471816]
 transform = Transform3D(-7.12323, 2.194215, -5.9203753, -2.6079018, -17.067337, -0.457924, -15.55677, 1.8564271, 2.787623, 299.0735, -207.39429, 5854.9316)
 
-[node name="Cube_003" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="9" unique_id=715561036]
+[node name="Cube_003" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="9" unique_id=1065152176]
 transform = Transform3D(-15.643867, 1.2498642, -89.857735, -0.997615, -91.20583, -1.0949428, -89.86087, 0.79495454, 15.655478, -3458.3975, -294.8588, 596.4834)
 
-[node name="Cylinder_006" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="10" unique_id=1219327118]
+[node name="Cylinder_006" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="10" unique_id=2055009428]
 transform = Transform3D(-15.643866, -89.857765, -1.2498542, -0.9976019, -1.0949308, 91.205826, -89.86085, 15.655477, -0.7949534, -3458.3975, -294.8588, 596.4834)
 
-[node name="Cylinder_007" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="11" unique_id=201169345]
+[node name="Cylinder_007" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="11" unique_id=707335828]
 transform = Transform3D(-20.03871, 1.2501509, -88.98085, -1.0502226, -91.205826, -1.0449154, -88.983444, 0.7949156, 20.050451, -3532.891, -294.1571, 794.0596)
 
-[node name="Cube_004" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="12" unique_id=993486026]
+[node name="Cube_004" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="12" unique_id=37359441]
 transform = Transform3D(-15.643867, 1.2498642, -89.857735, -0.997615, -91.20583, -1.0949428, -89.86087, 0.79495454, 15.655478, -3727.4106, -294.84106, 1021.42676)
 
-[node name="Cylinder_008" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="13" unique_id=1293593825]
+[node name="Cylinder_008" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="13" unique_id=1046046830]
 transform = Transform3D(-15.643866, -89.857765, -1.2498542, -0.9976019, -1.0949308, 91.205826, -89.86085, 15.655477, -0.7949534, -3932.9788, -300.96884, 641.58105)
 
-[node name="Cylinder_009" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="14" unique_id=962770680]
+[node name="Cylinder_009" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="14" unique_id=929481887]
 transform = Transform3D(-15.643866, -89.857765, -1.2498542, -0.9976019, -1.0949308, 91.205826, -89.86085, 15.655477, -0.7949534, -3792.4844, -181.96747, 795.24023)
 
-[node name="Cylinder_010" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="15" unique_id=752995475]
+[node name="Cylinder_010" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="15" unique_id=1670155002]
 transform = Transform3D(44.736008, 1.2498438, -79.4848, -0.07985624, -91.20583, -1.4790845, -79.49462, 0.794976, -44.72902, -3598.2769, -298.951, 346.88672)
 
-[node name="Cube_005" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="16" unique_id=1788361295]
+[node name="Cube_005" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="16" unique_id=303754792]
 transform = Transform3D(99.90875, -0.8211584, 4.1925077, -4.2390494, -6.8587174, 99.67439, -0.5309391, -99.761116, -6.8872705, -4732.2666, -267.75467, 11542.274)
 
-[node name="Cube_006" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="17" unique_id=673651307]
+[node name="Cube_006" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="17" unique_id=779525272]
 transform = Transform3D(99.90875, -0.8211584, 4.1925077, -4.2390494, -6.8587174, 99.67439, -0.5309391, -99.761116, -6.8872705, -4718.425, 61.31549, 11519.538)
 
-[node name="Cylinder_011" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="18" unique_id=1482529828]
+[node name="Cylinder_011" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="18" unique_id=442956616]
 transform = Transform3D(99.90875, 4.1925087, 0.8211546, -4.2390494, 99.67441, 6.8587, -0.5309391, -6.887253, 99.76112, -4730.91, -248.1742, 11641.158)
 
-[node name="Cylinder_012" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="19" unique_id=1902038765]
+[node name="Cylinder_012" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="19" unique_id=1609941136]
 transform = Transform3D(99.90875, -0.8211584, 4.1925077, -4.2390494, -6.8587174, 99.67439, -0.5309391, -99.761116, -6.8872705, -4724.661, -99.62152, 11630.894)
 
-[node name="Cube_007" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="20" unique_id=1160068743]
+[node name="Cube_007" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="20" unique_id=672173382]
 transform = Transform3D(99.90875, -1.8287125, 3.860989, -4.2390504, -31.203072, 94.91258, -0.5309372, -94.98959, -31.252113, -4729.275, -90.76306, 10692.017)
 
-[node name="Cube_008" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="21" unique_id=1157570333]
+[node name="Cube_008" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="21" unique_id=1312932865]
 transform = Transform3D(99.90875, -0.8211584, 4.1925077, -4.2390494, -6.8587174, 99.67439, -0.5309391, -99.761116, -6.8872705, -4583.0107, -202.12994, 10661.354)
 
-[node name="Cube_009" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="22" unique_id=1146145625]
+[node name="Cube_009" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="22" unique_id=1505856995]
 transform = Transform3D(99.90875, -0.8211584, 4.1925077, -4.2390494, -6.8587174, 99.67439, -0.5309391, -99.761116, -6.8872705, -4725.983, -128.40997, 11612.066)
 
-[node name="Cylinder_013" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="23" unique_id=186359276]
+[node name="Cylinder_013" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="23" unique_id=2134921568]
 transform = Transform3D(-4.192503, -0.82117176, 99.90876, -99.67443, -6.858697, -4.239047, 6.8872485, -99.76115, -0.530941, -4558.4453, -366.8277, 11547.657)
 
-[node name="Cube_010" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1307918595) index="24" unique_id=536617468]
+[node name="Cube_010" parent="oldCouch3/Sketchfab_Scene4/Sketchfab_model/WoodToy_Pack_fbx/RootNode" parent_id_path=PackedInt32Array(874815075, 1547321082) index="24" unique_id=1159054653]
 transform = Transform3D(99.90875, -0.8211584, 4.1925077, -4.2390494, -6.8587174, 99.67439, -0.5309391, -99.761116, -6.8872705, -4732.2666, -267.75467, 11542.274)
 
 [node name="Sketchfab_Scene5" parent="oldCouch3" unique_id=744974563 instance=ExtResource("18_q2o77")]
@@ -341,7 +343,7 @@ transform = Transform3D(0.57844406, 0, 0.8157221, 0, 1, 0, -0.8157221, 0, 0.5784
 freeze = true
 ranged_grab_method = 2
 
-[node name="Cube_001" parent="Phone/phone" parent_id_path=PackedInt32Array(1357086435, 1002160086) index="1" unique_id=2056303575]
+[node name="Cube_001" parent="Phone/phone" parent_id_path=PackedInt32Array(1357086435, 1002160086) index="1" unique_id=332253071]
 mesh = null
 
 [node name="OmniLight3D" parent="Phone" index="4" unique_id=1917271444]
@@ -371,7 +373,7 @@ loop = false
 [node name="rep" parent="Path3D/PathFollow3D" unique_id=763838136 instance=ExtResource("21_m33ra")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="Path3D/PathFollow3D/rep" index="1" unique_id=353214568]
+[node name="AnimationPlayer" parent="Path3D/PathFollow3D/rep" index="1" unique_id=1716733993]
 autoplay = &"walking"
 
 [node name="Hand" parent="Path3D/PathFollow3D/rep" unique_id=718615284 instance=ExtResource("11_nlref")]
@@ -387,11 +389,11 @@ shape = SubResource("SphereShape3D_eri4c")
 [node name="again" parent="." unique_id=1165017205 instance=ExtResource("22_s52ei")]
 transform = Transform3D(-1.0927847e-08, 0, -0.25, 0, 0.25, 0, 0.25, 0, -1.0927847e-08, 0.2911055, 0, -0.7682065)
 
-[node name="Cube" parent="again" index="0" unique_id=929409473]
+[node name="Cube" parent="again" index="0" unique_id=134597963]
 surface_material_override/0 = ExtResource("6_vvx6v")
 surface_material_override/1 = ExtResource("5_7txtg")
 
-[node name="pPlane3" parent="again" index="3" unique_id=320945455]
+[node name="pPlane3" parent="again" index="3" unique_id=1889386485]
 transform = Transform3D(0, -0.75349706, 0, 0.75349706, 0, 0, 0, 0, -0.75349706, 0, 7.5, 9.726705)
 
 [node name="Sketchfab_Scene2" parent="." unique_id=1033787736 instance=ExtResource("23_cmqqv")]
@@ -409,7 +411,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5881574, 21.800339, -16.672
 [node name="doctor" parent="hospital" unique_id=1996011563 instance=ExtResource("26_mx36d")]
 transform = Transform3D(-0.8863913, 0, 0.46293685, 0, 1, 0, -0.46293685, 0, -0.8863913, 0.024424195, 0, 1)
 
-[node name="Skeleton3D" parent="hospital/doctor/Armature" parent_id_path=PackedInt32Array(1996011563, 900424272) index="0" unique_id=1500368055]
+[node name="Skeleton3D" parent="hospital/doctor/Armature" parent_id_path=PackedInt32Array(1996011563, 182324497) index="0" unique_id=1658663803]
 bones/0/position = Vector3(-0.081780896, 0.8530931, -92.88623)
 bones/0/rotation = Quaternion(-0.727524, -0.016298788, 0.00213207, 0.68588537)
 bones/1/rotation = Quaternion(0.038644534, 0.05373028, 0.9970599, -0.038617823)
@@ -491,16 +493,16 @@ bones/62/rotation = Quaternion(0.0052352273, 0.0055416184, 0.08667051, 0.9962079
 bones/63/rotation = Quaternion(-0.030578254, 0.0049558827, -0.09130554, 0.99534106)
 bones/64/position = Vector3(-0.54320264, 2.5211194, 2.9802322e-06)
 
-[node name="AnimationPlayer" parent="hospital/doctor" index="1" unique_id=1941869739]
+[node name="AnimationPlayer" parent="hospital/doctor" index="1" unique_id=789645759]
 autoplay = &"idle"
 
 [node name="rep" parent="hospital" unique_id=2027823666 instance=ExtResource("21_m33ra")]
 transform = Transform3D(0.5703158, 0, 0.8214255, 0, 1, 0, -0.8214255, 0, 0.5703158, -0.51190627, 0, -1.2097034)
 
-[node name="AvatarRoot_002" parent="hospital/rep" index="0" unique_id=147427662]
+[node name="AvatarRoot_002" parent="hospital/rep" index="0" unique_id=1264705971]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 
-[node name="AnimationPlayer" parent="hospital/rep" index="1" unique_id=353214568]
+[node name="AnimationPlayer" parent="hospital/rep" index="1" unique_id=1716733993]
 autoplay = &"idle"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=704486870]
@@ -508,13 +510,13 @@ autoplay = &"idle"
 [node name="mother" parent="." unique_id=80641957 instance=ExtResource("26_w45rv")]
 transform = Transform3D(-0.9994214, 0, 0.034012105, 0, 1, 0, -0.034012105, 0, -0.9994214, -0.3257844, 0, 1.059551)
 
-[node name="AnimationPlayer" parent="mother" index="32" unique_id=1133997781]
+[node name="AnimationPlayer" parent="mother" index="32" unique_id=1524364506]
 autoplay = &"read"
 
 [node name="girl" parent="." unique_id=541981918 instance=ExtResource("27_uu3n1")]
 transform = Transform3D(-0.0995834, 0, -0.009118495, 0, 0.1, 0, 0.009118495, 0, -0.0995834, 0.4303646, 0.032268286, 0.9204868)
 
-[node name="AnimationPlayer" parent="girl" index="1" unique_id=1116437439]
+[node name="AnimationPlayer" parent="girl" index="1" unique_id=275042844]
 autoplay = &"sit_loop"
 
 [node name="Path3D2" type="Path3D" parent="." unique_id=1570808030]
@@ -522,14 +524,14 @@ curve = SubResource("Curve3D_uu3n1")
 script = ExtResource("28_m33ra")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D2" unique_id=71799379]
-transform = Transform3D(-0.9696483, 0, -0.24447209, 0, 0.99999785, 0, 0.24447209, 0, -0.9696483, -1.3615701, 0, -2.6745656)
+transform = Transform3D(-0.9696483, 0, -0.2444721, 0, 0.99999785, 0, 0.2444721, 0, -0.9696483, -1.3615701, 0, -2.6745656)
 progress = 0.99030584
 use_model_front = true
 
 [node name="boy2" parent="Path3D2/PathFollow3D" unique_id=2021235103 instance=ExtResource("28_2trjc")]
 transform = Transform3D(0.1, 0, -3.7252903e-09, 0, 0.1, 0, 3.7252903e-09, 0, 0.1, 0, 0.07838582, 0)
 
-[node name="AnimationPlayer" parent="Path3D2/PathFollow3D/boy2" index="1" unique_id=1009959786]
+[node name="AnimationPlayer" parent="Path3D2/PathFollow3D/boy2" index="1" unique_id=488487642]
 autoplay = &"run"
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D2" unique_id=2133835098]
@@ -539,7 +541,7 @@ use_model_front = true
 [node name="child" parent="Path3D2/PathFollow3D2" unique_id=1046382507 instance=ExtResource("29_tayg0")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0.10214297, 0)
 
-[node name="AnimationPlayer" parent="Path3D2/PathFollow3D2/child" index="1" unique_id=1322870470]
+[node name="AnimationPlayer" parent="Path3D2/PathFollow3D2/child" index="1" unique_id=1899210929]
 autoplay = &"running"
 
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=421334187]
