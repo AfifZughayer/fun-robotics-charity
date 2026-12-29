@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c17a5g033ck1o" path="res://Scripts/menu.gd" id="1_28efy"]
 [ext_resource type="Texture2D" uid="uid://dh82ybkdcpntg" path="res://Sprites/dubai_charity_logo.png" id="2_bhc3w"]
+[ext_resource type="PackedScene" uid="uid://tjx1pct64i7r" path="res://Scenes/web_fade.tscn" id="3_2f5qs"]
 
 [node name="MenuUI" type="Control" unique_id=1480540248]
 layout_mode = 3
@@ -11,6 +12,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_28efy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=234705260]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=184830182]
 layout_mode = 0
@@ -62,7 +71,21 @@ offset_right = 571.0
 offset_bottom = 551.0
 scale = Vector2(2, 2)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.35906908, 0.35906908, 0.35906908, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.43137255, 0.43137255, 0.43137255, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.43137255, 0.43137255, 0.43137255, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/button_checked_color = Color(0, 0, 0, 1)
+theme_override_colors/button_unchecked_color = Color(0, 0, 0, 1)
 text = "عربي"
+
+[node name="WebFade" parent="." unique_id=354885029 instance=ExtResource("3_2f5qs")]
+layout_mode = 1
 
 [connection signal="pressed" from="HBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/Button2" to="." method="_on_button_2_pressed"]

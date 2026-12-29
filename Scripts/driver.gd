@@ -4,6 +4,7 @@ extends Node3D
 @export var env: WorldEnvironment
 @export var fade: MeshInstance3D
 @export var subtitles: Label3D
+@onready var blur: ColorRect = $"../Blur"
 
 @export var book: XRToolsPickable
 @export var phone: XRToolsPickable
@@ -11,6 +12,8 @@ extends Node3D
 @export var hand: XRToolsPickable
 
 @export var light: OmniLight3D
+
+@onready var web_fade: ColorRect = $"../WebFade"
 
 @export var audio: AudioStreamPlayer
 const NOTIFICATION = preload("uid://cuw83a3ehursj")
@@ -58,16 +61,17 @@ func _ready() -> void:
 	phone.grabbed.connect(open_phone)
 	hand.grabbed.connect(transfer_loc)
 	button.body_entered.connect(play_voice_message)
-	await get_tree().create_timer(20).timeout
+	await get_tree().create_timer(20).timeout #20
 	blur_vision()
 	book.enabled = true
 
 func _process(delta: float) -> void:
-	if book.is_picked_up() or phone.is_picked_up(): return
-	book.global_position = book.global_position.lerp(book_init_pos, 0.1)
-	book.global_rotation = book.global_rotation.lerp(book_init_rot, 0.1)
-	phone.global_position = phone.global_position.lerp(phone_init_pos, 0.1)
-	phone.global_rotation = phone.global_rotation.lerp(phone_init_rot, 0.1)
+	if not book.is_picked_up():
+		book.global_position = book.global_position.lerp(book_init_pos, 0.1)
+		book.global_rotation = book.global_rotation.lerp(book_init_rot, 0.1)
+	if not phone.is_picked_up():
+		phone.global_position = phone.global_position.lerp(phone_init_pos, 0.1)
+		phone.global_rotation = phone.global_rotation.lerp(phone_init_rot, 0.1)
 
 func show_label(pos: Vector3, text: String):
 	var inst = label.instantiate()
@@ -81,14 +85,17 @@ func delete_current_label() -> void:
 	current_label.queue_free()
 
 func blur_vision() -> void:
-	var comp: GaussianBlurCompositorEffect = env.compositor.compositor_effects[0]
-	var tween: Tween = create_tween()
-	tween.tween_property(comp, "sigma", 15, 1)
-	await tween.finished
+	if RenderingServer.get_current_rendering_method() == "forward_plus": 
+		var comp: GaussianBlurCompositorEffect = env.compositor.compositor_effects[0]
+		var tween: Tween = create_tween()
+		tween.tween_property(comp, "sigma", 15, 1)
+		await tween.finished
+	else:
+		blur.activate_blur()
+		await blur.tween.finished
 	show_label(book.global_position, "اقرأ الكتاب" if !Global.language else "Read the book")
 
 func ring_phone(picked, by) -> void:
-	if by is XRToolsSnapZone: return
 	book.grabbed.disconnect(ring_phone)
 	delete_current_label()
 	notif = true
@@ -102,7 +109,6 @@ func ring_phone(picked, by) -> void:
 		await get_tree().create_timer(2).timeout
 
 func open_phone(picked, by) -> void:
-	if by is XRToolsSnapZone: return
 	delete_current_label()
 	light.visible = false
 	notif = false
@@ -137,7 +143,6 @@ func start_fade(interval: float) -> void:
 	tween.tween_property(mat, "shader_parameter/alpha", 0, 1)
 
 func transfer_loc(picked, by) -> void:
-	if by is XRToolsSnapZone: return
 	hand.process_mode = Node.PROCESS_MODE_DISABLED
 	start_fade(2)
 	await get_tree().create_timer(1).timeout
@@ -155,16 +160,21 @@ func transfer_loc(picked, by) -> void:
 func fix_vision() -> void:
 	start_fade(4)
 	await get_tree().create_timer(1).timeout
-	var comp: GaussianBlurCompositorEffect = env.compositor.compositor_effects[0]
-	comp.sigma = 0.01
-	await get_tree().create_timer(4).timeout
+	if RenderingServer.get_current_rendering_method() == "forward_plus":
+		var comp: GaussianBlurCompositorEffect = env.compositor.compositor_effects[0]
+		comp.sigma = 0.01
+	else:
+		blur.visible = false
+	await get_tree().create_timer(4.1).timeout
 	audio.stream_paused = false
 	await audio.finished
 	audio.stream = END if !Global.language else END_ENGLISH
 	audio.play()
-	start_subtitles()
+	#start_subtitles()
 	await audio.finished
-	
+	web_fade.fade()
+	await web_fade.tween.finished
+	get_tree().change_scene_to_file("res://Scenes/menu_ui.tscn")
 
 func subtitles_english() -> void:
 	label.text = "Many people are still suffering from cataracts"

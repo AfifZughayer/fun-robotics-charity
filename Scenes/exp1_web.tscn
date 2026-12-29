@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://ch2vio2tau2jg"]
 
-[ext_resource type="Script" uid="uid://177gygw2xqqu" path="res://addons/godot-xr-tools/staging/scene_base.gd" id="1_yh0ke"]
 [ext_resource type="Script" uid="uid://cknigaypeb4ov" path="res://Scripts/driver.gd" id="2_qogqq"]
+[ext_resource type="Script" uid="uid://cbgpcux35jom8" path="res://Scripts/blur.gd" id="3_416lk"]
 [ext_resource type="PackedScene" uid="uid://dshre4iv6kk3x" path="res://Scenes/label.tscn" id="3_dtqiv"]
+[ext_resource type="PackedScene" uid="uid://ce7vysyvondf8" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="4_dtqiv"]
 [ext_resource type="PackedScene" uid="uid://btcu71gitg6tx" path="res://Scenes/player.tscn" id="4_rm1bv"]
 [ext_resource type="PackedScene" uid="uid://cx36uj547dmpu" path="res://Models/living_room/scene.gltf" id="5_8g3v2"]
 [ext_resource type="Script" uid="uid://l632ib605poc" path="res://Scripts/web_controls.gd" id="5_qogqq"]
@@ -21,7 +22,6 @@
 [ext_resource type="PackedScene" uid="uid://bcomo41y07nrf" path="res://Models/toys/old_toy/scene.gltf" id="18_uov8u"]
 [ext_resource type="PackedScene" uid="uid://ce6x7jsgd7tvu" path="res://Models/toys/old_toy_car/scene.gltf" id="19_87wdg"]
 [ext_resource type="Texture2D" uid="uid://bqbwjvp6c4yoy" path="res://Models/book/goegap_4k.exr" id="20_etkxj"]
-[ext_resource type="Script" uid="uid://c88y7t57sg30a" path="res://addons/gaussian-blur/gaussian_blur_compositor_effect.gd" id="21_84ns4"]
 [ext_resource type="PackedScene" uid="uid://dscy0snogjipw" path="res://Scenes/book.tscn" id="22_hc8rr"]
 [ext_resource type="PackedScene" uid="uid://bexs1ldenbe1c" path="res://Scenes/phone.tscn" id="23_ck32h"]
 [ext_resource type="Script" uid="uid://bue5fyjbcc3l8" path="res://Scripts/exp1_path.gd" id="24_tr7h6"]
@@ -38,6 +38,13 @@
 [ext_resource type="PackedScene" uid="uid://iutkba8wc7b" path="res://Models/Characters/child/child.blend" id="35_sm2ke"]
 [ext_resource type="AudioStream" uid="uid://dudpw2bbk14fn" path="res://Audio/416703__funwithsound__laugh-group-of-children.wav" id="36_8srih"]
 [ext_resource type="PackedScene" uid="uid://81kft6k2l65" path="res://Models/glass_cup/scene.gltf" id="37_7q8iq"]
+[ext_resource type="Shader" uid="uid://c1q5jrk0uwju" path="res://Shaders/blur.gdshader" id="40_rm1bv"]
+[ext_resource type="PackedScene" uid="uid://tjx1pct64i7r" path="res://Scenes/web_fade.tscn" id="41_8g3v2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0156v"]
+shader = ExtResource("40_rm1bv")
+shader_parameter/radius = 24.00000114
+shader_parameter/tint = Color(0, 0, 0, 0.25)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8o7e3"]
 albedo_texture = ExtResource("8_ngrv2")
@@ -64,22 +71,9 @@ process_mode = 3
 
 [sub_resource type="Environment" id="Environment_u063t"]
 background_mode = 2
+background_energy_multiplier = 1.5
 sky = SubResource("Sky_ysj2q")
 sdfgi_use_occlusion = true
-
-[sub_resource type="CompositorEffect" id="CompositorEffect_ecf8q"]
-resource_local_to_scene = false
-resource_name = ""
-enabled = true
-effect_callback_type = 4
-needs_motion_vectors = false
-needs_normal_roughness = false
-script = ExtResource("21_84ns4")
-sigma = 0.001
-metadata/_custom_type_script = "uid://c88y7t57sg30a"
-
-[sub_resource type="Compositor" id="Compositor_eerqp"]
-compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_ecf8q")])
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_35ca2"]
 size = Vector3(0.01, 0.01, 0.01)
@@ -110,7 +104,15 @@ height = 0.17144775
 radius = 0.05517578
 
 [node name="Exp1" type="Node3D" unique_id=689184253]
-script = ExtResource("1_yh0ke")
+
+[node name="Blur" type="ColorRect" parent="." unique_id=210644975]
+material = SubResource("ShaderMaterial_0156v")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_416lk")
 
 [node name="Driver" type="Node3D" parent="." unique_id=882476785 node_paths=PackedStringArray("player", "env", "fade", "subtitles", "book", "phone", "representative", "hand", "light", "audio", "screen", "button")]
 script = ExtResource("2_qogqq")
@@ -128,11 +130,14 @@ screen = NodePath("../Phone/phone/Cube")
 button = NodePath("../Phone/Area3D")
 label = ExtResource("3_dtqiv")
 
-[node name="XROrigin3D" parent="." unique_id=907830045 node_paths=PackedStringArray("cam") instance=ExtResource("4_rm1bv")]
+[node name="XROrigin3D" parent="." unique_id=907830045 node_paths=PackedStringArray("cam", "ray", "hand", "cursor") instance=ExtResource("4_rm1bv")]
 transform = Transform3D(0.032878995, 0, 0.99945945, 0, 1, 0, -0.99945945, 0, 0.032878995, 1.1470875, -0.02939248, -0.9274386)
 current = true
 script = ExtResource("5_qogqq")
 cam = NodePath("XRCamera3D")
+ray = NodePath("XRCamera3D/RayCast3D")
+hand = NodePath("SnapZone")
+cursor = NodePath("XRCamera3D/ColorRect")
 
 [node name="new_player" parent="XROrigin3D" index="0" unique_id=414104516]
 visible = false
@@ -167,6 +172,9 @@ collision_layer = 5
 
 [node name="Collision" parent="XROrigin3D/RightHand" parent_id_path=PackedInt32Array(907830045, 1769851802) index="0" unique_id=441989974]
 collision_layer = 5
+
+[node name="SnapZone" parent="XROrigin3D" unique_id=337094960 instance=ExtResource("4_dtqiv")]
+transform = Transform3D(0.9994592, 0.029273203, 0.014970315, 0, 0.45531496, -0.89033043, -0.032879032, 0.88984895, 0.45506874, 0, 1.48, -0.263)
 
 [node name="Sketchfab_Scene" parent="." unique_id=75110584 instance=ExtResource("5_8g3v2")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
@@ -355,7 +363,6 @@ shadow_opacity = 0.75
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1512423325]
 environment = SubResource("Environment_u063t")
-compositor = SubResource("Compositor_eerqp")
 
 [node name="Book" parent="." unique_id=579205936 instance=ExtResource("22_hc8rr")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.59767795, 0.7001787, -0.5844035)
@@ -582,6 +589,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61749446, 0.7009964, -1.466
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1311400018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09396362, 0)
 shape = SubResource("CylinderShape3D_eri4c")
+
+[node name="WebFade" parent="." unique_id=354885029 instance=ExtResource("41_8g3v2")]
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/new_player"]

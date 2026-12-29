@@ -3,6 +3,7 @@ extends Node3D
 const START_TIME = 20
 
 @onready var scene_base : XRToolsSceneBase = XRTools.find_xr_ancestor(self, "*", "XRToolsSceneBase")
+@onready var web_fade: ColorRect = $"../WebFade"
 
 @export var rain: GPUParticles3D
 @export var rain2: GPUParticles3D
@@ -50,11 +51,14 @@ signal next
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var childs = children2.find_children("*", "MeshInstance3D")
-	for c: MeshInstance3D in childs:
-		c.transparency = 1
+	prepare_materials([old_board, old_table, old_walls, new_board, new_table, tables, new_walls, children, children2, follow, teacher_anim.get_parent()])
 	
-	prepare_materials([old_board, old_table, old_walls, new_board, new_table, new_walls])
+	var childs = children2.find_children("*", "MeshInstance3D", true, true)
+	for c: MeshInstance3D in childs:
+		var mat: StandardMaterial3D = c.get_active_material(0)
+		mat.albedo_color.a = 0
+	children2.visible = false
+	
 	
 	new_board.visible = false
 	new_walls.visible = false
@@ -100,9 +104,9 @@ func _ready() -> void:
 	rain2.emitting = false
 	drops.emitting = false
 	tween.set_parallel()
-	tween.tween_property(light, "light_energy", 1, 3)
+	tween.tween_property(light, "light_energy", .8, 3)
 	var sky: PanoramaSkyMaterial = env.environment.sky.sky_material
-	tween.tween_property(sky, "energy_multiplier", 1, 3)
+	#tween.tween_property(sky, "energy_multiplier", 1, 3)
 	tween.tween_property(rain_audio, "volume_db", -30, 3)
 	await tween.finished
 	rain_audio.stream = music
@@ -130,27 +134,42 @@ func _ready() -> void:
 	audio.play()
 	await audio.finished
 	await get_tree().create_timer(3).timeout
-	scene_base.load_scene("res://Scenes/menu.tscn")
+	if scene_base:
+		scene_base.load_scene("res://Scenes/menu.tscn")
+	else:
+		web_fade.fade()
+		await web_fade.tween.finished
+		get_tree().change_scene_to_file("res://Scenes/menu_ui.tscn")
 
 func prepare_materials(objs) -> void:
 	for obj in objs:
-		var meshes = obj.find_children("*", "MeshInstance3D")
+		var meshes = obj.find_children("*", "MeshInstance3D", true, true)
 		for m: MeshInstance3D in meshes:
-			var mat: StandardMaterial3D = m.get_active_material(0)
-			mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
+			for i in m.get_surface_override_material_count():
+				var mat: StandardMaterial3D = m.get_active_material(i).duplicate()
+				mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
+				mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+				mat.cull_mode = BaseMaterial3D.CULL_BACK
+				m.set_surface_override_material(i, mat)
 
 func bring_people_back() -> void:
+	children2.visible = true
+	follow.visible = true
+	teacher_anim.get_parent().visible = true
 	var tween: Tween = create_tween()
 	tween.set_parallel()
 	var rep = follow.find_children("*", "MeshInstance3D")
 	for m: MeshInstance3D in rep:
-		tween.tween_property(m, "transparency", 0, 1)
+		var mat: StandardMaterial3D = m.get_active_material(0)
+		tween.tween_property(mat, "albedo_color:a", 1, 1)
 	var teach = teacher_anim.get_parent().find_children("*", "MeshInstance3D")
 	for t: MeshInstance3D in teach:
-		tween.tween_property(t, "transparency", 0, 1)
+		var mat: StandardMaterial3D = t.get_active_material(0)
+		tween.tween_property(mat, "albedo_color:a", 1, 1)
 	var childs = children2.find_children("*", "MeshInstance3D")
 	for c: MeshInstance3D in childs:
-		tween.tween_property(c, "transparency", 0, 1)
+		var mat: StandardMaterial3D = c.get_active_material(0)
+		tween.tween_property(mat, "albedo_color:a", 1, 1)
 	var anims = children2.find_children("*", "AnimationPlayer")
 	for a: AnimationPlayer in anims:
 		a.play("stand_to_sit")
@@ -162,8 +181,8 @@ func bring_people_back() -> void:
 		a.play()
 
 func replace(first, second) -> void:
-	var first_meshes = first.find_children("*", "GeometryInstance3D")
-	var second_meshes = second.find_children("*", "GeometryInstance3D")
+	var first_meshes = first.find_children("*", "MeshInstance3D")
+	var second_meshes = second.find_children("*", "MeshInstance3D")
 
 	second.visible = true
 	var end_pos = second.position.y
@@ -171,15 +190,17 @@ func replace(first, second) -> void:
 	
 	var tween: Tween = create_tween()
 	tween.set_parallel()
-	for mesh: GeometryInstance3D in first_meshes:
-		tween.tween_property(mesh, "transparency", 1, 1)
-	for mesh: GeometryInstance3D in second_meshes:
-		if mesh.visible == false or mesh.transparency == 1: continue
-		mesh.transparency = 1
-		tween.tween_property(mesh, "transparency", 0, 1)
+	for mesh: MeshInstance3D in first_meshes:
+		var mat: StandardMaterial3D = mesh.get_active_material(0)
+		tween.tween_property(mat, "albedo_color:a", 0, 1)
+	for mesh: MeshInstance3D in second_meshes:
+		var mat: StandardMaterial3D = mesh.get_active_material(0)
+		if mesh.visible == false or mat.albedo_color.a == 0: continue
+		tween.tween_property(mat, "albedo_color:a", 1, 1)
 	tween.tween_property(second, "position:y", end_pos, 1).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 	
 	await tween.finished
+	first.visible = false
 	await get_tree().create_timer(2).timeout
 	next.emit()
 
@@ -188,13 +209,23 @@ func fade_out_people() -> void:
 	tween.set_parallel()
 	var childs = children.find_children("*", "MeshInstance3D")
 	for c: MeshInstance3D in childs:
-		tween.tween_property(c, "transparency", 1, 1)
+		for i in c.get_surface_override_material_count():
+			var mat: StandardMaterial3D = c.get_active_material(i)
+			tween.tween_property(mat, "albedo_color:a", 0, 1)
 	var rep = follow.find_children("*", "MeshInstance3D")
 	for m: MeshInstance3D in rep:
-		tween.tween_property(m, "transparency", 1, 1)
+		for i in m.get_surface_override_material_count():
+			var mat: StandardMaterial3D = m.get_active_material(i)
+			tween.tween_property(mat, "albedo_color:a", 0, 1)
 	var teach = teacher_anim.get_parent().find_children("*", "MeshInstance3D")
 	for t: MeshInstance3D in teach:
-		tween.tween_property(t, "transparency", 1, 1)
+		for i in t.get_surface_override_material_count():
+			var mat: StandardMaterial3D = t.get_active_material(i)
+			tween.tween_property(mat, "albedo_color:a", 0, 1)
+	await tween.finished
+	children.visible = false
+	follow.visible = false
+	teacher_anim.get_parent().visible = false
 
 func add_tables() -> void:
 	tables.visible = true
@@ -208,8 +239,10 @@ func add_tables() -> void:
 		var end_pos = t.position.y
 		t.position.y += 1
 		for m: MeshInstance3D in meshes:
-			m.transparency = 1
-			tween.tween_property(m, "transparency", 0, 0.5).set_ease(Tween.EASE_OUT).set_delay(delay)
+			for i in m.get_surface_override_material_count():
+				var mat: StandardMaterial3D = m.get_active_material(i)
+				mat.albedo_color.a = 0
+				tween.tween_property(mat, "albedo_color:a", 1, 0.5).set_ease(Tween.EASE_OUT).set_delay(delay)
 		tween.tween_property(t, "position:y", end_pos, 0.5).set_ease(Tween.EASE_OUT).set_delay(delay)
 		delay += 0.5
 	

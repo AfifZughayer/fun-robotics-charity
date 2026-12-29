@@ -4,6 +4,7 @@ const DIST = 10
 
 @onready var scene_base : XRToolsSceneBase = XRTools.find_xr_ancestor(self, "*", "XRToolsSceneBase")
 @onready var white_fade: MeshInstance3D = $"../XROrigin3D/XRCamera3D/WhiteFade"
+@onready var web_fade: ColorRect = $"../WebFade"
 
 @export var handle1: XRToolsPickable
 @export var handle2: XRToolsPickable
@@ -56,7 +57,11 @@ func _ready() -> void:
 	
 	var meshes = well.find_children("*", "MeshInstance3D")
 	for m: MeshInstance3D in meshes:
-		m.transparency = 1
+		for i in m.get_surface_override_material_count():
+			var mat: StandardMaterial3D = m.get_active_material(i)
+			mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
+			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			mat.albedo_color.a = 0
 	
 	waypoint.visible = false
 	handle1.grabbed.connect(bring_rep)
@@ -150,12 +155,12 @@ func go_back(pickable, by) -> void:
 	
 	audio.stream = RETURN if !Global.language else RETURN_ENGLISH
 	audio.play()
-	await audio.finished
-	
 	if !Global.language:
 		subtitles.third_speech()
 	else:
 		subtitles.third_speech_english()
+	await audio.finished
+	
 	
 	look = false
 	rep.visible = true
@@ -200,9 +205,6 @@ func last_talk() -> void:
 	await get_tree().create_timer(1).timeout
 	flow_water()
 	await audio.finished
-	var tween: Tween = create_tween()
-	tween.tween_property(white_fade, "shader_parameter/alpha", 1, 1)
-	await tween.finished
 	audio.stream = END if !Global.language else END_ENGLISH
 	audio.play()
 	if !Global.language:
@@ -210,7 +212,13 @@ func last_talk() -> void:
 	else:
 		subtitles.sixth_speech_english()
 	await audio.finished
-	scene_base.load_scene("res://Scenes/menu.tscn")
+	if scene_base:
+		scene_base.load_scene("res://Scenes/menu.tscn")
+	else:
+		web_fade.fade()
+		print("test")
+		await web_fade.tween.finished
+		get_tree().change_scene_to_file("res://Scenes/menu_ui.tscn")
 
 func magic_appear(node):
 	node.position.y += 1
@@ -218,7 +226,9 @@ func magic_appear(node):
 	tween.set_parallel()
 	var meshes = node.find_children("*", "MeshInstance3D")
 	for m: MeshInstance3D in meshes:
-		tween.tween_property(m, "transparency", 0, 1)
+		for i in m.get_surface_override_material_count():
+			var mat: StandardMaterial3D = m.get_active_material(i)
+			tween.tween_property(mat, "albedo_color:a", 1, 1)
 	tween.tween_property(node, "position:y", node.position.y-1, 1)
 
 func flow_water() -> void:

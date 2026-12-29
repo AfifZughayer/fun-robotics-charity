@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://okygd2x2v5hh"]
 
-[ext_resource type="Script" uid="uid://177gygw2xqqu" path="res://addons/godot-xr-tools/staging/scene_base.gd" id="1_niv1j"]
 [ext_resource type="PackedScene" uid="uid://btcu71gitg6tx" path="res://Scenes/player.tscn" id="2_5i0x6"]
 [ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="3_0hvv5"]
 [ext_resource type="Script" uid="uid://l632ib605poc" path="res://Scripts/web_controls.gd" id="3_5i0x6"]
 [ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="4_yd3tt"]
 [ext_resource type="Script" uid="uid://cjfu28jmrajlo" path="res://addons/godot-xr-tools/overrides/ground_physics_settings.gd" id="5_sf80x"]
 [ext_resource type="Script" uid="uid://bh8slek1nc58h" path="res://Scripts/driver_3.gd" id="6_mndmi"]
+[ext_resource type="Script" uid="uid://cp6eoe7qvw5q0" path="res://Scripts/walk_component.gd" id="7_0hvv5"]
 [ext_resource type="Script" uid="uid://b3isi0erecua3" path="res://Scripts/script3.gd" id="7_15q3c"]
 [ext_resource type="Texture2D" uid="uid://deefhexqcsudf" path="res://Models/living_room/qwantani_noon_puresky_4k.exr" id="8_4n2rv"]
+[ext_resource type="PackedScene" uid="uid://ce7vysyvondf8" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="8_yd3tt"]
 [ext_resource type="PackedScene" uid="uid://di1d31a3bbp14" path="res://Models/desert/desert.blend" id="9_kh2mx"]
 [ext_resource type="PackedScene" uid="uid://dwsnj8q48071q" path="res://Models/mosque/mosque.blend" id="10_yxrhw"]
 [ext_resource type="PackedScene" uid="uid://bnvxqb33lltmj" path="res://addons/godot-xr-tools/interactables/interactable_hinge.tscn" id="11_h2pdc"]
@@ -28,6 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://b5ll0igynnn1c" path="res://Models/desert/stuff/man3.blend" id="25_wa0r7"]
 [ext_resource type="PackedScene" uid="uid://c5gasdektxnyx" path="res://Models/desert/stuff/2020_jeep_gladiator/scene.gltf" id="26_emg2u"]
 [ext_resource type="PackedScene" uid="uid://dj43fwmwxjrsj" path="res://Models/water_well/scene.gltf" id="27_3okks"]
+[ext_resource type="PackedScene" uid="uid://tjx1pct64i7r" path="res://Scenes/web_fade.tscn" id="31_sf80x"]
 
 [sub_resource type="Resource" id="Resource_xx7io"]
 script = ExtResource("5_sf80x")
@@ -37,6 +39,7 @@ metadata/_custom_type_script = "uid://cjfu28jmrajlo"
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_v8qjt"]
 panorama = ExtResource("8_4n2rv")
+energy_multiplier = 2.0
 
 [sub_resource type="Sky" id="Sky_p5wjf"]
 sky_material = SubResource("PanoramaSkyMaterial_v8qjt")
@@ -147,11 +150,39 @@ height = 40.787
 radius = 9.591
 
 [node name="Exp3" type="Node3D" unique_id=141275433]
-script = ExtResource("1_niv1j")
 
-[node name="XROrigin3D" parent="." unique_id=907830045 instance=ExtResource("2_5i0x6")]
+[node name="SnapZone" parent="." unique_id=1990978397 instance=ExtResource("8_yd3tt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.596719, 17.371927, -14.217127)
+
+[node name="XROrigin3D" parent="." unique_id=907830045 node_paths=PackedStringArray("cam", "ray", "hand", "cursor") instance=ExtResource("2_5i0x6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7057706, 0)
 script = ExtResource("3_5i0x6")
+cam = NodePath("XRCamera3D")
+ray = NodePath("XRCamera3D/RayCast3D")
+hand = NodePath("../SnapZone")
+cursor = NodePath("XRCamera3D/ColorRect")
+
+[node name="new_player" parent="XROrigin3D" index="0" unique_id=414104516]
+visible = false
+
+[node name="RayCast3D" type="RayCast3D" parent="XROrigin3D/XRCamera3D" parent_id_path=PackedInt32Array(907830045, 416253833) index="3" unique_id=1134049596]
+target_position = Vector3(0, 0, -2)
+collision_mask = 4
+
+[node name="ColorRect" type="ColorRect" parent="XROrigin3D/XRCamera3D" parent_id_path=PackedInt32Array(907830045, 416253833) index="4" unique_id=173964098]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="Collision" parent="XROrigin3D/LeftHand" parent_id_path=PackedInt32Array(907830045, 108358260) index="0" unique_id=1846152649]
 process_mode = 4
@@ -165,6 +196,9 @@ process_mode = 4
 [node name="PlayerBody" parent="XROrigin3D" unique_id=172787250 instance=ExtResource("4_yd3tt")]
 push_rigid_bodies = false
 physics = SubResource("Resource_xx7io")
+
+[node name="WalkComponent" type="Node3D" parent="XROrigin3D/PlayerBody" unique_id=1017776546]
+script = ExtResource("7_0hvv5")
 
 [node name="Driver" type="Node3D" parent="." unique_id=994632265 node_paths=PackedStringArray("handle1", "handle2", "handle3", "old_handle", "hand", "waypoint", "audio", "player", "rep", "guy", "well", "follow", "area", "anim", "guy_anim", "sub", "waters")]
 script = ExtResource("6_mndmi")
@@ -234,7 +268,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6376209, 0, -1.1558957)
 curve = SubResource("Curve3D_0vjd5")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=917030027]
-transform = Transform3D(-0.059217937, -0.07922101, -0.9950947, 0, 0.9968359, -0.07936094, 0.998242, -0.004699567, -0.059031233, 2.4277155, -0.1282959, -14.817371)
+transform = Transform3D(-0.059217937, -0.07922107, -0.9950947, 0, 0.99683654, -0.07936094, 0.998242, -0.00469957, -0.059031233, 2.4277155, -0.1282959, -14.817371)
 loop = false
 
 [node name="man1" parent="Path3D/PathFollow3D" unique_id=404487643 instance=ExtResource("13_hrox5")]
@@ -320,11 +354,10 @@ draw_pass_1 = SubResource("SphereMesh_kkhn0")
 [node name="water" type="Node3D" parent="wudu" unique_id=987428265]
 
 [node name="Rains" type="GPUParticles3D" parent="wudu/water" unique_id=60125247]
-transform = Transform3D(11.075681, 0, -26.337345, 0, 28.571432, 0, 26.337345, 0, 11.075681, -22.409311, -1.1411076, 24.297577)
+transform = Transform3D(25.894506, 0, 12.074807, 0, 28.571432, 0, -12.074807, 0, 25.894506, -22.409311, -1.1411076, 24.297577)
 emitting = false
 amount = 100
 visibility_aabb = AABB(-15.082985, -174.29666, -10.166343, 30.12458, 175.29663, 20.401722)
-trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_i3q0e")
 draw_pass_1 = SubResource("RibbonTrailMesh_x10go")
 
@@ -337,7 +370,7 @@ process_material = SubResource("ParticleProcessMaterial_vhqxi")
 draw_pass_1 = SubResource("SphereMesh_kkhn0")
 
 [node name="Rains2" type="GPUParticles3D" parent="wudu/water" unique_id=1159714687]
-transform = Transform3D(11.075681, 0, -26.337345, 0, 28.571432, 0, 26.337345, 0, 11.075681, -22.409311, -1.1411037, 2.8232727)
+transform = Transform3D(25.894506, 0, 12.074807, 0, 28.571432, 0, -12.074807, 0, 25.894506, -22.409311, -1.1411037, 2.8232727)
 emitting = false
 amount = 100
 visibility_aabb = AABB(-15.082985, -174.29666, -10.166343, 30.12458, 175.29663, 20.401722)
@@ -354,7 +387,7 @@ process_material = SubResource("ParticleProcessMaterial_vhqxi")
 draw_pass_1 = SubResource("SphereMesh_kkhn0")
 
 [node name="Rains3" type="GPUParticles3D" parent="wudu/water" unique_id=184113750]
-transform = Transform3D(11.075681, 0, -26.337345, 0, 28.571432, 0, 26.337345, 0, 11.075681, -22.409311, -1.1411037, -21.200623)
+transform = Transform3D(25.894506, 0, 12.074807, 0, 28.571432, 0, -12.074807, 0, 25.894506, -22.409311, -1.1411037, -21.200623)
 emitting = false
 amount = 100
 visibility_aabb = AABB(-15.082985, -174.29666, -10.166343, 30.12458, 175.29663, 20.401722)
@@ -461,6 +494,8 @@ shape = SubResource("CylinderShape3D_eri4c")
 [node name="ambience" type="AudioStreamPlayer" parent="." unique_id=1191993375]
 stream = ExtResource("19_oyyad")
 volume_db = -5.0
+
+[node name="WebFade" parent="." unique_id=354885029 instance=ExtResource("31_sf80x")]
 
 [editable path="XROrigin3D"]
 [editable path="XROrigin3D/new_player"]

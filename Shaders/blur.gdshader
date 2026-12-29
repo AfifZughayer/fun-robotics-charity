@@ -1,21 +1,25 @@
-shader_type spatial;
-render_mode depth_test_disabled, skip_vertex_transform, unshaded, cull_disabled;
+shader_type canvas_item;
 
-uniform sampler2D SCREEN_TEXTURE: hint_screen_texture, filter_linear_mipmap;
-uniform float blur_amount: hint_range(0.0, 5.0) = 1.5;
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear, repeat_disable;
+uniform float radius : hint_range(0.0, 40.0) = 12.0; // in pixels
+uniform vec4 tint : source_color = vec4(0.0, 0.0, 0.0, 0.25);
 
-// Modify VERTEX.xy using the projection matrix to correctly center the effect.
-void vertex() {
-        vec2 vert_pos = VERTEX.xy;
-
-        if (length(vert_pos) < 0.99) {
-                vec4 offset = PROJECTION_MATRIX * vec4(0.0, 0.0, 1.0, 1.0);
-                vert_pos += (offset.xy / offset.w);
-        }
-
-        POSITION = vec4(vert_pos, 1.0, 1.0);
-}
+const int SAMPLES = 48;
+const float GOLDEN_ANGLE = 2.39996323;
 
 void fragment() {
-        ALBEDO = textureLod(SCREEN_TEXTURE, SCREEN_UV, blur_amount).rgb;
+	vec3 col = vec3(0.0);
+	float total = 0.0;
+
+	for (int i = 0; i < SAMPLES; i++) {
+		float t = sqrt((float(i) + 0.5) / float(SAMPLES));
+		float a = float(i) * GOLDEN_ANGLE;
+		vec2 offset = vec2(cos(a), sin(a)) * t * radius * SCREEN_PIXEL_SIZE;
+		float weight = 1.0 - t * 0.7; // center counts more
+		col += texture(screen_tex, SCREEN_UV + offset).rgb * weight;
+		total += weight;
+	}
+
+	col /= total;
+	COLOR = vec4(mix(col, tint.rgb, tint.a), 1.0);
 }
